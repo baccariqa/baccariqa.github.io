@@ -11,15 +11,15 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'BRK Ambiental']);
     await expect(page.locator('.career-attachment')).toHaveCount(4);
     await expect(page.locator('.education .company-logo img')).toHaveCount(1);
-    const canonical = `https://brunobaccari.github.io${path}`;
+    const canonical = `https://baccariqa.github.io${path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
-    await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute('href', 'https://brunobaccari.github.io/');
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://brunobaccari.github.io/en/');
+    await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute('href', 'https://baccariqa.github.io/');
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://baccariqa.github.io/en/');
     await expect(page.locator('link[rel="describedby"]')).toHaveAttribute('href', '/llms.txt');
     const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(profile).toMatchObject({ '@type': 'ProfilePage', url: canonical, inLanguage: lang,
-      mainEntity: { '@type': 'Person', '@id': 'https://brunobaccari.github.io/#bruno-baccari', name: 'Bruno Baccari',
-        sameAs: ['https://github.com/brunobaccari', 'https://www.linkedin.com/in/baccari/'] } });
+      mainEntity: { '@type': 'Person', '@id': 'https://baccariqa.github.io/#bruno-baccari', name: 'Bruno Baccari',
+        sameAs: ['https://github.com/baccariqa', 'https://www.linkedin.com/in/baccari/'] } });
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('.project-card:visible')).toHaveCount(24);
     await expect(page.locator('.project-card .project-logos')).toHaveCount(24);
@@ -94,9 +94,9 @@ test('language navigation, project destinations and agent index', async ({ page,
   expect(links).toHaveLength(48);
   expect(new Set(links).size).toBe(48);
   for (const repo of ['cypress-serverest', 'robot-selenium-demo', 'RobotFramework-Appium-Flutter-Demo', 'selenium-test-checkout-automation']) {
-    expect(links).toContain(`https://github.com/brunobaccari/${repo}`);
+    expect(links).toContain(`https://github.com/baccariqa/${repo}`);
   }
-  for (const link of links) expect(link).toMatch(/^https:\/\/github\.com\/brunobaccari\/[a-zA-Z0-9-]+(?:\/actions)?$/);
+  for (const link of links) expect(link).toMatch(/^https:\/\/github\.com\/baccariqa\/[a-zA-Z0-9-]+(?:\/actions)?$/);
   const response = await request.get('/llms.txt');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('text/plain');

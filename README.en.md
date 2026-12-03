@@ -1,6 +1,6 @@
 # Bruno Baccari's portfolio
 
-[Website](https://brunobaccari.github.io/en/) · [Versão em português](README.md)
+[Website](https://baccariqa.github.io/en/) · [Versão em português](README.md)
 
 A static Portuguese/English site with public QA projects, category filters, search, code and run links. HTML, CSS and JavaScript; no backend, form or analytics. Fonts load from Google Fonts and the portrait from the public GitHub profile.
 

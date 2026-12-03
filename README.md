@@ -1,6 +1,6 @@
 # Portfólio de Bruno Baccari
 
-[Site](https://brunobaccari.github.io/) · [English version](README.en.md)
+[Site](https://baccariqa.github.io/) · [English version](README.en.md)
 
 Site estático em português e inglês, com projetos públicos de QA, filtros por área, busca e links para código e execuções. HTML, CSS e JavaScript; sem backend, formulário ou analytics. Fontes vêm do Google Fonts e a foto, do perfil público do GitHub.
 
