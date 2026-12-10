@@ -20,7 +20,8 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 - [Career timeline](https://baccariqa.github.io/#experience): Roles, periods and linked product references.
 - [Syde launch — Syngenta](https://www.syngenta.com.br/nova-fintech-do-agro-syngenta-protecao-de-cultivos-lanca-conta-digital-que-oferece-pacote-completo): Product reference attached to his LinkedIn experience.
 - [Trix Investimentos](https://trix.com.br/): Product reference attached to his LinkedIn experience.
-- [Banco BMS](https://bmsscd.com.br/abra-sua-conta/): Official digital-account page.
+- [Ambev (AB InBev)](https://ri.ambev.com.br/): Official company information. Bruno describes Ambev as the client on his QA assignment at Mouts TI.
+- [Banco BMS](https://bmsscd.com.br/): Official Banco BMS website.
 - [BRK billing layout — Diário de Justiça](https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/): September 29, 2022 reporting about Limeira. This article provides rollout context; Bruno’s role and the team’s nationwide scope are based on his account.
 
 ## Courses and certifications
