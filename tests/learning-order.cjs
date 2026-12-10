@@ -13,9 +13,17 @@ test('degree subjects keep semester order, including repeated subjects, and esca
     ['en', 'Logic &amp; proof', 'If A &lt; B', ['Semester 1', 'Semester 2']],
   ]) {
     const html = curriculum({ semesters, subjects }, lang);
-    assert.deepEqual(Array.from(html.matchAll(/<h5>(.*?)<\/h5>/g), match => match[1]), headings);
+    assert.deepEqual(Array.from(html.matchAll(/<h5>\s*<span>(.*?)<\/span>/g), match => match[1]), headings);
+    const panels = [...html.matchAll(/<details\b([^>]+)>([\s\S]*?)<\/details>/g)];
+    assert.equal(panels.length, headings.length);
     const row = '<li><strong>' + title + '</strong><span>' + description + '</span></li>';
-    assert.equal(html.split(row).length - 1, 2);
+    for (const [, attributes, contents] of panels) {
+      assert.match(attributes, /name="degree-semesters"/);
+      assert.doesNotMatch(attributes, /\bopen\b/);
+      assert.match(contents, /<summary>[\s\S]+?<\/summary>\s*<ul/);
+      assert.ok(contents.includes(lang === 'pt' ? '<small>1 disciplina</small>' : '<small>1 subject</small>'));
+      assert.ok(contents.includes(row));
+    }
   }
   assert.throws(() => curriculum({ semesters, subjects: {} }, 'pt'), /Lógica & prova/);
   assert.throws(() => curriculum({ semesters, subjects: { 'Lógica & prova': { en: 'Logic', description: { pt: 'Descrição' } } } }, 'en'), /Lógica & prova/);

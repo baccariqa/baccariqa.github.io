@@ -62,6 +62,8 @@ function curriculum({ semesters, subjects }, lang) {
   return semesters.map((names, index) => {
     const number = index + 1;
     const heading = lang === 'pt' ? number + 'º semestre' : 'Semester ' + number;
+    const noun = lang === 'pt' ? 'disciplina' : 'subject';
+    const count = names.length + ' ' + noun + (names.length === 1 ? '' : 's');
     const rows = names.map(name => {
       const subject = subjects[name];
       const title = lang === 'pt' ? name : subject?.en;
@@ -69,7 +71,12 @@ function curriculum({ semesters, subjects }, lang) {
       if (!title || !description) throw new Error('Disciplina sem tradução ou descrição: ' + name);
       return '          <li><strong>' + escape(title) + '</strong><span>' + escape(description) + '</span></li>';
     });
-    return '        <h5>' + heading + '</h5>\n        <ul class="curriculum-subjects">\n' + rows.join('\n') + '\n        </ul>';
+    return `        <details class="curriculum-semester" name="degree-semesters">
+          <summary><h5><span>${heading}</span> <small>${count}</small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></h5></summary>
+          <ul class="curriculum-subjects">
+${rows.join('\n')}
+          </ul>
+        </details>`;
   }).join('\n');
 }
 

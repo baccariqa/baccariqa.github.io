@@ -62,6 +62,19 @@ document.addEventListener('portfolio:page-changed', event => {
 });
 restoreFilters();
 
+// Older Safari versions support details, but do not group them by name.
+if (!('name' in document.createElement('details'))) {
+  const semesters = document.querySelectorAll('.curriculum-semester');
+  for (const semester of semesters) {
+    semester.addEventListener('toggle', () => {
+      if (!semester.open) return;
+      for (const other of semesters) {
+        if (other !== semester) other.open = false;
+      }
+    });
+  }
+}
+
 const themeButton = document.querySelector('.theme-toggle');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const english = document.documentElement.lang === 'en';
