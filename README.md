@@ -12,6 +12,8 @@ Projetos abre `#needs`. Escolher Web, APIs, mobile, IA ou performance abre `#pro
 
 Na primeira visita, `/` abre em português e `/en/` em inglês. Na raiz, links com filtros ou âncoras seguem o idioma do navegador até que o visitante salve uma preferência no seletor. `/?lang=pt` seleciona português explicitamente. O tema acompanha o sistema até a escolha manual. As duas versões mantêm o conteúdo e os links disponíveis sem JavaScript.
 
+A barra inferior acompanha a aba ativa com um traço. Ao abrir “Como organizo um teste”, uma linha liga Contexto, Execução e Evidência. Na grade da UNIP, a seta indica qual semestre está aberto. Com Reduzir Movimento, esses controles mostram o estado final imediatamente.
+
 ## Editar o conteúdo
 
 - Edite o texto, os projetos e seus links em `public/index.html` e `public/en/index.html`. A aba Cursos usa `data/linkedin-learning.json` e organiza os registros por data de emissão, do mais recente ao mais antigo. As imagens das instituições ficam em `public/assets/issuers/`. O arquivo `data/learning-issuers.json` associa cada imagem ao nome do emissor.

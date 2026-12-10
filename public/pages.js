@@ -60,7 +60,11 @@
       document.documentElement.dataset.currentPage = id;
       const group = parents[id] || id;
       for (const view of pages.values()) view.hidden = view !== page;
-      for (const link of primaryLinks) markCurrent(link, link.dataset.group === group);
+      for (const [index, link] of primaryLinks.entries()) {
+        const current = link.dataset.group === group;
+        markCurrent(link, current);
+        if (current) link.parentElement.style.setProperty('--nav-marker-offset', index * 100 + '%');
+      }
       for (const tabs of tabGroups) {
         tabs.hidden = tabs.dataset.tabs !== group || id === 'needs';
         for (const link of tabs.querySelectorAll('a[href]')) markCurrent(link, !tabs.hidden && link.hash === '#' + id);

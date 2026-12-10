@@ -12,6 +12,8 @@ Projects opens `#needs`. Choosing web, API, mobile, AI or performance opens `#pr
 
 On a first visit, `/` opens in Portuguese and `/en/` in English. Links to the root with filters or a fragment follow the browser language until the visitor saves a preference in the language selector. `/?lang=pt` explicitly selects Portuguese. The theme follows the system until the visitor chooses one. Both versions keep their content and links available without JavaScript.
 
+An indicator follows the active tab in the bottom navigation. Opening the test workflow connects its three stages, and an arrow marks the open semester in the degree curriculum. With reduced motion enabled, the controls show their final state immediately.
+
 ## Edit content
 
 - Edit the text, projects and links in `public/index.html` and `public/en/index.html`. The Courses tab uses `data/linkedin-learning.json` and groups entries by issue year, newest first. Issuer images live in `public/assets/issuers/`. The file `data/learning-issuers.json` maps issuer names to their images.

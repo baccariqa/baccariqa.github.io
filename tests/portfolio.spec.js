@@ -275,8 +275,10 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     else await page.mouse.click(center.x, center.y);
     await expectView(page, 'home');
     await expect(primary.nth(2)).toHaveAttribute('aria-current', 'page');
+    await expect(bar).toHaveCSS('--nav-marker-offset', '200%');
     await page.locator('.hero .button[href="#needs"]').click();
     await expectView(page, 'needs');
+    await expect(bar).toHaveCSS('--nav-marker-offset', '100%');
     await expect(page.getByRole('heading', {name: lang === 'en' ? 'What would you like to explore?' : 'O que você quer explorar?'})).toBeInViewport();
     const interests = { web: 11, api: 5, mobile: 5, ai: 2, performance: 1, all: 24 };
     await expect(page.locator('.interest-options a')).toHaveCount(Object.keys(interests).length);
@@ -307,6 +309,9 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expectView(page, 'featured');
     await page.goForward();
     await expectView(page, 'needs');
+    await page.goto(new URL('#test-workflow', page.url()).href);
+    await expectView(page, 'needs');
+    await expect(page.locator('#test-workflow')).toBeInViewport();
     const disclosure = page.locator('.board details').first();
     const summary = disclosure.locator('summary');
     await summary.focus();
@@ -315,11 +320,20 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(summary).toBeFocused();
     expect(await summary.evaluate(el => el.matches(':focus-visible') &&
       getComputedStyle(el).outlineStyle !== 'none' && parseFloat(getComputedStyle(el).outlineWidth) > 0)).toBe(true);
-    const wasOpen = await disclosure.evaluate(el => el.open);
-    await page.keyboard.press('Enter');
-    await expect(disclosure).toHaveJSProperty('open', !wasOpen);
-    await page.keyboard.press('Enter');
-    await expect(disclosure).toHaveJSProperty('open', wasOpen);
+    const stages = disclosure.getByRole('listitem');
+    for (const preference of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion: preference });
+      await summary.press('Enter');
+      await expect(disclosure).toHaveJSProperty('open', true);
+      await expect(stages).toHaveCount(3);
+      const traces = await stages.evaluateAll(items => items.map(item => getComputedStyle(item, '::after').animationName));
+      const trace = preference === 'reduce' ? 'none' : 'trace-test-step';
+      expect(traces).toEqual([trace, trace, 'none']);
+      const slides = await bar.evaluate(nav => parseFloat(getComputedStyle(nav, '::after').transitionDuration) > 0);
+      expect(slides).toBe(preference === 'no-preference');
+      await summary.press('Enter');
+      await expect(disclosure).toHaveJSProperty('open', false);
+    }
 
     await expect(page.locator('.theme-toggle')).toHaveCount(1);
     await expect(page.locator('#language')).toHaveValue(lang === 'en' ? 'en' : 'pt');
@@ -422,6 +436,13 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       await expect(openSemesters).toHaveCount(1);
       await expect(grade.getByRole('list')).toHaveCount(1);
       await expect(list).toBeVisible();
+      if (i === 0) {
+        await expect(list).toHaveCSS('animation-name', 'none');
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await expect(list).toHaveCSS('animation-name', 'semester-reveal');
+        await expect(list).toHaveCSS('opacity', '1');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+      }
       await expect(list.locator('li > strong')).toHaveText(names.map(name => code === 'pt' ? name : curriculum.subjects[name].en));
       await expect(list.locator('li > span')).toHaveText(names.map(name => curriculum.subjects[name].description[code]));
     }
