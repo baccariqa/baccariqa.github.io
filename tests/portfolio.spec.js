@@ -61,9 +61,11 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       await expect(logo).toHaveAttribute('alt', '');
     }
     for (const section of ['#featured', '#projects']) {
-      const pact = page.locator(section + ' img[src$="/pact.png"]');
+      const pact = page.locator(section + ' img[src$="/pact.svg"]');
       await expect(pact).toHaveCount(1);
       await expect(pact).toHaveCSS('object-fit', 'contain');
+      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(pact).toHaveCSS('filter', 'none');
       const paintedWidth = await pact.evaluate(img => {
         const style = getComputedStyle(img);
         const width = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
@@ -112,12 +114,26 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('#contact .button')).toHaveAttribute('href', 'https://www.linkedin.com/in/baccari/');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect(await page.locator('.board').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+    if (testInfo.project.name === 'mobile') {
+      await page.setViewportSize({ width: 320, height: 740 });
+      for (const field of ['#language', '#framework', '#project-search']) {
+        expect(await page.locator(field).evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+      }
+      for (const target of await page.locator('.nav a, .nav button, #language, .hero-note a, .card-links a').all()) {
+        const bounds = await target.boundingBox();
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+      }
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(audit.violations).toEqual([]);
     await page.locator('.theme-toggle').click();
     await expect(page.locator('.theme-toggle')).toHaveAttribute('data-current', 'dark');
+    for (const pact of await page.locator('img.pact-logo').all()) {
+      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(pact).toHaveCSS('filter', 'invert(1)');
+    }
     for (const strip of await page.locator('.project-logos').all()) {
       expect(await strip.evaluate(el => getComputedStyle(el).backgroundImage)).toBe('none');
       expect(await strip.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');

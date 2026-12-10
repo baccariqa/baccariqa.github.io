@@ -61,7 +61,6 @@
 .feature .visual.pact .feature-logo {
   width: 96px;
   height: auto;
-  aspect-ratio: 600 / 125;
 }
 
 .visual code, .visual .audio-sample b, .visual .type-sample b {
@@ -110,25 +109,12 @@
   --spec-data: #a6c9b4;
 }
 
-:root[data-theme=dark] .feature .visual.pact .feature-logo {
-  box-sizing: content-box;
-  padding: 4px 6px;
-  border-radius: 2px;
-  background: #efefea;
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) .feature .visual {
     --spec-paper: #262b27;
     --spec-text: #edf0e8;
     --spec-rule: #474e47;
     --spec-data: #a6c9b4;
-  }
-  :root:not([data-theme=light]) .feature .visual.pact .feature-logo {
-    box-sizing: content-box;
-    padding: 4px 6px;
-    border-radius: 2px;
-    background: #efefea;
   }
 }
 

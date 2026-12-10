@@ -28,6 +28,7 @@ Original artwork, downloaded without redrawing or recoloring.
 - `detox.png`: [upstream file](https://raw.githubusercontent.com/wix/Detox/master/docs/img/DetoxLogo.png) — MIT.
 - `maestro.svg`: favicon from [Maestro documentation](https://docs.maestro.dev/), unchanged official brand asset for identification.
 - `pact.png`: [upstream file](https://raw.githubusercontent.com/pact-foundation/docs.pact.io/master/website/docs/media/pact-logo.png) — official Pact project artwork.
+- `pact.svg` uses the horizontal wordmark from the [Pact Foundation](https://github.com/pact-foundation/pact-logo/blob/0dc23433bdb995bb60c56b24a7695cd1b19c446e/media/logo.svg). Its original paths and aspect ratio are preserved. The mark is black in light mode and white in dark mode on the page surface. The SVG includes the upstream MIT notice.
 - `wiremock.svg`: [upstream file](https://raw.githubusercontent.com/wiremock/wiremock.org/main/public/images/logos/wiremock/logo_square.svg) — official WireMock artwork.
 - `espresso.png`: [upstream file](https://developer.android.com/static/images/training/testing/espresso.png) — Android Developers content, CC-BY-4.0; Google brand rights apply.
 - `java.svg`: [upstream file](https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg) — Devicon MIT; Oracle brand rights apply.
