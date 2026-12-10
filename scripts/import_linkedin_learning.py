@@ -32,6 +32,8 @@ HEADERS = {
                 "finalizado em", "data de termino", "data de expiracao", "data de validade", "validade"),
     "url": ("url", "credential url", "certificate url", "course url", "url da credencial",
             "url do certificado", "url do curso"),
+    "description": ("description", "course description", "descricao", "descricao do curso"),
+    "syllabus": ("syllabus url", "course syllabus url", "url da ementa"),
     "id": ("license number", "credential id", "numero da licenca", "id da credencial"),
 }
 OPTIONAL = ("issuer", "issued", "expires", "url", "source")
@@ -70,6 +72,17 @@ def public_url(value):
     return value
 
 
+def syllabus_url(value):
+    if public_url(value) and urlsplit(value).scheme != "https":
+        raise ValueError("O link de ementa deve usar HTTPS")
+    return value
+
+
+def localized_text(value):
+    return (isinstance(value, dict) and not set(value) - set(LANGS)
+            and all(isinstance(text, str) for text in value.values()))
+
+
 @dataclass
 class Entry:
     item: dict
@@ -99,6 +112,10 @@ def csv_rows(stream, name, kind, language, source):
             item = {"kind": kind, "title": titles, "issuer": fields.get("issuer", ""),
                     "issued": fields.get("issued", ""), "expires": fields.get("expires", ""),
                     "url": public_url(fields.get("url", "")), "source": source}
+            if fields.get("description"):
+                item["description"] = {language: fields["description"]}
+            if fields.get("syllabus"):
+                item["syllabus"] = syllabus_url(fields["syllabus"])
             entry = Entry(item)
             identifier = fields.get("id", "").strip()
             if kind == "certification" and item["issuer"] and normalized(identifier) not in ("", "-", "n/a", "none", "na"):
@@ -139,9 +156,11 @@ def existing_entries(output):
     entries = []
     for item in document["items"]:
         if (not isinstance(item, dict) or item.get("kind") not in FILES.values()
-                or set(item) - {"kind", "title", *OPTIONAL} or not isinstance(item.get("title"), dict)
-                or set(item["title"]) - set(LANGS) or not all(isinstance(v, str) for v in item["title"].values())
+                or set(item) - {"kind", "title", "description", "syllabus", *OPTIONAL}
+                or not localized_text(item.get("title"))
                 or not any(v.strip() for v in item["title"].values())
+                or ("description" in item and not localized_text(item["description"]))
+                or ("syllabus" in item and not isinstance(item["syllabus"], str))
                 or any(not isinstance(item.get(key, ""), str) for key in OPTIONAL)):
             raise ValueError("Registro inválido na base existente")
         for key in OPTIONAL:
@@ -150,6 +169,7 @@ def existing_entries(output):
             item["title"].setdefault(key, "")
         public_url(item["source"])
         public_url(item["url"])
+        syllabus_url(item.get("syllabus", ""))
         entries.append(Entry(item))
     metadata = {"complete": document["complete"]} if "complete" in document else {}
     return entries, metadata
@@ -222,6 +242,12 @@ def merge(entries):
             old.item["title"][lang] = old.item["title"][lang] or entry.item["title"][lang]
         for key in OPTIONAL:
             old.item[key] = old.item[key] or entry.item[key]
+        for lang, description in entry.item.get("description", {}).items():
+            descriptions = old.item.setdefault("description", {})
+            if not descriptions.get(lang):
+                descriptions[lang] = description
+        if entry.item.get("syllabus") and not old.item.get("syllabus"):
+            old.item["syllabus"] = entry.item["syllabus"]
     return {"items": [entry.item for entry in merged]}
 
 

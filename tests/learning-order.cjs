@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
+const { courseTitle, coursesByYear, learningItems } = require('../scripts/learning.cjs');
 const { render, languages } = require('../scripts/build-learning.cjs');
 
 const course = (issued, pt, en) => ({ issued, title: { pt, en } });
@@ -25,4 +25,19 @@ test('an issuer outside the logo map keeps its text and original course title', 
   assert.match(html, /class="course-title">Análise &amp; testes</);
   assert.match(html, /id="courses-undated"[^>]*>No issue date</);
   assert.doesNotMatch(html, /<img|<details/);
+});
+
+test('summaries use the requested language, escape text and preserve the language of a fallback', () => {
+  const item = { kind: 'course', title: { pt: 'Teste' }, description: { pt: 'Código & revisão' },
+    url: 'https://example.org/certificate', syllabus: 'https://example.org/course' };
+  const entries = learningItems([item]);
+  assert.match(render(entries, languages[1], {}), /class="course-description" lang="pt">Código &amp; revisão</);
+  const html = render(entries, languages[0], {});
+  assert.match(html, /class="course-description">Código &amp; revisão</);
+  assert.match(html, /class="syllabus-link" href="https:\/\/example.org\/course"/);
+  assert.match(html, /class="credential-link" href="https:\/\/example.org\/certificate"/);
+  assert.doesNotMatch(render(learningItems([{ ...item, syllabus: item.url }]), languages[0], {}), /syllabus-link/);
+  assert.throws(() => learningItems([{ ...item, syllabus: 'javascript:42' }]));
+  assert.throws(() => learningItems([{ ...item, syllabus: 'http://example.org/course' }]));
+  assert.throws(() => learningItems([{ ...item, description: {} }]));
 });

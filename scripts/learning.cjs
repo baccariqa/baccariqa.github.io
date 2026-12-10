@@ -21,8 +21,20 @@ function learningItems(items) {
     for (const lang of ['pt', 'en']) if (item.title?.[lang]) title[lang] = text(item.title[lang], 'title.' + lang);
     if (!Object.keys(title).length) throw new Error('Curso ou certificação sem título.');
     const result = { title };
+    if (item.description !== undefined) {
+      const description = {};
+      for (const lang of ['pt', 'en']) {
+        if (item.description?.[lang] !== undefined) description[lang] = text(item.description[lang], 'description.' + lang);
+      }
+      if (!Object.keys(description).length) throw new Error('Descrição de curso sem idioma.');
+      result.description = description;
+    }
     for (const field of ['issuer', 'issued', 'expires']) if (item[field]) result[field] = text(item[field], field);
     if (item.url) result.url = webUrl(item.url);
+    if (item.syllabus) {
+      result.syllabus = webUrl(item.syllabus);
+      if (!result.syllabus.startsWith('https://')) throw new Error('A ementa deve usar HTTPS.');
+    }
     return result;
   });
 }

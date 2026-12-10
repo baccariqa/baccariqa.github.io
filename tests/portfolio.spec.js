@@ -74,7 +74,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.getByRole('heading', { level: 1, name: 'Bruno Baccari' })).toBeInViewport();
     await expect(page.locator('.hero .intro')).toBeVisible();
     const portrait = page.locator('.hero .portrait img');
-    await expect(portrait).toHaveAttribute('src', '/assets/bruno-avatar.webp');
+    await expect(portrait).toHaveAttribute('src', /^\/assets\/bruno-avatar\.webp\?v=/);
     await expect(portrait).toHaveAttribute('alt', /Bruno Baccari/i);
     await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
     const pixels = await portrait.evaluate(img => {
@@ -86,6 +86,13 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     });
     expect(pixels).toContain(0);
     expect(pixels.some(opacity => opacity >= 250)).toBe(true);
+    const frontCurl = await portrait.evaluate(img => {
+      const sample = document.createElement('canvas').getContext('2d');
+      // This curl at the front of the original photograph disappeared in the first cutout.
+      sample.drawImage(img, 166, 62, 1, 1, 0, 0, 1, 1);
+      return sample.getImageData(0, 0, 1, 1).data[3];
+    });
+    expect(frontCurl).toBeGreaterThan(220);
     const avatarFile = await page.request.get('/assets/bruno-avatar.webp');
     expect(avatarFile.ok()).toBe(true);
     const bytes = await avatarFile.body();
@@ -93,6 +100,12 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     if (bytes.toString('ascii', 12, 16) === 'VP8X') expect(bytes[20] & 2).toBe(0);
     await expect(page.locator('#home video, .portrait-toggle, .portrait :is(button, a, [role="button"])')).toHaveCount(0);
     await expect(portrait).toHaveCSS('animation-name', 'none');
+    await expect(portrait).toHaveCSS('filter', 'none');
+    await expect(page.locator('.portrait')).toHaveCSS('background-image', 'none');
+    const headerWidth = await page.locator('header.nav').evaluate(header => ({
+      actual: header.getBoundingClientRect().width, viewport: document.documentElement.clientWidth,
+    }));
+    expect(headerWidth.actual).toBeCloseTo(headerWidth.viewport, 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const resume = page.locator('.hero .resume-link');
     const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
@@ -211,7 +224,15 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expectView(page, 'experience');
     await expect(page.locator('.timeline > li')).toHaveCount(4);
     await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'BRK Ambiental']);
-    await expect(page.locator('.career-attachment')).toHaveCount(4);
+    await expect(page.locator('.career-attachment')).toHaveCount(5);
+    const mouts = page.locator('.timeline li').filter({ has: page.getByRole('heading', { name: 'Mouts TI' }) });
+    await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'QA Engineer · IT outsourcing' : 'QA Engineer · Outsourcing de TI');
+    await expect(mouts.locator('.career-body > p')).toContainText(lang === 'en' ? 'on assignment with its client Ambev' : 'alocado no cliente Ambev');
+    const client = mouts.locator('.ambev-attachment');
+    await expect(client).toHaveAttribute('href', 'https://ri.ambev.com.br/');
+    await expect(client).toContainText('Ambev (AB InBev)');
+    await expect(client).toContainText('Microsoft Azure');
+    await expect(page.locator('.bms-attachment .attachment-image')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.education .company-logo img')).toHaveCount(1);
     await expectLogoImages(page.locator('#experience .company-logo img, #experience .career-attachment img'));
     await page.locator('header nav a[href="#courses"]').click();
@@ -234,6 +255,9 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     const initialTheme = await page.locator('.theme-toggle').getAttribute('data-current');
     for (const [index, course] of ordered.entries()) {
       const row = rows.nth(index);
+      const description = course.description?.[code] || course.description?.pt || course.description?.en;
+      if (description) await expect(row.locator('.course-description')).toHaveText(description);
+      if (course.syllabus && course.syllabus !== course.url) await expect(row.locator('.syllabus-link')).toHaveAttribute('href', course.syllabus);
       if (course.issuer) await expect(row.locator('.course-meta')).toContainText(course.issuer);
       const logo = row.locator('.issuer-logo:visible');
       const asset = issuerLogos[course.issuer];
