@@ -29,11 +29,11 @@
         "company": "Mouts TI",
         "role": "QA Engineer",
         "description": [
-          "Validação de cálculos de preços, integrações e regras de negócio ligadas à Reforma Tributária nos sistemas de Pricing da Ambev no Microsoft Azure.",
+          "Validação de cálculos de preços, integrações e regras da Reforma Tributária na plataforma Ambev Cora, em sistemas no Microsoft Azure.",
           "Desenvolvimento e manutenção de testes end-to-end com Cypress e execução de testes funcionais e de integração.",
           "Uso de Codex e Antigravity na automação de testes e criação de skills de QA para orientar agentes de IA."
         ],
-        "details": "mai/2026 - atual | Remoto | Outsourcing de TI para o cliente Ambev (AB InBev)"
+        "details": "mai/2026 - atual | Remoto | Alocação no time de Preços da Ambev Cora"
       },
       {
         "company": "Blis AI",
@@ -89,11 +89,11 @@
         "company": "Mouts TI",
         "role": "QA Engineer",
         "description": [
-          "Test pricing calculations, integrations and business rules affected by Brazil's tax reform in Ambev's pricing systems on Microsoft Azure.",
+          "Test pricing calculations, integrations and rules affected by Brazil's tax reform in Ambev Cora systems running on Microsoft Azure.",
           "Build and maintain end-to-end tests with Cypress and run functional and integration tests.",
           "Use Codex and Antigravity for test automation and write QA skills to guide AI agents."
         ],
-        "details": "May 2026 - Present | Remote | IT outsourcing assignment for client Ambev (AB InBev)"
+        "details": "May 2026 - Present | Remote | Assigned to the Ambev Cora Pricing team"
       },
       {
         "company": "Blis AI",

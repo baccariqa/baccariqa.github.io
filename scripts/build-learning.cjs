@@ -61,7 +61,7 @@ function render(items, lang, logos) {
   <section id="courses" data-page="courses" class="wrap learning" aria-labelledby="courses-title">
     <div class="section-top">
       <h2 id="courses-title">${lang.title}</h2>
-      <a class="section-link" href="https://www.linkedin.com/in/baccari/details/certifications/">${lang.profile}</a>
+      <a class="section-link" href="https://www.linkedin.com/in/baccari/details/certifications/">${lang.profile} <span aria-hidden="true">↗</span></a>
     </div>
     ${jumpLinks}
     ${sections}
