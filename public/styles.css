@@ -81,21 +81,18 @@ body { margin: 0; line-height: 1.55; }
   body::before {
     content: "";
     position: fixed;
-    inset: -.7vmax;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: url("/assets/qa-field.svg?v=jade-1") center / var(--qa-tile, 292px) auto repeat;
+    background: url("/assets/qa-field.svg?v=icones-1") center / var(--qa-tile, 292px) auto repeat;
   }
 }
 @media screen and (min-width: 48rem) {
   body::before { --qa-tile: 340px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  body::before { animation: qa-field-sway 8s ease-in-out -4s infinite alternate; }
-}
-@keyframes qa-field-sway {
-  from { transform: rotate(-.55deg); }
-  to { transform: rotate(.55deg); }
+  /* Select motion here so the embedded SVG follows the page's preference. */
+  body::before { background-image: url("/assets/qa-field.svg?v=icones-1#motion"); }
 }
 html { scroll-padding-top: 6rem; }
 a { color: inherit; text-underline-offset: .22em; }

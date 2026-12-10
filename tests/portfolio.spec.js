@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
+const { PNG } = require('playwright-core/lib/utilsBundle');
 const learning = require('../data/linkedin-learning.json');
 const issuerLogos = require('../data/learning-issuers.json');
 const curriculum = require('../data/degree-curriculum.json');
@@ -108,39 +109,50 @@ async function checkPortraitMotion(page, image, mobile, release, checkReduced = 
 }
 
 async function checkBackgroundMotion(page) {
-  const texture = await page.evaluate(() => {
-    const css = getComputedStyle(document.body, '::before');
-    const animation = document.body.getAnimations({ subtree: true }).find(item => item.animationName === css.animationName);
-    if (!animation) throw new Error('Expected the background texture to be animated');
-    const { duration, delay } = animation.effect.getTiming();
-    const origin = css.transformOrigin.split(' ').map(parseFloat);
-    const start = animation.currentTime;
-    animation.pause();
-    const angles = [];
-    let overflows = false;
-    // Two iterations also cover keyframes played with alternating direction.
-    for (let step = 0; step < 8; step++) {
-      animation.currentTime = delay + duration * step / 4;
-      const transform = css.transform;
-      const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
-      angles.push(Math.atan2(matrix.b, matrix.a) * 180 / Math.PI);
-      overflows ||= document.documentElement.scrollWidth > document.documentElement.clientWidth;
-    }
-    animation.currentTime = start;
-    animation.play();
-    return { angles, overflows, background: css.backgroundImage, pointer: css.pointerEvents,
-      centered: Math.abs(origin[0] - parseFloat(css.width) / 2) < 1 && Math.abs(origin[1] - parseFloat(css.height) / 2) < 1 };
-  });
-  expect(texture.background).toContain('/assets/qa-field.svg');
-  expect(texture.pointer).toBe('none');
-  expect(texture.centered).toBe(true);
-  expect(Math.min(...texture.angles)).toBeLessThan(0);
-  expect(Math.max(...texture.angles)).toBeGreaterThan(0);
-  expect(Math.max(...texture.angles.map(Math.abs))).toBeLessThan(2);
-  expect(texture.overflows).toBe(false);
-  await page.emulateMedia({ media: 'print' });
-  expect(await page.evaluate(() => getComputedStyle(document.body, '::before').animationName)).toBe('none');
-  await page.emulateMedia({ media: 'screen' });
+  // Isolate the real background and align a tile to its SVG coordinates on every viewport.
+  const isolation = await page.addStyleTag({ content: `
+    body > * { visibility: hidden !important; }
+    body::before { background-size: 292px 232px; background-position: 0 0; }
+  ` });
+  const pixels = async clip => PNG.sync.read(await page.screenshot({ clip, scale: 'css' })).data;
+  const bug = { x: 45, y: 149, width: 40, height: 42 };
+  const dot = { x: 140, y: 195, width: 10, height: 10 };
+  try {
+    const field = await page.evaluate(() => {
+      const css = getComputedStyle(document.body, '::before');
+      return { asset: css.backgroundImage, pointer: css.pointerEvents, transform: css.transform };
+    });
+    expect(field.asset).toContain('/assets/qa-field.svg');
+    expect(field.pointer).toBe('none');
+    expect(field.transform).toBe('none');
+    // Wait for the texture to paint. The dot's center differs from the empty corner of the crop.
+    let firstDot;
+    await expect.poll(async () => {
+      firstDot = await pixels(dot);
+      return Math.abs(firstDot[(5 * dot.width + 5) * 4] - firstDot[0]);
+    }).toBeGreaterThan(2);
+    const firstBug = await pixels(bug);
+    await expect.poll(async () => {
+      const next = await pixels(bug);
+      let changed = 0;
+      for (let i = 0; i < next.length; i += 4) if (Math.abs(next[i] - firstBug[i]) >= 2) changed++;
+      return changed;
+    }).toBeGreaterThan(8);
+    expect((await pixels(dot)).equals(firstDot), 'The neighboring dot stays in place').toBe(true);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // Sample separately over time, since SVG image animations are outside document.getAnimations().
+    const still = await pixels(bug);
+    expect(still.some((channel, i) => i % 4 === 0 && Math.abs(channel - still[0]) > 4)).toBe(true);
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 450)));
+    expect((await pixels(bug)).equals(still), 'The bug stays still after enabling reduced motion').toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.emulateMedia({ media: 'print', reducedMotion: 'no-preference' });
+    expect(await page.evaluate(() => getComputedStyle(document.body, '::before').content)).toBe('none');
+  } finally {
+    await isolation.evaluate(el => el.remove());
+    await page.emulateMedia({ media: 'screen', reducedMotion: 'no-preference' });
+  }
 }
 
 for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en', 'AI', 'All']]) {
