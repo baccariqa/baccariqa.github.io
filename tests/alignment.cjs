@@ -17,8 +17,8 @@ async function expectSectionAlignment(page, id) {
     function compareMarks(rows, titleSelector) {
       for (const row of rows) {
         const title = row.querySelector(titleSelector);
-        const image = [...row.querySelectorAll('img')].find(img => img.getClientRects().length);
-        compare(title.textContent, centerY(image.getBoundingClientRect()), centerY(firstLine(title)), 2);
+        const mark = [...row.querySelectorAll('img, .company-initial')].find(el => el.getClientRects().length);
+        compare(title.textContent, centerY(mark.getBoundingClientRect()), centerY(firstLine(title)), 2);
       }
     }
 

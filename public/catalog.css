@@ -113,6 +113,7 @@
 .career-heading, .education-detail { display: flex; align-items: center; gap: 1rem; }
 .company-logo { display: block; width: 3.25rem; height: 3.25rem; border-radius: .375rem; overflow: hidden; flex-shrink: 0; }
 .company-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.company-initial { display: grid; place-items: center; color: var(--muted); font: 600 1.4rem/1 var(--display); }
 .career-heading h3 { margin: 0; font-size: 1.5rem; }
 .career-role { display: block; color: var(--accent); font-weight: 650; margin-block: .8rem .5rem; }
 .career-body p, .education-detail p { color: var(--muted); max-width: 75ch; line-height: 1.65; margin: .6rem 0 0; }

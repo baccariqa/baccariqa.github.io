@@ -49,19 +49,28 @@
         "company": "MB Labs",
         "role": "QA Engineer",
         "description": [
-          "Atuação dividida entre Product Owner (50%) e QA (50%) em produtos de fintechs e bancos, com automação, testes de performance e integração contínua.",
+          "Atuação inicial em QA na Syde e depois na Trix Investimentos, com automação, testes de performance e integração contínua.",
+          "No projeto seguinte, Banco BMS, divisão de responsabilidades entre QA (50%) e Product Owner (50%).",
           "Uso de ChatGPT e início da adoção de Cursor e Antigravity nas atividades com software durante essa experiência."
         ],
         "details": "abr/2023 - mar/2026 | Remoto"
       },
       {
-        "company": "BRK Ambiental",
+        "company": "Versatile",
         "role": "Quality Assurance",
         "description": [
           "Testes funcionais, de regressão e integração; automação com Robot Framework e uso de GPT-3 como apoio à criação de testes.",
           "Gestão de defeitos, validação de correções e apresentação de resultados em equipes Scrum, com Azure DevOps e Oracle SQL Developer."
         ],
-        "details": "jul/2021 - fev/2023 | Temporário até set/2021; terceirizado desde out/2021"
+        "details": "jul/2021 - fev/2023 | Cliente BRK Ambiental | Freelance até set/2021, terceirizado desde out/2021"
+      },
+      {
+        "company": "InfoMais Online",
+        "role": "Desenvolvedor C#",
+        "description": [
+          "Manutenção e desenvolvimento de funcionalidades em sistemas corporativos com ASP.NET MVC e Entity Framework."
+        ],
+        "details": "jul/2020 | Freelance | Limeira, SP"
       }
     ],
     "education": "Bacharelado em Ciência da Computação | Universidade Paulista | jan/2020 - jan/2024"
@@ -109,19 +118,28 @@
         "company": "MB Labs",
         "role": "QA Engineer",
         "description": [
-          "Split responsibilities equally between Product Owner (50%) and QA (50%) for fintech and banking products, covering automation, performance testing and continuous integration.",
+          "Worked in QA first on Syde and then on Trix Investimentos, covering automation, performance testing and continuous integration.",
+          "On the next assignment, Banco BMS, split responsibilities between QA (50%) and Product Owner (50%).",
           "Used ChatGPT and began adopting Cursor and Antigravity in software work during this role."
         ],
         "details": "Apr 2023 - Mar 2026 | Remote"
       },
       {
-        "company": "BRK Ambiental",
+        "company": "Versatile",
         "role": "Quality Assurance",
         "description": [
           "Performed functional, regression and integration testing; automated tests with Robot Framework and used GPT-3 to support test creation.",
           "Managed defects, validated fixes and presented test results in Scrum teams, using Azure DevOps and Oracle SQL Developer."
         ],
-        "details": "Jul 2021 - Feb 2023 | Temporary through Sep 2021; outsourced from Oct 2021"
+        "details": "Jul 2021 - Feb 2023 | Client: BRK Ambiental | Freelance initially, outsourced from Oct 2021"
+      },
+      {
+        "company": "InfoMais Online",
+        "role": "C# Developer",
+        "description": [
+          "Maintained business applications and developed features with ASP.NET MVC and Entity Framework."
+        ],
+        "details": "Jul 2020 | Freelance | Limeira, Brazil"
       }
     ],
     "education": "Bachelor's degree in Computer Science | Universidade Paulista | Jan 2020 - Jan 2024"

@@ -15,7 +15,7 @@ Bruno Baccari is a QA and test automation specialist based in Limeira, Brazil. H
 
 ## Professional experience
 
-Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects during his QA/Product Owner role at MB Labs. At Banco BMS, he managed a fintech team from January 2025 to March 2026, with responsibilities split equally between QA and Product Owner. At BRK Ambiental, he participated in acceptance testing of the new billing layout with the team responsible for delivery across the company’s operating units. His education is a Computer Science bachelor’s degree from Universidade Paulista (UNIP), 2020–2024.
+Bruno started as a C# developer at InfoMais Online in July 2020 and moved into QA during his Computer Science degree at Universidade Paulista (UNIP, 2020–2024). His first testing assignment was a freelance engagement through Versatile for its client BRK Ambiental, where he participated in acceptance testing of a new billing layout. At MB Labs he worked in QA on Syde, then Trix Investimentos. On his next assignment, Banco BMS, he managed a fintech team from January 2025 to March 2026 and split his time equally between QA and Product Owner responsibilities.
 
 - [Career timeline](https://baccariqa.github.io/#experience): Roles, periods and linked product references.
 - [Syde launch — Syngenta](https://www.syngenta.com.br/nova-fintech-do-agro-syngenta-protecao-de-cultivos-lanca-conta-digital-que-oferece-pacote-completo): Product reference attached to his LinkedIn experience.
