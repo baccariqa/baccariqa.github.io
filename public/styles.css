@@ -144,6 +144,21 @@ h3 { line-height: 1.22; }
 .button, .resume-link, .section-link { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; font-size: .94rem; font-weight: 600; }
 .button { min-height: 46px; border: 1px solid var(--action); border-radius: .375rem; padding: .65rem 1.1rem; color: var(--on-accent); background: var(--action); text-decoration: none; }
 .button:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 46px;
+  padding: .6rem .9rem;
+  border: 1px solid var(--control-edge);
+  border-radius: .375rem;
+  color: var(--accent);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.profile-link:hover { border-color: var(--accent); background: var(--surface); }
 .button svg, .resume-link svg, .section-link svg { width: 17px; height: 17px; }
 .resume-link, .section-link { min-height: 44px; }
 .portrait { width: 100%; max-width: 25.5rem; justify-self: end; }
@@ -191,7 +206,7 @@ details[open] .disclosure-icon { transform: rotate(45deg); }
 .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; list-style-position: inside; padding: 0; margin: .5rem 0 1.5rem; }
 .pipeline li::marker { color: var(--muted); }
 .pipeline span { display: block; color: var(--muted); }
-.about-copy p + p, .about-copy .strip { margin-top: 1rem; }
+.about-copy p + p { margin-top: 1rem; }
 @media (max-width: 52rem) {
   .nav-inner { gap: 1rem; }
   .nav nav { gap: 1.15rem; }

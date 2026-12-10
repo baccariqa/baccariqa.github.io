@@ -33,6 +33,11 @@
 .course-row.with-logo .course-title { padding-top: max(0px, calc(22px - .775em)); }
 .education-detail { align-items: flex-start; }
 .education-detail p { padding-top: max(0px, calc(1.625rem - .825em)); }
+.education > .eyebrow { align-self: start; }
+.education-copy { min-width: 0; }
+.education-detail .education-summary { max-width: 58ch; margin-top: .65rem; padding-top: 0; }
+.education-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .4rem; }
+.education-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .project-logos { min-height: 2.25rem; }
 .issuer-logo {
   display: block;
@@ -127,6 +132,10 @@
 .paged .nav nav a[href="#home"]:focus-visible { outline: none; }
 .paged .nav nav a[href="#home"]:focus-visible svg { outline: 3px solid var(--accent); outline-offset: 2px; }
 .paged .nav nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.paged .nav nav a[aria-current="page"]:not([href="#home"]) {
+  background: linear-gradient(to bottom, var(--tint), transparent);
+  box-shadow: inset 0 2px var(--accent);
+}
 .paged .nav nav a[aria-current="page"] svg { stroke-width: 2.2; }
 .paged .nav nav a:hover { background: var(--tint); }
 .paged .nav nav a:focus-visible { outline-offset: -4px; }
@@ -147,11 +156,25 @@
 .paged .hero h1 { font: 800 clamp(2.25rem, 10.6vw, 3.15rem)/1.08 var(--display); letter-spacing: -.055em; }
 .paged .hero .portrait { width: min(100%, 29vh, 16rem); width: min(100%, 29svh, 16rem); max-width: none; margin: .8rem auto .55rem; }
 .paged .hero-copy { padding: 0; }
-.paged .hero-role { margin: 0; font: 600 clamp(1.02rem, 4.5vw, 1.22rem)/1.35 var(--display); }
+.paged .hero-role { margin: 0; color: var(--accent); font: 600 clamp(1.02rem, 4.5vw, 1.22rem)/1.35 var(--display); }
 .paged .intro { max-width: 36ch; margin: .75rem auto 0; font-size: 1rem; line-height: 1.55; }
 .paged .actions { gap: .75rem 1rem; justify-content: center; margin-top: 1.25rem; }
 .paged .hero-note { width: min(100%, 23rem); margin-top: 1rem; text-align: start; }
-.paged .contact-links { justify-content: space-between; }
+.paged .contact-links { justify-content: space-between; gap: 0 .75rem; }
+.hero-note .resume-link { font: inherit; font-weight: 600; }
+.hero-note .resume-link svg { order: 1; }
+@media (max-width: 23rem) {
+  .paged .actions { gap: .5rem; }
+  .paged .actions a { padding-inline: .7rem; }
+  .paged .actions svg { display: none; }
+  .paged .contact-links { gap: 0 .45rem; }
+}
+@media (max-width: 47.99rem) and (max-height: 42rem) {
+  .paged .hero { padding-block: .8rem; }
+  .paged .hero .portrait { width: min(22svh, 8rem); margin-block: .45rem; }
+  .paged .intro { margin-top: .45rem; }
+  .paged .actions { margin-top: .7rem; }
+}
 
 .paged .page-tabs:not([hidden]) {
   display: flex;
@@ -210,6 +233,13 @@
 .paged .about h2 { margin-top: 0; }
 .paged .career-attachment, .paged .single .career-attachment { flex-direction: row; }
 .paged .attachment-image, .paged .single .attachment-image { width: 26%; height: auto; padding: .5rem; flex: none; }
+.career-attachment:is(.ambev-attachment, .brand-attachment) .attachment-image {
+  flex: none;
+  align-self: center;
+  width: 5.5rem;
+  height: 3.25rem;
+  padding: .5rem;
+}
 .paged .project-card h3, .paged .career-heading h3 { font-size: 1.25rem; }
 .paged .filter-panel { padding-top: 1rem; }
 .paged .footer-inner { margin-top: 0; }
@@ -257,11 +287,12 @@
   .paged .intro { max-width: 43ch; margin: 1rem 0 0; font-size: 1.13rem; }
   .paged .actions, .paged .contact-links { justify-content: flex-start; }
   .paged .hero-note { grid-area: contact; width: min(100%, 27rem); }
-  .paged .contact-links { gap: 1.45rem; }
+  .paged .contact-links { gap: 0 1.15rem; }
   .paged main > section.wrap:not(.hero), .paged .featured-section { padding-block: clamp(2.75rem, 6vh, 5rem); }
   .paged h2 { font-size: clamp(2.3rem, 3.8vw, 3.5rem); }
   .paged .section-top { display: flex; align-items: baseline; }
   .paged .section-top p, .paged .section-top .section-link { margin-top: 0; }
+  .paged .section-top > div > p { margin-top: .6rem; }
   .paged .interest-options, .paged .pipeline { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .paged .featured-grid, .paged .project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1.6rem; }
   .paged .learning-list, .paged .toolbar { grid-template-columns: repeat(2, minmax(0,1fr)); }

@@ -77,21 +77,18 @@
     if (!link || link.target && link.target !== '_self' || link.hasAttribute('download')) return;
     const url = new URL(link.href);
     if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
-    if (link.hasAttribute('data-interest') && url.search !== location.search) {
-      event.preventDefault();
-      history.pushState(null, '', url);
-      render(true);
-      return;
-    }
-    if (url.search !== location.search) return;
-    // Keep a deep-linked page and its query through the skip link and a reload.
-    if (url.hash === '#' + main.id && activePage !== pages.get('home')) {
+    if (url.search !== location.search && !link.hasAttribute('data-interest')) return;
+    if (url.hash === '#' + main.id) {
       event.preventDefault();
       align(activePage, main, true);
-    } else if (location.hash === url.hash) {
-      event.preventDefault();
-      render(true);
+      return;
     }
+    const destination = document.getElementById(url.hash.slice(1));
+    if (!destination?.closest('[data-page]')) return;
+    // Native fragment navigation can move focus again after the view has opened.
+    event.preventDefault();
+    if (url.href !== location.href) history.pushState(history.state, '', url);
+    render(true);
   });
   window.addEventListener('popstate', () => render(true));
   window.addEventListener('hashchange', () => {

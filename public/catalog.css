@@ -164,9 +164,16 @@
 .about-copy strong { color: var(--ink); }
 .about-copy p:first-child { margin-top: 0; }
 .about-copy p:last-child { margin-bottom: 0; }
-.about .strip, .about .cv-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .88rem; }
-.about .strip { gap: .5rem 1rem; }
-.about .strip span { color: var(--muted); }
+.about-copy > p:first-child { color: var(--ink); }
+.about-paths, .about .cv-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .88rem; }
+.about-paths {
+  margin-top: 1.25rem;
+  padding-block: .4rem;
+  gap: 0 1.5rem;
+  border-block: 1px solid var(--line);
+  border-image: var(--rule-fade) 1;
+}
+.about-paths a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; color: var(--accent); font-weight: 600; }
 .about .cv-links { gap: .6rem 1.5rem; margin-top: 1.1rem; }
 .about .cv-links a { color: var(--accent); font-weight: 650; text-underline-offset: .2em; }
 .footer-inner, .footer-inner > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }

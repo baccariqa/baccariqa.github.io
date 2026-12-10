@@ -102,6 +102,18 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(portrait).toHaveCSS('animation-name', 'none');
     await expect(portrait).toHaveCSS('filter', 'none');
     await expect(page.locator('.portrait')).toHaveCSS('background-image', 'none');
+    if (testInfo.project.name === 'mobile') {
+      const viewport = page.viewportSize();
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.evaluate(() => document.fonts.ready);
+      const homeCircle = await page.locator('header nav a[href="#home"] svg').boundingBox();
+      for (const action of await page.locator('.hero .actions a').all()) {
+        const box = await action.boundingBox();
+        expect(box.y + box.height).toBeLessThan(homeCircle.y);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+      await page.setViewportSize(viewport);
+    }
     const headerWidth = await page.locator('header.nav').evaluate(header => ({
       actual: header.getBoundingClientRect().width, viewport: document.documentElement.clientWidth,
     }));
@@ -123,6 +135,26 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(portrait).toHaveCSS('animation-name', 'none');
     await page.keyboard.press('Tab');
     await expect(page.locator('.hero .button')).toBeFocused();
+    const aboutLink = page.locator('#home .profile-link');
+    await expect(aboutLink).toHaveAccessibleName(lang === 'en' ? 'About me' : 'Sobre mim');
+    await page.keyboard.press('Tab');
+    await expect(aboutLink).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expectView(page, 'about');
+    await expect(page.locator('.about-paths a')).toHaveCount(2);
+    await page.locator('.about-paths a[href="#experience"]').click();
+    await expectView(page, 'experience');
+    await page.goBack();
+    await expectView(page, 'about');
+    await page.goBack();
+    await expectView(page, 'home');
+    for (const id of ['needs', 'featured', 'projects', 'experience', 'courses']) {
+      const linkedin = id === 'experience' || id === 'courses';
+      const url = linkedin ? 'https://www.linkedin.com/in/baccari/details/' + (id === 'courses' ? 'certifications/' : 'experience/') : 'https://github.com/baccariqa?tab=repositories';
+      const link = page.locator('#' + id + ' .section-top .section-link');
+      await expect(link).toHaveAttribute('href', url);
+      await expect(link).toHaveText((lang === 'en' ? 'View on ' : 'Ver no ') + (linkedin ? 'LinkedIn' : 'GitHub') + ' ↗');
+    }
     const primary = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'}).getByRole('link');
     expect(await primary.evaluateAll(links => links.map(link => link.hash))).toEqual(['#experience', '#needs', '#home', '#courses', '#about']);
     if (testInfo.project.name === 'desktop') {
@@ -227,14 +259,38 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('.career-attachment')).toHaveCount(5);
     const mouts = page.locator('.timeline li').filter({ has: page.getByRole('heading', { name: 'Mouts TI' }) });
     await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'QA Engineer · IT outsourcing' : 'QA Engineer · Outsourcing de TI');
-    await expect(mouts.locator('.career-body > p')).toContainText(lang === 'en' ? 'on assignment with its client Ambev' : 'alocado no cliente Ambev');
+    await expect(mouts.locator('.career-body > p')).toContainText(lang === 'en' ? 'Pricing team for Ambev’s Cora' : 'time de Preços da plataforma Cora da Ambev');
     const client = mouts.locator('.ambev-attachment');
-    await expect(client).toHaveAttribute('href', 'https://ri.ambev.com.br/');
-    await expect(client).toContainText('Ambev (AB InBev)');
+    await expect(client).toHaveAttribute('href', 'https://cora-revenda.ambev.com.br/precos/');
+    await expect(client).toContainText(lang === 'en' ? 'Ambev Cora · Pricing' : 'Ambev Cora · Preços');
     await expect(client).toContainText('Microsoft Azure');
     await expect(page.locator('.bms-attachment .attachment-image')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.education .company-logo img')).toHaveCount(1);
+    const education = page.locator('#experience .education-detail');
+    await expect(education.locator('strong')).toHaveText(lang === 'en' ? 'Bachelor’s degree in Computer Science' : 'Bacharelado em Ciência da Computação');
+    await expect(education.locator('.education-summary')).toContainText(lang === 'en' ? 'first-in, first-out queue' : 'fila FIFO');
+    const educationLinks = education.locator('.education-links a');
+    await expect(educationLinks).toHaveCount(2);
+    await expect(educationLinks.first()).toHaveAttribute('href', 'https://www.unip.br/cursos/graduacao/tradicionais/ciencia_computacao.aspx');
+    await expect(educationLinks.last()).toHaveAttribute('href', 'https://adm.online.unip.br/img_ead_dp/63099.pdf');
+    await expect(page.locator('#education')).toHaveAccessibleName(lang === 'en' ? 'Education' : 'Formação');
+    for (const link of await educationLinks.all()) {
+      await expect(link).toBeVisible();
+      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
     await expectLogoImages(page.locator('#experience .company-logo img, #experience .career-attachment img'));
+    const attachmentMarks = page.locator('.career-attachment:is(.brand-attachment, .ambev-attachment) .attachment-image img');
+    await expect(attachmentMarks).toHaveCount(4);
+    const markBoxes = await attachmentMarks.evaluateAll(images => images.map(img => {
+      const box = img.getBoundingClientRect();
+      return { width: box.width, height: box.height, fit: getComputedStyle(img).objectFit };
+    }));
+    expect(markBoxes[0].width).toBeGreaterThanOrEqual(64);
+    expect(markBoxes[0].height).toBeGreaterThanOrEqual(28);
+    for (const box of markBoxes) expect(box).toEqual({ ...markBoxes[0], fit: 'contain' });
+    const editorialPhoto = page.locator('.attachment-image img[src$="/brk-fatura.jpg"]');
+    await expect(editorialPhoto).toBeVisible();
+    await expect(editorialPhoto).toHaveCSS('object-fit', 'contain');
     await page.locator('header nav a[href="#courses"]').click();
     await expectView(page, 'courses');
     const code = lang === 'en' ? 'en' : 'pt';
@@ -453,5 +509,42 @@ test('browser language, manual choice and persistent color themes', async ({ bro
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme)).toBe('light');
   await page.emulateMedia({ colorScheme: 'dark' });
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme)).toBe('light');
+  const home = page.url();
+  const entriesBeforeSkip = await page.evaluate(() => history.length);
+  await page.locator('.skip').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page).toHaveURL(home);
+  expect(await page.evaluate(() => history.length)).toBe(entriesBeforeSkip);
+  await page.locator('header nav a[href="#about"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#about-title')).toBeFocused();
+  await page.goBack();
+  await expect(page).toHaveURL(home);
+  await expectView(page, 'home');
+
+  await page.locator('#language').selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goBack();
+  await expect(page).toHaveURL(home);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.locator('#language')).toHaveValue('pt');
+  await page.reload();
+  await expect(page).toHaveURL(home);
+  await expect(page.locator('#language')).toHaveValue('pt');
+  await page.goForward();
+  await expect(page.locator('#language')).toHaveValue('en');
+
+  await page.goto('/?lang=pt&area=api#projects');
+  const shared = page.url();
+  await page.locator('#language').selectOption('en');
+  await expect(page).toHaveURL(/\/en\/\?area=api#projects$/);
+  await page.goBack();
+  await expect(page).toHaveURL(shared);
+  await expect(page.locator('#language')).toHaveValue('pt');
+  await expect(page.locator('.project-card:visible')).toHaveCount(5);
+  const freshVisit = await context.newPage();
+  await freshVisit.goto('/');
+  await expect(freshVisit.locator('#language')).toHaveValue('en');
   await context.close();
 });

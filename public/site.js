@@ -86,6 +86,8 @@ const languageControl = document.querySelector('#language');
 languageControl.value = english ? 'en' : 'pt';
 languageControl.addEventListener('change', () => {
   const language = languageControl.value;
+  // The previous document may be restored with its form values from the back/forward cache.
+  languageControl.value = english ? 'en' : 'pt';
   try { localStorage.setItem('portfolio-language', language); } catch {}
   const url = new URL(location.href);
   url.pathname = language === 'pt' ? '/' : '/en/';
