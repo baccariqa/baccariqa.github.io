@@ -224,13 +224,12 @@
 .paged .section-top p, .paged .section-top .section-link { margin-top: .6rem; }
 .paged .featured-grid, .paged .method, .paged .toolbar, .paged .project-grid,
 .paged .timeline > li, .paged .education, .paged .career-attachments, .paged .learning-list,
-.paged .about, .paged .pipeline { grid-template-columns: minmax(0, 1fr); }
+.paged .pipeline { grid-template-columns: minmax(0, 1fr); }
 .paged .featured-grid { gap: 2.25rem; }
 .paged .feature .visual { height: 160px; }
 .paged .feature-body { padding-top: 1rem; }
 .paged .timeline > li { padding-block: 1.25rem; }
 .paged .timeline > li, .paged .education { gap: .75rem; }
-.paged .about h2 { margin-top: 0; }
 .paged .career-attachment, .paged .single .career-attachment { flex-direction: row; }
 .paged .attachment-image, .paged .single .attachment-image { width: 26%; height: auto; padding: .5rem; flex: none; }
 .career-attachment:is(.ambev-attachment, .brand-attachment) .attachment-image {
@@ -297,7 +296,7 @@
   .paged .featured-grid, .paged .project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1.6rem; }
   .paged .learning-list, .paged .toolbar { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .paged .feature .visual { height: 184px; }
-  .paged .about, .paged .education, .paged .timeline > li { grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 2rem; }
+  .paged .education, .paged .timeline > li { grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 2rem; }
   .paged .career-date { padding-top: max(0px, calc(1.625rem - .775em)); }
   .paged .career-attachments { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .paged .method { grid-template-columns: repeat(3, minmax(0,1fr)); }

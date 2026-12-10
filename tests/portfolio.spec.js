@@ -141,6 +141,25 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(aboutLink).toBeFocused();
     await page.keyboard.press('Enter');
     await expectView(page, 'about');
+    const about = page.locator('#about');
+    const aboutPhoto = about.locator('.about-portrait img');
+    await expect(aboutPhoto).toHaveAttribute('src', await portrait.getAttribute('src'));
+    await expect.poll(() => aboutPhoto.evaluate(img => img.complete && img.naturalWidth === 460)).toBe(true);
+    const fade = await portrait.evaluate(img => getComputedStyle(img).maskImage);
+    expect(fade).toContain('radial-gradient');
+    await expect(aboutPhoto).toHaveCSS('mask-image', fade);
+    await expect(about.locator('figcaption')).toContainText('Bruno Baccari');
+    const imageBox = await aboutPhoto.boundingBox();
+    const caption = await about.locator('figcaption').boundingBox();
+    const bio = await about.locator('.about-copy').boundingBox();
+    if (await page.evaluate(() => matchMedia('(min-width: 48rem)').matches)) {
+      expect(imageBox.x + imageBox.width).toBeLessThan(bio.x);
+    } else {
+      expect(imageBox.x + imageBox.width).toBeLessThan(caption.x);
+      expect(imageBox.y + imageBox.height).toBeLessThan(bio.y);
+    }
+    await expect(about.locator('.about-writing a')).toHaveAttribute('href', /^https:\/\/pt\.linkedin\.com\/posts\/baccari_.*activity-7506756087539359745-feSX$/);
+    await expect(about.locator('.about-copy')).toContainText('Postman');
     await expect(page.locator('.about-paths a')).toHaveCount(2);
     await page.locator('.about-paths a[href="#experience"]').click();
     await expectView(page, 'experience');

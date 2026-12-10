@@ -110,7 +110,7 @@
   border-top: 1px solid var(--line);
 }
 .career-date { padding-top: .35rem; color: var(--muted); font-size: .94rem; font-weight: 550; }
-.career-heading, .education-detail, .person { display: flex; align-items: center; gap: 1rem; }
+.career-heading, .education-detail { display: flex; align-items: center; gap: 1rem; }
 .company-logo { display: block; width: 3.25rem; height: 3.25rem; border-radius: .375rem; overflow: hidden; flex-shrink: 0; }
 .company-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .career-heading h3 { margin: 0; font-size: 1.5rem; }
@@ -155,16 +155,30 @@
 .single .career-attachment { flex-direction: row; }
 .single .attachment-image { width: 36%; height: auto; flex-shrink: 0; }
 
-.about { display: grid; grid-template-columns: 1fr 1.35fr; align-items: start; gap: clamp(2rem, 7vw, 7rem); }
-.about h2 { margin: .4rem 0 1.25rem; }
-.person img { display: block; width: 3rem; height: 3rem; object-fit: cover; border-radius: 50%; }
-.person strong, .person span { display: block; }
-.person span { font-size: .875rem; color: var(--muted); }
-.about-copy { max-width: 58ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.7; color: var(--muted); }
-.about-copy strong { color: var(--ink); }
-.about-copy p:first-child { margin-top: 0; }
-.about-copy p:last-child { margin-bottom: 0; }
-.about-copy > p:first-child { color: var(--ink); }
+.about { display: grid; align-items: start; gap: 1.35rem; }
+.about h2 { margin: 0; }
+.about-portrait {
+  display: grid;
+  grid-template-columns: clamp(6rem, 30vw, 9rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+.about-portrait figcaption { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.about-portrait figcaption strong { display: block; margin-bottom: .2rem; color: var(--ink); font: 700 1.15rem/1.25 var(--display); }
+.about-portrait figcaption span { display: block; }
+.about-copy { min-width: 0; max-width: 60ch; font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.6; color: var(--muted); }
+.about-copy .about-lead { color: var(--ink); font: 550 clamp(1.28rem, 2vw, 1.65rem)/1.35 var(--display); letter-spacing: -.022em; }
+.about-writing { margin-top: 1.6rem; padding-left: 1rem; border-left: 2px solid var(--line); }
+.about-writing h3 { margin: 0; color: var(--ink); font: 650 1.08rem/1.4 var(--display); }
+.about-writing p { margin-top: .4rem; }
+.about-writing a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; color: var(--accent); font-size: .92rem; font-weight: 600; }
+@media (min-width: 48rem) {
+  .about { grid-template-columns: minmax(12.5rem, 1fr) minmax(0, 2.2fr); gap: 1.9rem clamp(2rem, 5vw, 4.5rem); }
+  .about h2 { grid-column: 1 / -1; }
+  .about-portrait { width: 100%; max-width: 18rem; grid-template-columns: 1fr; gap: .6rem; }
+  .about-portrait figcaption { text-align: center; }
+}
 .about-paths, .about .cv-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .88rem; }
 .about-paths {
   margin-top: 1.25rem;
@@ -184,7 +198,7 @@
   .method { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 44rem) {
-  .timeline > li, .education, .about { grid-template-columns: minmax(0, 1fr); }
+  .timeline > li, .education { grid-template-columns: minmax(0, 1fr); }
   .timeline > li, .education { gap: .8rem; }
   .toolbar { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { align-items: flex-start; }
