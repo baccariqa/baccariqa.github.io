@@ -29,11 +29,11 @@
         "company": "Mouts TI",
         "role": "QA Engineer",
         "description": [
-          "Validação de cálculos, integrações e regras de negócio da área de Pricing relacionadas à Reforma Tributária, em ambiente Microsoft Azure.",
-          "Desenvolvimento e manutenção de testes end-to-end com Cypress, além de testes funcionais e integrados.",
-          "Uso de Codex e Antigravity na automação de QA e criação de skills de qualidade para orientar agentes de IA em testes."
+          "Validação de cálculos de preços, integrações e regras de negócio ligadas à Reforma Tributária nos sistemas de Pricing da Ambev no Microsoft Azure.",
+          "Desenvolvimento e manutenção de testes end-to-end com Cypress e execução de testes funcionais e de integração.",
+          "Uso de Codex e Antigravity na automação de testes e criação de skills de QA para orientar agentes de IA."
         ],
-        "details": "mai/2026 - atual | Remoto | Projeto Ambev (AB InBev)"
+        "details": "mai/2026 - atual | Remoto | Outsourcing de TI para o cliente Ambev (AB InBev)"
       },
       {
         "company": "Blis AI",
@@ -89,11 +89,11 @@
         "company": "Mouts TI",
         "role": "QA Engineer",
         "description": [
-          "Validate Pricing calculations, integrations and business rules related to Brazil's tax reform in a Microsoft Azure environment.",
-          "Develop and maintain end-to-end tests with Cypress, alongside functional and integration testing.",
-          "Use Codex and Antigravity for QA automation and create quality skills to guide AI agents through testing activities."
+          "Test pricing calculations, integrations and business rules affected by Brazil's tax reform in Ambev's pricing systems on Microsoft Azure.",
+          "Build and maintain end-to-end tests with Cypress and run functional and integration tests.",
+          "Use Codex and Antigravity for test automation and write QA skills to guide AI agents."
         ],
-        "details": "May 2026 - Present | Remote | Ambev (AB InBev) project"
+        "details": "May 2026 - Present | Remote | IT outsourcing assignment for client Ambev (AB InBev)"
       },
       {
         "company": "Blis AI",

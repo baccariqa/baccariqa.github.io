@@ -1,9 +1,12 @@
 .page-tabs { display: none; }
 
 .course-title, .course-meta { display: block; }
-.course-title { font-weight: 600; }
-.course-meta { margin-block: .3rem; color: var(--muted); font-size: .9rem; }
-.credential-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .9rem; }
+.course-title { margin: 0; color: var(--ink); font: 650 1.02rem/1.55 var(--display); }
+.course-meta { margin-top: .14rem; color: var(--muted); font-size: .86rem; }
+.course-description { grid-column: 1 / -1; max-width: 60ch; line-height: 1.5; }
+.course-links { grid-column: 1 / -1; display: flex; align-self: end; flex-wrap: wrap; gap: 0 1.25rem; }
+.course-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .9rem; }
+.course-links .credential-link { font-weight: 650; }
 .course-years {
   display: flex;
   flex-wrap: wrap;
@@ -12,14 +15,20 @@
   margin: -.5rem 0 1rem;
 }
 .course-years a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--accent); }
-.course-year + .course-year { margin-top: 1.8rem; }
-.course-year h3 { margin-bottom: .5rem; font: 650 1.4rem/1.25 var(--display); }
-.course-row.with-logo {
+.course-year + .course-year { margin-top: 2rem; }
+.course-year h3 { margin-bottom: .75rem; font: 650 1.4rem/1.25 var(--display); }
+.course-year .learning-list { gap: .75rem; }
+.learning-list .course-row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
   align-items: start;
-  gap: .75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .55rem .75rem;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--framed-surface);
+  padding: .85rem 1rem .45rem;
 }
+.learning-list .course-row.with-logo { grid-template-columns: 44px minmax(0, 1fr); }
 /* Center each mark on the first line even when the title wraps. */
 .course-row.with-logo .course-title { padding-top: max(0px, calc(22px - .775em)); }
 .education-detail { align-items: flex-start; }
@@ -137,7 +146,7 @@
   text-align: center;
 }
 .paged .hero h1 { font: 800 clamp(2.25rem, 10.6vw, 3.15rem)/1.08 var(--display); letter-spacing: -.055em; }
-.paged .hero .portrait { width: min(100%, 34vh, 20rem); width: min(100%, 34svh, 20rem); max-width: none; margin: .6rem auto .7rem; }
+.paged .hero .portrait { width: min(100%, 29vh, 16rem); width: min(100%, 29svh, 16rem); max-width: none; margin: .8rem auto .55rem; }
 .paged .hero-copy { padding: 0; }
 .paged .hero-role { margin: 0; font: 600 clamp(1.02rem, 4.5vw, 1.22rem)/1.35 var(--display); }
 .paged .intro { max-width: 36ch; margin: .75rem auto 0; font-size: 1rem; line-height: 1.55; }
@@ -206,7 +215,6 @@
 .paged .filter-panel { padding-top: 1rem; }
 .paged .footer-inner { margin-top: 0; }
 .paged :is(.section-link, .card-links a, .cv-links a, .footer-inner a) { min-height: 44px; display: inline-flex; align-items: center; }
-.paged .learning-list li { padding-block: .9rem .5rem; }
 
 :root:not(.paged) .nav nav svg { display: none; }
 @media (min-width: 40.01rem) {
@@ -244,7 +252,7 @@
     text-align: left;
   }
   .paged .hero h1 { grid-area: name; font-size: clamp(3.2rem, 5.5vw, 5.5rem); }
-  .paged .hero .portrait { grid-area: photo; align-self: center; width: min(100%, 28rem); margin: 0 auto; }
+  .paged .hero .portrait { grid-area: photo; align-self: center; width: min(92%, 23.5rem); margin: 0 auto; }
   .paged .hero-copy { grid-area: copy; }
   .paged .hero-role { font-size: clamp(1.23rem, 2vw, 1.62rem); }
   .paged .intro { max-width: 43ch; margin: 1rem 0 0; font-size: 1.13rem; }

@@ -4,7 +4,10 @@
     "dark": "/assets/issuers/udemy-dark.svg"
   },
   "Roverstack": "/assets/issuers/roverstack.svg",
-  "Alura": "/assets/issuers/alura.png",
+  "Alura": {
+    "light": "/assets/issuers/alura-light.svg",
+    "dark": "/assets/issuers/alura-dark.svg"
+  },
   "LinkedIn": {
     "light": "/assets/issuers/linkedin.png",
     "dark": "/assets/issuers/linkedin-dark.png"

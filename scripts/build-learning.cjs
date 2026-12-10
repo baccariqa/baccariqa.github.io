@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, '..');
 const start = '<!-- learning:start -->';
 const end = '<!-- learning:end -->';
 const languages = [
-  { key: 'pt', locale: 'pt-BR', page: 'index.html', title: 'Cursos e certificações', profile: 'Ver no LinkedIn', credential: 'Ver certificado', expires: 'Válido até', years: 'Ir para o ano de emissão', undated: 'Sem data de emissão' },
-  { key: 'en', locale: 'en', page: 'en/index.html', title: 'Courses and certifications', profile: 'View on LinkedIn', credential: 'View certificate', expires: 'Valid through', years: 'Jump to issue year', undated: 'No issue date' },
+  { key: 'pt', locale: 'pt-BR', page: 'index.html', title: 'Cursos e certificações', profile: 'Ver no LinkedIn', credential: 'Ver certificado', syllabus: 'Ver conteúdo', issued: 'Emissão', expires: 'Válido até', years: 'Ir para o ano de emissão', undated: 'Sem data de emissão' },
+  { key: 'en', locale: 'en', page: 'en/index.html', title: 'Courses and certifications', profile: 'View on LinkedIn', credential: 'View certificate', syllabus: 'Course details', issued: 'Issued', expires: 'Valid through', years: 'Jump to issue year', undated: 'No issue date' },
 ];
 
 function escape(value) {
@@ -31,13 +31,19 @@ function issuerMark(logo) {
 function list(items, lang, logos) {
   const entries = items.map(item => {
     const name = courseTitle(item, lang.key);
-    const description = [item.issuer, dateLabel(item.issued, lang.locale)];
-    if (item.expires) description.push(lang.expires + ' ' + dateLabel(item.expires, lang.locale));
-    const meta = description.filter(Boolean).map(escape).join(' · ');
+    const metadata = [item.issuer];
+    if (item.issued) metadata.push(lang.issued + ' ' + dateLabel(item.issued, lang.locale));
+    if (item.expires) metadata.push(lang.expires + ' ' + dateLabel(item.expires, lang.locale));
+    const meta = metadata.filter(Boolean).map(escape).join(' · ');
     const logo = item.issuer && Object.hasOwn(logos, item.issuer) ? logos[item.issuer] : null;
     const mark = issuerMark(logo);
-    const link = item.url ? `<a class="credential-link" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${lang.credential}<span class="visually-hidden"> — ${escape(name)}</span></a>` : '';
-    return `      <li class="course-row${logo ? ' with-logo' : ''}">${mark}<div><span class="course-title">${escape(name)}</span>${meta ? '<span class="course-meta">' + meta + '</span>' : ''}${link}</div></li>`;
+    const descriptionLang = item.description?.[lang.key] ? lang.key : Object.keys(item.description || {})[0];
+    const description = descriptionLang ? `<p class="course-description"${descriptionLang === lang.key ? '' : ' lang="' + descriptionLang + '"'}>${escape(item.description[descriptionLang])}</p>` : '';
+    const link = (href, label, className) => `<a class="${className}" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${label}<span class="visually-hidden"> — ${escape(name)}</span></a>`;
+    const links = [];
+    if (item.url) links.push(link(item.url, lang.credential, 'credential-link'));
+    if (item.syllabus && item.syllabus !== item.url) links.push(link(item.syllabus, lang.syllabus, 'syllabus-link'));
+    return `      <li class="course-row${logo ? ' with-logo' : ''}">${mark}<div><h4 class="course-title">${escape(name)}</h4>${meta ? '<span class="course-meta">' + meta + '</span>' : ''}</div>${description}${links.length ? '<div class="course-links">' + links.join(' ') + '</div>' : ''}</li>`;
   });
   return '<ul class="learning-list">\n' + entries.join('\n') + '\n    </ul>';
 }

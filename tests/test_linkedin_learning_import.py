@@ -70,6 +70,42 @@ class LearningImportTests(unittest.TestCase):
         import_learning({"en": en}, self.output)
         self.assertEqual(self.read()[0]["title"], {"pt": "Curso", "en": "Official name"})
 
+    def test_reimport_preserves_descriptions_and_syllabus_and_fills_only_missing_language(self):
+        pt = self.csv("pt", "Cursos.csv", "Nome,Instituição,URL\nCurso,Escola,https://example.org/course/abc\n")
+        import_learning({"pt": pt}, self.output)
+        document = json.loads(self.output.read_text(encoding="utf-8"))
+        item = document["items"][0]
+        item.update(description={"pt": "Descrição revisada."}, syllabus="https://example.org/syllabus/abc")
+        self.output.write_text(json.dumps(document), encoding="utf-8")
+        self.csv("pt", "Cursos.csv", "Nome,Instituição,URL,Descrição do curso,URL da ementa\n"
+                 "Curso,Escola,https://example.org/course/abc,Outro texto,https://example.org/outro\n")
+        en = self.csv("en", "Courses.csv", "Name,Issuer,URL,Course description,Syllabus URL\n"
+                      "Course,School,https://example.org/course/abc,Official course overview,\n")
+        import_learning({"pt": pt, "en": en}, self.output)
+        saved = self.output.read_bytes()
+        record = self.read()[0]
+        self.assertEqual(record["description"], {"pt": "Descrição revisada.", "en": "Official course overview"})
+        self.assertEqual(record["syllabus"], "https://example.org/syllabus/abc")
+        self.csv("en", "Courses.csv", "Name,Issuer,URL\nCourse,School,https://example.org/course/abc\n")
+        self.assertEqual(import_learning({"en": en}, self.output), 1)
+        self.assertEqual(self.output.read_bytes(), saved)
+
+    def test_optional_syllabus_requires_public_https_and_rejects_invalid_description_atomically(self):
+        folder = self.csv("en", "Courses.csv", "Name,Description,Course syllabus URL\n"
+                          "Course,Course outline,https://example.org/course/outline\n")
+        import_learning({"en": folder}, self.output)
+        self.assertEqual(self.read()[0]["syllabus"], "https://example.org/course/outline")
+        self.assertEqual(self.read()[0]["description"], {"en": "Course outline"})
+        source = self.read()[0]
+        for invalid in ({"syllabus": "http://example.org/outline"}, {"syllabus": "https://127.0.0.1/outline"},
+                        {"description": {"fr": "unexpected locale"}}, {"description": {"pt": 123}}):
+            with self.subTest(invalid=invalid):
+                self.output.write_text(json.dumps({"items": [{**source, **invalid}]}), encoding="utf-8")
+                before = self.output.read_bytes()
+                with self.assertRaises(ValueError):
+                    import_learning({"en": folder}, self.output)
+                self.assertEqual(self.output.read_bytes(), before)
+
     def test_untranslated_courses_and_issuer_homepage_are_not_translation_keys(self):
         pt = self.csv("pt", "Cursos.csv", "Nome,URL\nSegurança,https://example.org\nDocker,\n")
         en = self.csv("en", "Courses.csv", "Name,URL\nSecurity,https://example.org\nDocker,\n")

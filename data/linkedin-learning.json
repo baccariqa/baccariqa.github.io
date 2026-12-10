@@ -9,7 +9,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2026-07",
-      "url": "https://www.udemy.com/certificate/UC-529fda4a-def6-4e80-a25b-16966d9fe61b/"
+      "url": "https://www.udemy.com/certificate/UC-529fda4a-def6-4e80-a25b-16966d9fe61b/",
+      "description": {
+        "pt": "Criar módulos reutilizáveis no Tosca e combiná-los em testes de interface e de API.",
+        "en": "Build reusable Tosca modules and combine them to test user interfaces and APIs."
+      },
+      "syllabus": "https://www.udemy.com/course/tricentis-tosca-automation-masterclass-2025/"
     },
     {
       "kind": "certification",
@@ -20,7 +25,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
       "issued": "2026-05",
-      "url": "https://www.udemy.com/certificate/UC-37a58740-d4ff-4ad9-a0fe-d46e543dc442/"
+      "url": "https://www.udemy.com/certificate/UC-37a58740-d4ff-4ad9-a0fe-d46e543dc442/",
+      "description": {
+        "pt": "Automatizar fluxos no navegador e chamadas a APIs REST com Cypress, depois executar os testes no GitHub Actions.",
+        "en": "Automate browser workflows and REST API calls with Cypress, then run the tests in GitHub Actions."
+      },
+      "syllabus": "https://www.udemy.com/course/ninja-do-cypress/"
     },
     {
       "kind": "certification",
@@ -31,7 +41,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "LinkedIn",
       "issued": "2025-10",
-      "url": "https://www.linkedin.com/learning/certificates/0ddcd6fa89a1ad7ed9a4f5d36c1b2060ac83fe0d76132569b388b77805a0ac64/"
+      "url": "https://www.linkedin.com/learning/certificates/0ddcd6fa89a1ad7ed9a4f5d36c1b2060ac83fe0d76132569b388b77805a0ac64/",
+      "description": {
+        "pt": "Escolher os tipos de teste adequados, montar um plano de testes e comunicar defeitos à equipe de desenvolvimento.",
+        "en": "Choose which types of tests to run, write a test plan and report defects to the development team."
+      },
+      "syllabus": "https://www.linkedin.com/learning/programming-foundations-software-testing-qa"
     },
     {
       "kind": "certification",
@@ -42,7 +57,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2025-06",
-      "url": "https://www.udemy.com/certificate/UC-934e0d6c-a99e-4b96-8c6a-8ca702e35c95/"
+      "url": "https://www.udemy.com/certificate/UC-934e0d6c-a99e-4b96-8c6a-8ca702e35c95/",
+      "description": {
+        "pt": "Reconhecer sentimentos e necessidades em uma conversa, escutar com empatia e formular pedidos claros.",
+        "en": "Identify feelings and needs in a conversation, listen with empathy and make clear requests."
+      },
+      "syllabus": "https://www.udemy.com/course/comunicacao-nao-violenta-aprenda-a-se-comunicar-melhor/"
     },
     {
       "kind": "certification",
@@ -52,7 +72,12 @@
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "The Developer's Conference",
-      "issued": "2024-08"
+      "issued": "2024-08",
+      "description": {
+        "pt": "A programação abordou como antecipar testes no desenvolvimento, automatizá-los na integração contínua e usar métricas para discutir qualidade com a equipe.",
+        "en": "The conference track covered moving tests earlier in development, automating them in continuous integration and using metrics to discuss quality with a team."
+      },
+      "syllabus": "https://thedevconf.com/tdc/2024/sao-paulo/trilha-testes-e-quality-management"
     },
     {
       "kind": "certification",
@@ -64,7 +89,12 @@
       "issuer": "Roverstack",
       "issued": "2024-10",
       "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-8561f021-9980-4f98-805e-b0b5e4bc25f5.pdf",
-      "expires": "2034-12"
+      "expires": "2034-12",
+      "description": {
+        "pt": "Escrever cenários de aceitação em Gherkin com a equipe de negócio e automatizar esses exemplos com Cucumber e Ruby.",
+        "en": "Write Gherkin acceptance scenarios with business stakeholders and automate those examples with Cucumber and Ruby."
+      },
+      "syllabus": "https://www.udemy.com/course/bdd-discover/"
     },
     {
       "kind": "certification",
@@ -76,7 +106,12 @@
       "issuer": "Roverstack",
       "issued": "2024-10",
       "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-39303572-6604-42aa-9728-921cac18fda4.pdf",
-      "expires": "2034-12"
+      "expires": "2034-12",
+      "description": {
+        "pt": "Configurar testes Cypress para rodar em vários navegadores no GitHub Actions e consultar relatórios e capturas de tela de cada execução.",
+        "en": "Set up Cypress tests to run across browsers in GitHub Actions and review each run’s reports and screenshots."
+      },
+      "syllabus": "https://www.udemy.com/course/testes-continuos-em-cypress-no-github-actions/"
     },
     {
       "kind": "certification",
@@ -88,7 +123,12 @@
       "issuer": "Roverstack",
       "issued": "2024-10",
       "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-125e6678-1989-476e-87b6-a33e8181d560.pdf",
-      "expires": "2034-12"
+      "expires": "2034-12",
+      "description": {
+        "pt": "Testar uma API REST com Cypress, consultar os dados gravados no MongoDB e verificar mensagens no RabbitMQ.",
+        "en": "Test a REST API with Cypress, inspect the data stored in MongoDB and check messages in RabbitMQ."
+      },
+      "syllabus": "https://www.udemy.com/course/testando-api-rest-com-cypress/"
     },
     {
       "kind": "certification",
@@ -100,7 +140,12 @@
       "issuer": "Roverstack",
       "issued": "2024-10",
       "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-4703a7af-fa8f-4fc2-bd0d-6cf3c174893f.pdf",
-      "expires": "2034-12"
+      "expires": "2034-12",
+      "description": {
+        "pt": "Simular a posição do usuário no Cypress e verificar como um mapa responde a diferentes coordenadas.",
+        "en": "Simulate a user’s location in Cypress and check how a map responds to different coordinates."
+      },
+      "syllabus": "https://www.udemy.com/course/testes-de-mapas-geolocalizacao-e-componentes-com-cypress/"
     },
     {
       "kind": "certification",
@@ -111,7 +156,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
       "issued": "2024-07",
-      "url": "https://www.udemy.com/certificate/UC-f3babfb0-b5b8-47d6-8e60-94d7f13a6ba5/"
+      "url": "https://www.udemy.com/certificate/UC-f3babfb0-b5b8-47d6-8e60-94d7f13a6ba5/",
+      "description": {
+        "pt": "Executar testes de regressão do Robot Framework no GitHub Actions e reunir os relatórios e as capturas de tela de cada rodada.",
+        "en": "Run Robot Framework regression tests in GitHub Actions and collect the reports and screenshots from each run."
+      },
+      "syllabus": "https://www.udemy.com/course/testes-continuos-em-robot-framework-no-github-actions/"
     },
     {
       "kind": "certification",
@@ -122,7 +172,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
       "issued": "2024-07",
-      "url": "https://www.udemy.com/certificate/UC-ff52512e-1af7-4f3d-b517-4ac24aaee892/"
+      "url": "https://www.udemy.com/certificate/UC-ff52512e-1af7-4f3d-b517-4ac24aaee892/",
+      "description": {
+        "pt": "Automatizar ações de quem usa uma aplicação web, como preencher formulários, com palavras-chave do Robot Framework.",
+        "en": "Use Robot Framework keywords to automate actions a user takes in a web application, such as filling out forms."
+      },
+      "syllabus": "https://www.udemy.com/course/robot-express/"
     },
     {
       "kind": "certification",
@@ -133,7 +188,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2024-07",
-      "url": "https://www.udemy.com/certificate/UC-382e0ec0-9a92-41d4-b1ba-82819f10d017/"
+      "url": "https://www.udemy.com/certificate/UC-382e0ec0-9a92-41d4-b1ba-82819f10d017/",
+      "description": {
+        "pt": "Instalar e configurar o Ubuntu, navegar pelas pastas e manipular arquivos pelo terminal.",
+        "en": "Install and configure Ubuntu, navigate directories and manage files from the command line."
+      },
+      "syllabus": "https://www.udemy.com/course/linux-para-iniciantes-ubuntu/"
     },
     {
       "kind": "certification",
@@ -144,7 +204,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
       "issued": "2024-04",
-      "url": "https://www.udemy.com/certificate/UC-42ec60c4-c72a-4fd7-8430-c6de9c74d0ed/"
+      "url": "https://www.udemy.com/certificate/UC-42ec60c4-c72a-4fd7-8430-c6de9c74d0ed/",
+      "description": {
+        "pt": "Localizar elementos da interface com o Appium Inspector e usá-los em testes para Android e iOS com Robot Framework.",
+        "en": "Locate interface elements with Appium Inspector and use them in Robot Framework tests for Android and iOS."
+      },
+      "syllabus": "https://www.udemy.com/course/robot-framework-e-appium-para-android-e-ios/"
     },
     {
       "kind": "certification",
@@ -155,7 +220,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2023-08",
-      "url": "https://www.udemy.com/certificate/UC-ea01a2b6-a3f4-44d2-aa35-157245b9b232/"
+      "url": "https://www.udemy.com/certificate/UC-ea01a2b6-a3f4-44d2-aa35-157245b9b232/",
+      "description": {
+        "pt": "Usar funções e objetos em JavaScript e acessar elementos de uma página pelo DOM do navegador.",
+        "en": "Use JavaScript functions and objects and access page elements through the browser’s DOM."
+      },
+      "syllabus": "https://www.udemy.com/course/javascript-basics-to-advanced/"
     },
     {
       "kind": "certification",
@@ -166,7 +236,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2023-09",
-      "url": "https://www.udemy.com/certificate/UC-9251cf31-4616-4f39-a420-fa4545f687b1/"
+      "url": "https://www.udemy.com/certificate/UC-9251cf31-4616-4f39-a420-fa4545f687b1/",
+      "description": {
+        "pt": "Criar tabelas no MySQL, filtrar registros com SQL e combinar dados de tabelas relacionadas por meio de JOIN.",
+        "en": "Create tables in MySQL, filter records with SQL and use joins to retrieve data from related tables."
+      },
+      "syllabus": "https://www.udemy.com/course/the-ultimate-mysql-crash-course-2021/"
     },
     {
       "kind": "certification",
@@ -177,7 +252,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2024-02",
-      "url": "https://www.udemy.com/certificate/UC-af184b46-8cc4-4cbb-8187-0ae6e4bab8d9/"
+      "url": "https://www.udemy.com/certificate/UC-af184b46-8cc4-4cbb-8187-0ae6e4bab8d9/",
+      "description": {
+        "pt": "Organizar código Python em funções e módulos e representar dados e comportamentos com classes.",
+        "en": "Organize Python code into functions and modules and use classes to represent data and behavior."
+      },
+      "syllabus": "https://www.udemy.com/course/python-programming-beginner-to-advanced/"
     },
     {
       "kind": "certification",
@@ -187,7 +267,12 @@
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
-      "issued": "2024-01"
+      "issued": "2024-01",
+      "description": {
+        "pt": "Dividir telas em componentes reutilizáveis e conectar as telas de um aplicativo com React Navigation.",
+        "en": "Split screens into reusable components and connect them using React Navigation."
+      },
+      "syllabus": "https://www.udemy.com/course/react-native-aprendendo-rapido/"
     },
     {
       "kind": "certification",
@@ -198,7 +283,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2024-02",
-      "url": "https://www.udemy.com/certificate/UC-9547c6e4-86e7-4b42-a9c1-1827c95e74c3/"
+      "url": "https://www.udemy.com/certificate/UC-9547c6e4-86e7-4b42-a9c1-1827c95e74c3/",
+      "description": {
+        "pt": "Criar bibliotecas próprias para Robot Framework e executar suítes de testes em contêineres Docker na integração contínua.",
+        "en": "Write custom Robot Framework libraries and run test suites in Docker containers as part of continuous integration."
+      },
+      "syllabus": "https://www.udemy.com/course/automacao-de-testes-com-robot-framework-avancado/"
     },
     {
       "kind": "certification",
@@ -209,7 +299,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
       "issued": "2023-09",
-      "url": "http://ude.my/UC-59afb057-fb8e-4e69-ba1a-c6405f1c6236"
+      "url": "http://ude.my/UC-59afb057-fb8e-4e69-ba1a-c6405f1c6236",
+      "description": {
+        "pt": "Escrever palavras-chave reutilizáveis e montar duas suítes no Robot Framework, uma para a interface web com Selenium e outra para a API REST com Requests.",
+        "en": "Write reusable Robot Framework keywords and build two test suites, one for a web interface with Selenium and one for a REST API with Requests."
+      },
+      "syllabus": "https://www.udemy.com/course/automacao-de-testes-com-robot-framework-basico/"
     },
     {
       "kind": "certification",
@@ -220,7 +315,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
       "issued": "2022-07",
-      "url": "https://cursos.alura.com.br/certificate/3ae8475a-ca47-48fe-9cf2-0f33e7834abc"
+      "url": "https://cursos.alura.com.br/certificate/3ae8475a-ca47-48fe-9cf2-0f33e7834abc",
+      "description": {
+        "pt": "Definir critérios de aceitação para histórias de usuário, priorizar o backlog do produto e considerar riscos no planejamento.",
+        "en": "Define acceptance criteria for user stories, prioritize the product backlog and account for risk when planning."
+      },
+      "syllabus": "https://www.alura.com.br/curso-online-scrum-parte-4"
     },
     {
       "kind": "certification",
@@ -231,7 +331,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
       "issued": "2022-06",
-      "url": "https://cursos.alura.com.br/certificate/503deb78-0a1b-4610-b39d-790df826a53b"
+      "url": "https://cursos.alura.com.br/certificate/503deb78-0a1b-4610-b39d-790df826a53b",
+      "description": {
+        "pt": "Formular a justificativa de negócio de um projeto Scrum, identificar as responsabilidades iniciais e definir como medir os benefícios esperados.",
+        "en": "Build the business case for a Scrum project, clarify responsibilities at the outset and define how to measure the expected benefits."
+      },
+      "syllabus": "https://www.alura.com.br/curso-online-scrum-parte-3"
     },
     {
       "kind": "certification",
@@ -242,7 +347,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
       "issued": "2022-06",
-      "url": "https://cursos.alura.com.br/certificate/06b0485e-cce4-48f2-a43c-0b86807e3aaa"
+      "url": "https://cursos.alura.com.br/certificate/06b0485e-cce4-48f2-a43c-0b86807e3aaa",
+      "description": {
+        "pt": "Identificar em que projetos aplicar Scrum e reconhecer como uma equipe organiza o trabalho para fazer entregas frequentes.",
+        "en": "Identify where Scrum applies and how a team organizes its work to deliver frequently."
+      },
+      "syllabus": "https://www.alura.com.br/curso-online-scrum-parte-1"
     },
     {
       "kind": "certification",
@@ -253,7 +363,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
       "issued": "2022-06",
-      "url": "https://cursos.alura.com.br/certificate/65c5892b-88c4-4725-b652-ecce12c3ca99"
+      "url": "https://cursos.alura.com.br/certificate/65c5892b-88c4-4725-b652-ecce12c3ca99",
+      "description": {
+        "pt": "Relacionar os valores do Manifesto Ágil a decisões sobre liderança, organização da equipe e gestão de projetos Scrum.",
+        "en": "Connect Agile Manifesto values to decisions about leadership, team organization and Scrum project management."
+      },
+      "syllabus": "https://www.alura.com.br/curso-online-scrum-parte-2"
     },
     {
       "kind": "certification",
@@ -264,7 +379,12 @@
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
       "issued": "2022-05",
-      "url": "https://cursos.alura.com.br/certificate/0e655ab9-e0bc-4c92-97fc-d39ca1ea03c0"
+      "url": "https://cursos.alura.com.br/certificate/0e655ab9-e0bc-4c92-97fc-d39ca1ea03c0",
+      "description": {
+        "pt": "Elaborar um plano com cenários e casos de teste, executar as verificações e registrar os defeitos encontrados.",
+        "en": "Write a plan with test scenarios and cases, run the checks and document the defects found."
+      },
+      "syllabus": "https://www.alura.com.br/curso-online-quality-assurance-plano-testes-gestao-bugs"
     }
   ],
   "complete": true

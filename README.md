@@ -26,7 +26,7 @@ Passe o ZIP oficial ou a pasta com os CSVs no idioma dos títulos. Se houver ape
 python scripts/import_linkedin_learning.py --pt "exportacao-pt.zip" --en "exportacao-en"
 ```
 
-O importador local lê apenas cursos e certificações e combina os registros com `data/linkedin-learning.json`. Conserva títulos oficiais, emissor, datas e links públicos disponíveis. Quando há um título em um único idioma, as duas versões exibem o original. Dados de contato e IDs privados ficam fora da base publicada. Revise as alterações no JSON antes de gerar o site e os PDFs.
+O importador local lê apenas cursos e certificações e combina os registros com `data/linkedin-learning.json`. Conserva títulos oficiais, emissor, datas e links públicos disponíveis. As descrições em `description.pt` e `description.en` e a página de conteúdo em `syllabus` aparecem na aba Cursos e são preservadas na próxima importação. Quando há texto em um único idioma, as duas versões exibem o original. Dados de contato e IDs privados ficam fora da base publicada. Revise as alterações no JSON antes de gerar o site e os PDFs.
 
 ## Gerar e verificar
 

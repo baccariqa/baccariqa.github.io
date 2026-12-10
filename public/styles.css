@@ -16,11 +16,12 @@
   color-scheme: light;
   --body: "DM Sans", Arial, sans-serif;
   --display: "Manrope", "DM Sans", Arial, sans-serif;
-  --paper: #e8eee7;
-  --surface: #f3f6ef;
-  --ink: #22342b;
-  --muted: #475c50;
-  --line: #bdccc0;
+  --paper: #dce4d9;
+  --canvas-warm: #e8e5d9;
+  --surface: #eef0e7;
+  --ink: #25382e;
+  --muted: #45584b;
+  --line: #b4c2b4;
   --accent: #245f49;
   --action: #17654f;
   --on-accent: #fff;
@@ -35,21 +36,24 @@
   --control-edge: color-mix(in srgb, var(--muted) 68%, var(--surface));
   --control-radius: .5rem;
   color: var(--ink);
-  background: var(--paper) url("/assets/qa-field.svg?v=jade-1") repeat;
+  background-color: var(--paper);
+  background-image: url("/assets/qa-field.svg?v=jade-1"), linear-gradient(92deg, var(--canvas-warm), var(--paper) 80%);
+  background-repeat: repeat, no-repeat;
   font-family: var(--body);
   font-synthesis: none;
 }
 @media (min-width: 48rem) {
-  :root { background-size: 340px auto; }
+  :root { background-size: 340px auto, cover; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --pact-filter: invert(1);
-  --paper: #28332d;
-  --surface: #303d35;
+  --paper: #364139;
+  --canvas-warm: #3a3d34;
+  --surface: #3b483f;
   --ink: #eef4ed;
   --muted: #c0cec3;
-  --line: #4d6053;
+  --line: #596b5e;
   --accent: #b0d9bf;
   --action: #a7d5b8;
   --on-accent: #1d3628;
@@ -60,11 +64,12 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --pact-filter: invert(1);
-    --paper: #28332d;
-    --surface: #303d35;
+    --paper: #364139;
+    --canvas-warm: #3a3d34;
+    --surface: #3b483f;
     --ink: #eef4ed;
     --muted: #c0cec3;
-    --line: #4d6053;
+    --line: #596b5e;
     --accent: #b0d9bf;
     --action: #a7d5b8;
     --on-accent: #1d3628;
@@ -142,7 +147,7 @@ h3 { line-height: 1.22; }
 .resume-link, .section-link { min-height: 44px; }
 .portrait { width: 100%; max-width: 25.5rem; justify-self: end; }
 .hero-art {
-  --portrait-fade: radial-gradient(ellipse 94% 100% at 50% 0%, #000 76%, rgba(0,0,0,.74) 90%, transparent 100%);
+  --portrait-fade: radial-gradient(ellipse 94% 100% at 50% 0%, #000 68%, rgba(0,0,0,.68) 84%, transparent 99%);
   display: block;
   width: 100%;
   height: auto;
