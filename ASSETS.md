@@ -2,7 +2,7 @@
 
 ## Portrait and visual identity
 
-Bruno supplied the color photograph used to create the [transparent portfolio avatar](public/assets/bruno-avatar.webp). The cutout keeps the original photographic RGB values for every visible pixel, with a separate alpha mask for the silhouette. CSS feathers the lower torso. The [photograph with its original background](public/assets/bruno-baccari.webp) is also used in the About section and social previews.
+Bruno supplied the color photograph used to create the [transparent portfolio avatar](public/assets/bruno-avatar.webp). The cutout keeps the original photographic RGB values for every visible pixel, with a separate alpha mask for the silhouette. CSS feathers the lower torso. The home and About pages use the same cutout. Social previews use the [photograph with its original background](public/assets/bruno-baccari.webp).
 
 The original [B and check mark monogram](public/favicon.svg) is shared by the favicon and the site header. The [static background pattern](public/assets/qa-field.svg) repeats small QA symbols in both themes.
 

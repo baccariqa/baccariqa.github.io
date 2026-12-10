@@ -60,6 +60,53 @@ async function expectPact(page, id, theme) {
   })).toBeGreaterThanOrEqual(65);
 }
 
+async function checkPortraitMotion(page, image, mobile, release, checkReduced = false) {
+  await image.scrollIntoViewIfNeeded();
+  const box = await image.boundingBox();
+  const center = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const edge = { x: box.x + box.width * .9, y: box.y + box.height * .66 };
+  const matrix = () => image.evaluate(img => {
+    const transform = getComputedStyle(img).transform;
+    const m = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+    return [m.m41, m.m42, m.a, m.b, m.c, m.d];
+  });
+  const session = mobile ? await page.context().newCDPSession(page) : null;
+  const touch = (type, points) => session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  try {
+    if (mobile) {
+      await touch('touchStart', [center]);
+      await touch('touchMove', [edge]);
+    } else {
+      await page.mouse.move(center.x, center.y);
+      await page.mouse.move(edge.x, edge.y);
+    }
+    await expect.poll(async () => Math.abs((await matrix())[0])).toBeGreaterThan(1);
+    await image.evaluate(img => Promise.all(img.getAnimations().map(animation => animation.finished)));
+    const [x, y, ...axes] = await matrix();
+    expect(Math.abs(x)).toBeLessThanOrEqual(4.01);
+    expect(Math.abs(y)).toBeGreaterThan(.1);
+    expect(Math.abs(y)).toBeLessThanOrEqual(3.01);
+    expect(axes).toEqual([1, 0, 0, 1]);
+    const opposite = { x: box.x + box.width * .1, y: center.y };
+    if (mobile) await touch('touchMove', [opposite]);
+    else await page.mouse.move(opposite.x, opposite.y);
+    await expect.poll(async () => Math.sign((await matrix())[0])).toBe(-Math.sign(x));
+    if (checkReduced) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect.poll(matrix).toEqual([0, 0, 1, 0, 0, 1]);
+      if (mobile) await touch('touchMove', [{ x: center.x - box.width * .2, y: center.y }]);
+      else await page.mouse.move(center.x - box.width * .2, center.y);
+      await image.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect(await matrix()).toEqual([0, 0, 1, 0, 0, 1]);
+    }
+    if (mobile) await touch(release, []);
+    else await page.mouse.move(0, 0);
+    await expect.poll(matrix).toEqual([0, 0, 1, 0, 0, 1]);
+  } finally {
+    if (session) await session.detach();
+  }
+}
+
 for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en', 'AI', 'All']]) {
   test(`catalog, filters and accessibility: ${lang}`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
@@ -102,6 +149,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('#home video, .portrait-toggle, .portrait :is(button, a, [role="button"])')).toHaveCount(0);
     await expect(portrait).toHaveCSS('animation-name', 'none');
     await expect(portrait).toHaveCSS('filter', 'none');
+    await checkPortraitMotion(page, portrait, testInfo.project.name === 'mobile', 'touchEnd');
     await expect(page.locator('.portrait')).toHaveCSS('background-image', 'none');
     if (testInfo.project.name === 'mobile') {
       const viewport = page.viewportSize();
@@ -146,6 +194,9 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     const aboutPhoto = about.locator('.about-portrait img');
     await expect(aboutPhoto).toHaveAttribute('src', await portrait.getAttribute('src'));
     await expect.poll(() => aboutPhoto.evaluate(img => img.complete && img.naturalWidth === 460)).toBe(true);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await checkPortraitMotion(page, aboutPhoto, testInfo.project.name === 'mobile', 'touchCancel', lang === 'en');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const fade = await portrait.evaluate(img => getComputedStyle(img).maskImage);
     expect(fade).toContain('radial-gradient');
     await expect(aboutPhoto).toHaveCSS('mask-image', fade);

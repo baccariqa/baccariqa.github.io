@@ -162,6 +162,14 @@ h3 { line-height: 1.22; }
 .button svg, .resume-link svg, .section-link svg { width: 17px; height: 17px; }
 .resume-link, .section-link { min-height: 44px; }
 .portrait { width: 100%; max-width: 25.5rem; justify-self: end; }
+.portrait-frame { display: block; min-width: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-frame { touch-action: pan-y pinch-zoom; }
+  .portrait-frame img {
+    transform: var(--portrait-offset, none);
+    transition: transform 160ms ease-out;
+  }
+}
 .hero-art {
   --portrait-fade: radial-gradient(ellipse 94% 100% at 50% 0%, #000 68%, rgba(0,0,0,.68) 84%, transparent 99%);
   display: block;

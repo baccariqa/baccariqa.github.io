@@ -1,10 +1,10 @@
 import { animate } from './assets/vendor/motion-mini.js';
 
-const reducedMotion = '(prefers-reduced-motion: reduce)';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const running = new Map();
 
 function play(element, keyframes, duration) {
-  if (!element || matchMedia(reducedMotion).matches || running.has(element)) return;
+  if (!element || reducedMotion.matches || running.has(element)) return;
   const animation = animate(element, keyframes, { duration, ease: 'easeOut' });
   running.set(element, animation);
   animation.finished.then(() => {
@@ -12,8 +12,34 @@ function play(element, keyframes, duration) {
   });
 }
 
+function relativePosition(point, start, size) {
+  return Math.max(-1, Math.min(1, (point - start) * 2 / size - 1));
+}
+
+for (const frame of document.querySelectorAll('.portrait-frame')) {
+  const photo = frame.querySelector('img');
+  function follow(event) {
+    if (!event.isPrimary || reducedMotion.matches) return;
+    const box = frame.getBoundingClientRect();
+    const x = 4 * relativePosition(event.clientX, box.left, box.width);
+    const y = 3 * relativePosition(event.clientY, box.top, box.height);
+    photo.style.setProperty('--portrait-offset', `translate(${x}px, ${y}px)`);
+  }
+  function recenter() {
+    photo.style.removeProperty('--portrait-offset');
+  }
+  frame.addEventListener('pointerdown', follow);
+  frame.addEventListener('pointermove', follow);
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
+    frame.addEventListener(type, recenter);
+  }
+  reducedMotion.addEventListener('change', recenter);
+  document.addEventListener('portfolio:page-changed', recenter);
+  window.addEventListener('blur', recenter);
+}
+
 if ('animate' in Element.prototype) {
-  matchMedia(reducedMotion).addEventListener('change', event => {
+  reducedMotion.addEventListener('change', event => {
     if (event.matches) {
       for (const animation of running.values()) animation.complete();
       running.clear();
