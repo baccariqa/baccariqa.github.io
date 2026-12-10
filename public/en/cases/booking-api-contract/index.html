@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API contracts with Pact · Bruno Baccari</title>
+  <meta name="description" content="The booking client expects an integer price. Would the test catch a mismatch in that field?">
+  <link rel="canonical" href="https://baccariqa.github.io/en/cases/booking-api-contract/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/booking-api-contract/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="API contracts with Pact · Bruno Baccari">
+  <meta property="og:description" content="The booking client expects an integer price. Would the test catch a mismatch in that field?">
+  <meta property="og:url" content="https://baccariqa.github.io/en/cases/booking-api-contract/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/en/cases/booking-api-contract/#article","url":"https://baccariqa.github.io/en/cases/booking-api-contract/","mainEntityOfPage":"https://baccariqa.github.io/en/cases/booking-api-contract/","headline":"API contracts with Pact","description":"The booking client expects an integer price. Would the test catch a mismatch in that field?","inLanguage":"en","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/brunobaccari/pact-api-contracts","https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to the case study</a>
+  <header><nav class="case-nav" aria-label="Portfolio">
+    <a class="case-home" href="/en/#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/casos/contrato-de-reservas/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Pact · JavaScript · Restful Booker</p>
+        <h1>API contracts with Pact</h1>
+        <p class="case-question">The booking client expects an integer price. Would the test catch a mismatch in that field?</p>
+        <p class="case-author">By <a href="/en/#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Scenario</h2>
+        <div><p>The client builds a booking summary from the public Restful Booker API. Its contract describes the data it uses for a paid deposit, a pending deposit and a request for a deleted booking.</p></div>
+      </section>
+      <section><h2>What the test checks</h2>
+        <div><p>The consumer generates the contract. Pact verifies it against the hosted service using bookings created during the run. As a control, the test changes the expected type of totalprice to a string and requires the verifier to identify that field.</p></div>
+      </section>
+      <section><h2>Evidence</h2>
+        <div><p>The workflow reports the contract verification, the deliberately introduced mismatch and the cleanup result. For each booking it creates, the test deletes the record and checks for HTTP 404.</p>
+          <p class="case-sources"><a href="https://github.com/brunobaccari/pact-api-contracts">Project source</a><a href="https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365">GitHub Actions run</a></p></div>
+      </section>
+      <section><h2>Limits</h2>
+        <div><p>The demo service is shared and may restart. The project checks the consumer against the available API. The provider controls which version it deploys.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/en/#featured">Other projects</a><a href="/en/#contact">Contact</a></div></footer>
+</body>
+</html>

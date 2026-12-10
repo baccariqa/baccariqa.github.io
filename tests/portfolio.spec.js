@@ -1,14 +1,99 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
+const learning = require('../data/linkedin-learning.json');
+const issuerLogos = require('../data/learning-issuers.json');
+const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
+const { expectSectionAlignment } = require('./alignment.cjs');
+
+const views = ['home', 'needs', 'featured', 'projects', 'experience', 'courses', 'about'];
+
+async function expectView(page, id) {
+  const visible = page.locator('main [data-page]:visible');
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toHaveAttribute('data-page', id);
+  await expect(page.locator('#' + id)).toBeVisible();
+  const bounds = await visible.boundingBox();
+  const viewport = await page.evaluate(() => ({ width: innerWidth, wide: matchMedia('(min-width: 48rem)').matches }));
+  expect(bounds.width).toBeLessThanOrEqual(viewport.width);
+  if (id === 'home') {
+    const portrait = await page.locator('.hero .portrait').boundingBox();
+    const copy = await page.locator('.hero-copy').boundingBox();
+    if (viewport.wide) expect(portrait.x).toBeGreaterThanOrEqual(copy.x + copy.width - 1);
+    else expect(copy.y).toBeGreaterThanOrEqual(portrait.y + portrait.height - 1);
+  }
+  if (id === 'featured') {
+    const columns = await page.locator('.featured-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    if (viewport.wide) expect(columns).toBeGreaterThan(1);
+    else expect(columns).toBe(1);
+  }
+}
+
+async function visitView(page, id) {
+  const url = new URL(page.url());
+  url.hash = id;
+  await page.goto(url.href);
+  await expectView(page, id);
+}
+
+async function expectLogoImages(images) {
+  for (const logo of await images.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(logo).toHaveAttribute('alt', '');
+  }
+}
+
+async function expectPact(page, id, theme) {
+  const pact = page.locator('#' + id + ' img[src$="/pact.svg"]');
+  await expect(pact).toHaveCount(1);
+  await expect(pact).toBeVisible();
+  await pact.scrollIntoViewIfNeeded();
+  await expect(pact).toHaveCSS('object-fit', 'contain');
+  await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(pact).toHaveCSS('filter', theme === 'dark' ? 'invert(1)' : 'none');
+  await expect.poll(() => pact.evaluate(img => {
+    const style = getComputedStyle(img);
+    const width = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const height = img.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    return Math.min(width, height * img.naturalWidth / img.naturalHeight);
+  })).toBeGreaterThanOrEqual(65);
+}
 
 for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en', 'AI', 'All']]) {
   test(`catalog, filters and accessibility: ${lang}`, async ({ page }, testInfo) => {
+    test.setTimeout(180_000);
+    const mediaRequests = [];
+    page.on('request', request => {
+      if (/\.mp4$/i.test(new URL(request.url()).pathname)) mediaRequests.push(request.url());
+    });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(path);
+    await expect(page.locator('main [data-page]')).toHaveCount(views.length);
+    await expectView(page, 'home');
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-    const portrait = page.locator('.hero img.hero-art');
-    await expect(portrait).toHaveAttribute('src', '/assets/bruno-baccari.webp');
-    await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(page.getByRole('heading', { level: 1, name: 'Bruno Baccari' })).toBeInViewport();
+    await expect(page.locator('.hero .intro')).toBeVisible();
+    const portrait = page.locator('.hero .portrait img');
+    await expect(portrait).toHaveAttribute('src', '/assets/bruno-avatar.webp');
+    await expect(portrait).toHaveAttribute('alt', /Bruno Baccari/i);
+    await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
+    const pixels = await portrait.evaluate(img => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 32;
+      const context = canvas.getContext('2d');
+      context.drawImage(img, 0, 0, 32, 32);
+      return Array.from(context.getImageData(0, 0, 32, 32).data).filter((_, i) => i % 4 === 3);
+    });
+    expect(pixels).toContain(0);
+    expect(pixels.some(opacity => opacity >= 250)).toBe(true);
+    const avatarFile = await page.request.get('/assets/bruno-avatar.webp');
+    expect(avatarFile.ok()).toBe(true);
+    const bytes = await avatarFile.body();
+    expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
+    if (bytes.toString('ascii', 12, 16) === 'VP8X') expect(bytes[20] & 2).toBe(0);
+    await expect(page.locator('#home video, .portrait-toggle, .portrait :is(button, a, [role="button"])')).toHaveCount(0);
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const resume = page.locator('.hero .resume-link');
     const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
     await expect(resume).toHaveAttribute('href', resumePath);
@@ -20,9 +105,92 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('.skip')).toBeFocused();
     await expect(page.locator('.skip')).toBeInViewport();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#main$/);
-    await page.locator('.hero .button[href="#featured"]').click();
+    await expect.poll(() => page.evaluate(() => document.querySelector('main').contains(document.activeElement))).toBe(true);
+    await expectView(page, 'home');
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.hero .button')).toBeFocused();
+    const primary = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'}).getByRole('link');
+    expect(await primary.evaluateAll(links => links.map(link => link.hash))).toEqual(['#experience', '#needs', '#home', '#courses', '#about']);
+    if (testInfo.project.name === 'desktop') {
+      const bar = page.locator('header nav');
+      for (const [link, edge] of [[primary.first(), 'left'], [primary.last(), 'right']]) {
+        await link.hover();
+        const outsideHitsNav = await bar.evaluate((nav, edge) => {
+          const box = nav.getBoundingClientRect();
+          const x = edge === 'left' ? box.left + 5.5 : box.right - 5.5;
+          return nav.contains(document.elementFromPoint(x, box.top + 1.5));
+        }, edge);
+        expect(outsideHitsNav).toBe(false);
+        await link.focus();
+        await expect(link).toBeFocused();
+      }
+    }
+    await primary.first().click();
+    await expectView(page, 'experience');
+    const bar = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'});
+    const center = await bar.evaluate(nav => {
+      const bounds = nav.getBoundingClientRect();
+      const home = nav.querySelector('[href="#home"]');
+      const icon = home.querySelector('svg');
+      const circle = icon.getBoundingClientRect();
+      const padding = getComputedStyle(icon);
+      const x = circle.left + circle.width / 2;
+      const y = circle.top + 5;
+      const labels = Array.from(nav.querySelectorAll('a > span'), label => label.getBoundingClientRect().bottom);
+      const radius = padding.borderTopLeftRadius;
+      return { width: circle.width, height: circle.height, lift: bounds.top - circle.top, x, y,
+        radius: radius.endsWith('%') ? circle.width * parseFloat(radius) / 100 : parseFloat(radius),
+        fill: padding.backgroundColor,
+        glyph: icon.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight),
+        centered: Math.abs(x - bounds.left - bounds.width / 2), labels: Math.max(...labels) - Math.min(...labels),
+        hit: home.contains(document.elementFromPoint(x, y)) };
+    });
+    expect(center.width).toBe(56);
+    expect(center.height).toBe(56);
+    expect(center.radius).toBeGreaterThanOrEqual(28);
+    expect(center.fill).not.toBe('rgba(0, 0, 0, 0)');
+    expect(center.glyph).toBe(26);
+    expect(Math.abs(center.lift - 22)).toBeLessThanOrEqual(1);
+    expect(center.centered).toBeLessThanOrEqual(1);
+    expect(center.labels).toBeLessThanOrEqual(1);
+    expect(center.hit).toBe(true);
+    if (testInfo.project.name === 'mobile') await page.touchscreen.tap(center.x, center.y);
+    else await page.mouse.click(center.x, center.y);
+    await expectView(page, 'home');
+    await expect(primary.nth(2)).toHaveAttribute('aria-current', 'page');
+    await page.locator('.hero .button[href="#needs"]').click();
+    await expectView(page, 'needs');
+    await expect(page.getByRole('heading', {name: lang === 'en' ? 'What would you like to explore?' : 'O que você quer explorar?'})).toBeInViewport();
+    const interests = { web: 11, api: 5, mobile: 5, ai: 2, performance: 1, all: 24 };
+    await expect(page.locator('.interest-options a')).toHaveCount(Object.keys(interests).length);
+    for (const [area, count] of Object.entries(interests)) {
+      await page.locator(`.interest-options a[data-interest="${area}"]`).click();
+      await expectView(page, 'projects');
+      await expect(page.locator('#projects-title')).toBeFocused();
+      await expect(page).toHaveURL(url => url.hash === '#projects' && url.searchParams.get('area') === area);
+      await expect(page.locator(`[data-filter="${area}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.project-card:visible')).toHaveCount(count);
+      await page.goBack();
+      await expectView(page, 'needs');
+      if (area === 'web') {
+        await page.goForward();
+        await expectView(page, 'projects');
+        await expect(page.locator('.project-card:visible')).toHaveCount(count);
+        await page.goBack();
+        await expectView(page, 'needs');
+      }
+    }
+    await page.locator('#needs a[href="#featured"]').click();
+    await expectView(page, 'featured');
     await expect(page.locator('#featured .feature').first()).toBeInViewport();
+    await expectLogoImages(page.locator('#featured .feature-logo'));
+    await page.locator('.page-tabs:visible a[href="#needs"]').click();
+    await expectView(page, 'needs');
+    await page.goBack();
+    await expectView(page, 'featured');
+    await page.goForward();
+    await expectView(page, 'needs');
     const disclosure = page.locator('.board details').first();
     const summary = disclosure.locator('summary');
     await summary.focus();
@@ -39,10 +207,51 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
 
     await expect(page.locator('.theme-toggle')).toHaveCount(1);
     await expect(page.locator('#language')).toHaveValue(lang === 'en' ? 'en' : 'pt');
+    await page.locator('.nav nav a[href="#experience"]').click();
+    await expectView(page, 'experience');
     await expect(page.locator('.timeline > li')).toHaveCount(4);
     await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'BRK Ambiental']);
     await expect(page.locator('.career-attachment')).toHaveCount(4);
     await expect(page.locator('.education .company-logo img')).toHaveCount(1);
+    await expectLogoImages(page.locator('#experience .company-logo img, #experience .career-attachment img'));
+    await page.locator('header nav a[href="#courses"]').click();
+    await expectView(page, 'courses');
+    const code = lang === 'en' ? 'en' : 'pt';
+    const years = coursesByYear(learning.items, code);
+    const ordered = [...years.values()].flat();
+    expect(learning.items.length).toBeGreaterThan(0);
+    expect(ordered).toHaveLength(learning.items.length);
+    const rows = page.locator('#courses .learning-list > li:visible');
+    await expect(rows).toHaveCount(ordered.length);
+    await expect(rows.locator('.course-title')).toHaveText(ordered.map(course => courseTitle(course, code)));
+    const columns = await page.locator('.course-year .learning-list').first().evaluate(list => getComputedStyle(list).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(await page.evaluate(() => matchMedia('(min-width: 48rem)').matches ? 2 : 1));
+    const labels = [...years.keys()].map(year => String(year || (code === 'pt' ? 'Sem data de emissão' : 'No issue date')));
+    await expect(page.locator('.course-year h3')).toHaveText(labels);
+    const yearLinks = page.locator('.course-years a');
+    if (years.size > 1) await expect(yearLinks).toHaveText(labels);
+    else await expect(yearLinks).toHaveCount(0);
+    const initialTheme = await page.locator('.theme-toggle').getAttribute('data-current');
+    for (const [index, course] of ordered.entries()) {
+      const row = rows.nth(index);
+      if (course.issuer) await expect(row.locator('.course-meta')).toContainText(course.issuer);
+      const logo = row.locator('.issuer-logo:visible');
+      const asset = issuerLogos[course.issuer];
+      if (asset) {
+        await expect(logo).toHaveAttribute('src', typeof asset === 'string' ? asset : asset[initialTheme]);
+        await expectLogoImages(logo);
+      } else {
+        await expect(logo).toHaveCount(0);
+      }
+      if (course.url) await expect(row.locator('.credential-link')).toHaveAttribute('href', course.url);
+      else await expect(row.locator('.credential-link')).toHaveCount(0);
+    }
+    for (const [index, link] of (await yearLinks.all()).entries()) {
+      await link.click();
+      const heading = page.locator('.course-year h3').nth(index);
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+    }
     const canonical = `https://baccariqa.github.io${path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute('href', 'https://baccariqa.github.io/');
@@ -53,27 +262,10 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       mainEntity: { '@type': 'Person', '@id': 'https://baccariqa.github.io/#bruno-baccari', name: 'Bruno Baccari',
         sameAs: ['https://github.com/baccariqa', 'https://www.linkedin.com/in/baccari/'] } });
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await visitView(page, 'projects');
     await expect(page.locator('.project-card:visible')).toHaveCount(24);
     await expect(page.locator('.project-card .project-logos')).toHaveCount(24);
-    for (const logo of await page.locator('.project-logos img, .feature-logo, .company-logo img, .career-attachment img').all()) {
-      await logo.scrollIntoViewIfNeeded();
-      await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-      await expect(logo).toHaveAttribute('alt', '');
-    }
-    for (const section of ['#featured', '#projects']) {
-      const pact = page.locator(section + ' img[src$="/pact.svg"]');
-      await expect(pact).toHaveCount(1);
-      await expect(pact).toHaveCSS('object-fit', 'contain');
-      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-      await expect(pact).toHaveCSS('filter', 'none');
-      const paintedWidth = await pact.evaluate(img => {
-        const style = getComputedStyle(img);
-        const width = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-        const height = img.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-        return Math.min(width, height * img.naturalWidth / img.naturalHeight);
-      });
-      expect(paintedWidth).toBeGreaterThanOrEqual(65);
-    }
+    await expectLogoImages(page.locator('#projects .project-logos img'));
     await page.locator('#projects').scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('frameworks.png'), fullPage: true });
     await page.getByRole('button', { name: ai, exact: true }).click();
@@ -103,44 +295,69 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await page.getByRole('searchbox').fill('robot framework');
     await expect(page.locator('.project-card:visible')).toHaveCount(4);
     await page.locator('#reset-filters').click();
-    await page.locator('.needs a[href="?area=ai#projects"]').click();
+    await page.locator('.page-tabs:visible a[href="#needs"]').click();
+    await expectView(page, 'needs');
+    await page.locator('.interest-options a[data-interest="ai"]').click();
+    await expectView(page, 'projects');
     await expect(page.locator('.project-card:visible')).toHaveCount(2);
     await page.locator('#language').selectOption(lang === 'en' ? 'pt' : 'en');
+    await expectView(page, 'projects');
+    await expect(page).toHaveURL(url => url.hash === '#projects' && url.searchParams.get('area') === 'ai');
     await expect(page.locator('.project-card:visible')).toHaveCount(2);
     await page.locator('#language').selectOption(lang === 'en' ? 'en' : 'pt');
     await page.locator('#reset-filters').click();
-    await page.locator('.nav-contact').click();
+    await visitView(page, 'home');
+    await page.goto(new URL('#contact', page.url()).href);
+    await expectView(page, 'home');
     await expect(page.locator('#contact')).toBeInViewport();
-    await expect(page.locator('#contact .button')).toHaveAttribute('href', 'https://www.linkedin.com/in/baccari/');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await page.locator('.board').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    if (testInfo.project.name === 'mobile') {
-      await page.setViewportSize({ width: 320, height: 740 });
-      for (const field of ['#language', '#framework', '#project-search']) {
-        expect(await page.locator(field).evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+    await expect(page.locator('#contact a[href="https://www.linkedin.com/in/baccari/"]')).toBeVisible();
+    await expect(page.locator('#contact a[href="https://github.com/baccariqa"]')).toBeVisible();
+    await expect(page.locator('#contact a[href*="upwork.com/"]')).toBeVisible();
+    const mobile = testInfo.project.name === 'mobile';
+    if (mobile) await page.setViewportSize({ width: 320, height: 740 });
+    for (const theme of ['light', 'dark']) {
+      if (theme === 'dark') await page.locator('.theme-toggle').click();
+      await expect(page.locator('.theme-toggle')).toHaveAttribute('data-current', theme);
+      for (const id of views) {
+        await visitView(page, id);
+        await expectSectionAlignment(page, id);
+        if (id === 'needs') await expect(page.locator('.board')).toHaveCSS('animation-name', 'none');
+        if (id === 'featured' || id === 'projects') await expectPact(page, id, theme);
+        if (id === 'courses') {
+          for (const asset of Object.values(issuerLogos)) {
+            const url = typeof asset === 'string' ? asset : asset[theme];
+            const logo = page.locator(`#courses .issuer-logo[src="${url}"]:visible`).first();
+            await expectLogoImages(logo);
+            await expect(logo).toHaveCSS('object-fit', 'contain');
+            await expect(logo).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+            await expect(logo).toHaveCSS('border-width', '0px');
+          }
+        }
+        if (id === 'projects' && theme === 'dark') {
+          for (const strip of await page.locator('.project-logos').all()) {
+            await expect(strip).toHaveCSS('background-image', 'none');
+            await expect(strip).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+          }
+          await page.screenshot({ path: testInfo.outputPath('dark-theme.png'), fullPage: true });
+        }
+        if (mobile && theme === 'light') {
+          const fields = page.locator('#language:visible, #framework:visible, #project-search:visible');
+          for (const field of await fields.all()) {
+            expect(await field.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+          }
+          const targets = page.locator('.nav a:visible, .nav button:visible, #language, .hero-note a:visible, .card-links a:visible');
+          for (const target of await targets.all()) {
+            const bounds = await target.boundingBox();
+            expect(bounds.width).toBeGreaterThanOrEqual(44);
+            expect(bounds.height).toBeGreaterThanOrEqual(44);
+          }
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(audit.violations, [lang, id, theme].join(' / ')).toEqual([]);
       }
-      for (const target of await page.locator('.nav a, .nav button, #language, .hero-note a, .card-links a').all()) {
-        const bounds = await target.boundingBox();
-        expect(bounds.width).toBeGreaterThanOrEqual(44);
-        expect(bounds.height).toBeGreaterThanOrEqual(44);
-      }
     }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const audit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    expect(audit.violations).toEqual([]);
-    await page.locator('.theme-toggle').click();
-    await expect(page.locator('.theme-toggle')).toHaveAttribute('data-current', 'dark');
-    for (const pact of await page.locator('img.pact-logo').all()) {
-      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-      await expect(pact).toHaveCSS('filter', 'invert(1)');
-    }
-    for (const strip of await page.locator('.project-logos').all()) {
-      expect(await strip.evaluate(el => getComputedStyle(el).backgroundImage)).toBe('none');
-      expect(await strip.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
-    }
-    await page.screenshot({ path: testInfo.outputPath('dark-theme.png'), fullPage: true });
-    const darkAudit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
-    expect(darkAudit.violations).toEqual([]);
+    expect(mediaRequests).toEqual([]);
   });
 }
 
@@ -150,6 +367,7 @@ test('language navigation, project destinations and agent index', async ({ page,
   await expect(page).toHaveURL(/\/en\/$/);
   await page.locator('#language').selectOption('pt');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await visitView(page, 'projects');
   const projects = await page.locator('.project-card').evaluateAll(cards =>
     cards.map(card => [...card.querySelectorAll('.card-links a')].map(link => link.href)));
   const links = projects.flat();
@@ -186,8 +404,12 @@ test('language navigation, project destinations and agent index', async ({ page,
 test('browser language, manual choice and persistent color themes', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ locale: 'en-US', colorScheme: 'dark', baseURL });
   const page = await context.newPage();
+  await page.goto('/');
+  await expect(page).toHaveURL(new URL('/', baseURL).href);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await page.goto('/?area=mobile#projects');
   await expect(page).toHaveURL(/\/en\/\?area=mobile#projects$/);
+  await expectView(page, 'projects');
   await expect(page.locator('.project-card:visible')).toHaveCount(5);
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme)).toBe('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'system');

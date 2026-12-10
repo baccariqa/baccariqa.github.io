@@ -28,7 +28,10 @@ function filterProjects(updateUrl = true) {
       if (value && value !== 'all') url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    history.replaceState(null, '', url);
+    if (url.href !== location.href) {
+      history.replaceState(null, '', url);
+      document.dispatchEvent(new Event('portfolio:filters-changed'));
+    }
   }
 }
 for (const button of buttons) {
@@ -54,6 +57,9 @@ function restoreFilters() {
   filterProjects(false);
 }
 window.addEventListener('popstate', restoreFilters);
+document.addEventListener('portfolio:page-changed', event => {
+  if (event.detail.page === 'projects') restoreFilters();
+});
 restoreFilters();
 
 const themeButton = document.querySelector('.theme-toggle');
@@ -63,6 +69,7 @@ function updateThemeButton() {
   const preference = document.documentElement.dataset.theme;
   const dark = preference === 'dark' || (preference === 'system' && systemTheme.matches);
   themeButton.dataset.current = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
   const label = english ? (dark ? 'Switch to light theme' : 'Switch to dark theme') : (dark ? 'Ativar tema claro' : 'Ativar tema escuro');
   themeButton.setAttribute('aria-label', label);
   themeButton.title = label;

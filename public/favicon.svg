@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#2b4939"/><path d="m13 24 8 8 15-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Bruno Baccari</title>
+  <style>
+    :root { color: #24392e; --verification: #16754f; }
+    @media (prefers-color-scheme: dark) { :root { color: #e5efe7; --verification: #9bd6b0; } }
+  </style>
+  <g id="monogram" fill="currentColor">
+    <path fill-rule="evenodd" d="M6 8.8 10.5 4h10.7C29.6 4 35 7.8 35 14.5c0 3.8-2 6.7-5.7 8.6 1.6.6 3 1.4 4.2 2.6l-4.3 4.6c-1.5-2.6-3.8-3.7-7.7-3.7h-9.1v10.1h5.4l5.7 6.1H6Zm6.4 1.3v10.4h8.1c4.8 0 7.7-1.9 7.7-5.3s-2.7-5.1-7.4-5.1Z"/>
+    <path fill="var(--verification, currentColor)" d="m16.8 32.6 4.3-4.2 6 6.1L42.5 19l2.3 2.2c1.2 1.2 1.2 2.6 0 3.9L28.6 42c-.8.8-2 .8-2.8 0Z"/>
+  </g>
+</svg>

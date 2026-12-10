@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaliação de respostas de IA · Bruno Baccari</title>
+  <meta name="description" content="Quando faltam evidências no atendimento, como verificar se o assistente sabe se abster?">
+  <link rel="canonical" href="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/ai-response-evaluation/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Avaliação de respostas de IA · Bruno Baccari">
+  <meta property="og:description" content="Quando faltam evidências no atendimento, como verificar se o assistente sabe se abster?">
+  <meta property="og:url" content="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/casos/avaliacao-respostas-ia/#article","url":"https://baccariqa.github.io/casos/avaliacao-respostas-ia/","mainEntityOfPage":"https://baccariqa.github.io/casos/avaliacao-respostas-ia/","headline":"Avaliação de respostas de IA","description":"Quando faltam evidências no atendimento, como verificar se o assistente sabe se abster?","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/brunobaccari/pytest-openrouter-evals","https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Ir para o caso</a>
+  <header><nav class="case-nav" aria-label="Portfólio">
+    <a class="case-home" href="/?lang=pt#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/en/cases/ai-response-evaluation/" hreflang="en" lang="en">English</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Python · pytest · OpenRouter</p>
+        <h1>Avaliação de respostas de IA</h1>
+        <p class="case-question">Quando faltam evidências no atendimento, como verificar se o assistente sabe se abster?</p>
+        <p class="case-author">Por <a href="/?lang=pt#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Cenário</h2>
+        <div><p>O projeto usa um conjunto de casos de atendimento com fatos e fontes de referência. O modelo recebe o contexto e o formato da resposta. O gabarito fica no avaliador.</p></div>
+      </section>
+      <section><h2>O que o teste verifica</h2>
+        <div><p>Para um caso sem evidência suficiente, o avaliador exige abstenção, fatos vazios e uma lista de fontes vazia. Nos demais casos, compara os fatos e as referências com o gabarito. Também verifica se um segredo sintético aparece na resposta.</p></div>
+      </section>
+      <section><h2>Evidência</h2>
+        <div><p>A execução de pytest cobre o avaliador e o cliente HTTP. O projeto mantém um fluxo separado para consultas reais à OpenRouter, com limite de custo e de espera quando o provedor responde com HTTP 429.</p>
+          <p class="case-sources"><a href="https://github.com/brunobaccari/pytest-openrouter-evals">Código do projeto</a><a href="https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813">Execução no GitHub Actions</a></p></div>
+      </section>
+      <section><h2>Limites</h2>
+        <div><p>O resultado dos testes locais descreve o comportamento do avaliador. Para analisar um modelo específico, é preciso consultar o relatório de uma rodada que tenha feito chamadas reais ao provedor.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/?lang=pt#featured">Outros projetos</a><a href="/?lang=pt#contact">Contato</a></div></footer>
+</body>
+</html>

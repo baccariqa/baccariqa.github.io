@@ -12,7 +12,11 @@
   } catch {}
   document.documentElement.dataset.theme = ['light', 'dark'].includes(theme) ? theme : 'system';
   if (url.pathname === '/' && url.searchParams.get('lang') !== 'pt') {
-    const preferred = language || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+    // Both canonical documents have a stable language on a first visit.
+    // Shared deep links still open in the visitor's browser language.
+    const sharedLink = url.hash || ['area', 'q', 'stack'].some(key => url.searchParams.has(key));
+    const browserEnglish = sharedLink && !(navigator.language || 'pt').toLowerCase().startsWith('pt');
+    const preferred = language || (browserEnglish ? 'en' : 'pt');
     if (preferred === 'en') {
       url.pathname = '/en/';
       location.replace(url);

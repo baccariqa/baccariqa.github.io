@@ -1,0 +1,129 @@
+{
+  "name": "Bruno Baccari",
+  "linkedin": "https://www.linkedin.com/in/baccari/",
+  "portfolio": {
+    "pt": "https://baccariqa.github.io/",
+    "en": "https://baccariqa.github.io/en/"
+  },
+  "github": "https://github.com/baccariqa",
+  "pt": {
+    "headline": "Especialista em QA e Automação de Testes orientada a IA",
+    "location": "Limeira, São Paulo, Brasil",
+    "summary": "Especialista em QA com atuação desde 2021 em aplicações corporativas, fintechs e IA conversacional. Experiência em automação, APIs e regras de negócio, incluindo atuação como Product Owner. Uso de IA no trabalho de qualidade, de GPT-3 a assistentes como ChatGPT, Cursor, Codex e Antigravity, com criação de skills para agentes.",
+    "skills": [
+      {
+        "name": "QA para IA",
+        "description": "testes de IA conversacional, contexto e consistência de respostas; automação assistida por IA; Codex; Antigravity; criação de skills de qualidade."
+      },
+      {
+        "name": "Automação",
+        "description": "Python, Playwright, Cypress, Robot Framework, Selenium e Appium. Testes end-to-end, mobile, APIs REST, contrato, integração, regressão e performance."
+      },
+      {
+        "name": "Engenharia de qualidade",
+        "description": "estratégia de testes orientada a risco, análise de requisitos, CI/CD, Microsoft Azure, Azure DevOps, SQL e Scrum."
+      }
+    ],
+    "experience": [
+      {
+        "company": "Mouts TI",
+        "role": "QA Engineer",
+        "description": [
+          "Validação de cálculos, integrações e regras de negócio da área de Pricing relacionadas à Reforma Tributária, em ambiente Microsoft Azure.",
+          "Desenvolvimento e manutenção de testes end-to-end com Cypress, além de testes funcionais e integrados.",
+          "Uso de Codex e Antigravity na automação de QA e criação de skills de qualidade para orientar agentes de IA em testes."
+        ],
+        "details": "mai/2026 - atual | Remoto | Projeto Ambev (AB InBev)"
+      },
+      {
+        "company": "Blis AI",
+        "role": "AI QA Engineer",
+        "description": [
+          "Validação de IA conversacional para turismo: fluxos de conversa, manutenção de contexto, comportamento da IA e consistência das respostas por WhatsApp e web.",
+          "Testes de integrações com APIs e sistemas de agências e companhias aéreas para reservas, marcação de assentos e reemissão de passagens.",
+          "Automação de testes, testes de performance e pipelines CI/CD; uso de Codex, Antigravity e skills de qualidade."
+        ],
+        "details": "fev/2026 - mai/2026 | Remoto"
+      },
+      {
+        "company": "MB Labs",
+        "role": "QA Engineer",
+        "description": [
+          "Atuação dividida entre Product Owner (50%) e QA (50%) em produtos de fintechs e bancos, com automação, testes de performance e integração contínua.",
+          "Uso de ChatGPT e início da adoção de Cursor e Antigravity nas atividades com software durante essa experiência."
+        ],
+        "details": "abr/2023 - mar/2026 | Remoto"
+      },
+      {
+        "company": "BRK Ambiental",
+        "role": "Quality Assurance",
+        "description": [
+          "Testes funcionais, de regressão e integração; automação com Robot Framework e uso de GPT-3 como apoio à criação de testes.",
+          "Gestão de defeitos, validação de correções e apresentação de resultados em equipes Scrum, com Azure DevOps e Oracle SQL Developer."
+        ],
+        "details": "jul/2021 - fev/2023 | Temporário até set/2021; terceirizado desde out/2021"
+      }
+    ],
+    "education": "Bacharelado em Ciência da Computação | Universidade Paulista | jan/2020 - jan/2024"
+  },
+  "en": {
+    "headline": "AI QA Specialist | AI-Assisted Test Automation",
+    "location": "Limeira, São Paulo, Brasil",
+    "summary": "QA specialist working since 2021 across enterprise applications, fintech and conversational AI. Experience in automation, APIs and business rule testing, including Product Owner responsibilities. Uses AI in quality work, from GPT-3 to ChatGPT, Cursor, Codex and Antigravity, and creates reusable skills for AI agents.",
+    "skills": [
+      {
+        "name": "AI quality assurance",
+        "description": "conversational AI testing, context retention and response consistency; AI-assisted test automation; Codex; Antigravity; reusable quality skills."
+      },
+      {
+        "name": "Automation",
+        "description": "Python, Playwright, Cypress, Robot Framework, Selenium and Appium. End-to-end, mobile, REST API, contract, integration, regression and performance testing."
+      },
+      {
+        "name": "Quality engineering",
+        "description": "risk-based test strategy, requirements analysis, CI/CD, Microsoft Azure, Azure DevOps, SQL and Scrum."
+      }
+    ],
+    "experience": [
+      {
+        "company": "Mouts TI",
+        "role": "QA Engineer",
+        "description": [
+          "Validate Pricing calculations, integrations and business rules related to Brazil's tax reform in a Microsoft Azure environment.",
+          "Develop and maintain end-to-end tests with Cypress, alongside functional and integration testing.",
+          "Use Codex and Antigravity for QA automation and create quality skills to guide AI agents through testing activities."
+        ],
+        "details": "May 2026 - Present | Remote | Ambev (AB InBev) project"
+      },
+      {
+        "company": "Blis AI",
+        "role": "AI QA Engineer",
+        "description": [
+          "Validated conversational AI for travel: conversation flows, context retention, AI behavior and response consistency across WhatsApp and web.",
+          "Tested API integrations with travel agency and airline systems for hotel bookings, seat selection and flight ticket reissuance.",
+          "Worked on test automation, performance testing and CI/CD pipelines; used Codex, Antigravity and quality skills."
+        ],
+        "details": "Feb 2026 - May 2026 | Remote"
+      },
+      {
+        "company": "MB Labs",
+        "role": "QA Engineer",
+        "description": [
+          "Split responsibilities equally between Product Owner (50%) and QA (50%) for fintech and banking products, covering automation, performance testing and continuous integration.",
+          "Used ChatGPT and began adopting Cursor and Antigravity in software work during this role."
+        ],
+        "details": "Apr 2023 - Mar 2026 | Remote"
+      },
+      {
+        "company": "BRK Ambiental",
+        "role": "Quality Assurance",
+        "description": [
+          "Performed functional, regression and integration testing; automated tests with Robot Framework and used GPT-3 to support test creation.",
+          "Managed defects, validated fixes and presented test results in Scrum teams, using Azure DevOps and Oracle SQL Developer."
+        ],
+        "details": "Jul 2021 - Feb 2023 | Temporary through Sep 2021; outsourced from Oct 2021"
+      }
+    ],
+    "education": "Bachelor's degree in Computer Science | Universidade Paulista | Jan 2020 - Jan 2024"
+  }
+}

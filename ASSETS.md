@@ -1,32 +1,38 @@
-# Framework artwork
+# Portfolio assets
 
-## Portfolio portrait and typography
+## Portrait and visual identity
 
-The local portrait comes from [Bruno Baccari’s public GitHub profile image](https://avatars.githubusercontent.com/u/63763462?v=4). The page displays it in grayscale.
+Bruno supplied the color photograph used to create the [transparent portfolio avatar](public/assets/bruno-avatar.webp). The cutout keeps the original photographic RGB values for every visible pixel, with a separate alpha mask for the silhouette. CSS feathers the lower torso. The [photograph with its original background](public/assets/bruno-baccari.webp) is also used in the About section and social previews.
 
-DM Sans and Instrument Serif use the Latin WOFF2 subsets distributed by Google Fonts. Their SIL Open Font License notices are included alongside the fonts in `public/assets/fonts/`. [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Instrument Serif](https://github.com/google/fonts/tree/main/ofl/instrumentserif).
+The original [B and check mark monogram](public/favicon.svg) is shared by the favicon and the site header. The [static background pattern](public/assets/qa-field.svg) repeats small QA symbols in both themes.
 
-Logos identify tools used by the linked projects; they do not imply endorsement. Assets are served locally, at their original aspect ratio. Retrieved 2026-10-07.
+## Typography and motion
+
+The site serves Latin WOFF2 subsets of [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) for headings and [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) for body text. The résumé PDFs embed DM Sans. Both families use the SIL Open Font License 1.1. [Manrope license](public/assets/fonts/manrope-OFL.txt) · [DM Sans license](public/assets/fonts/dmsans-OFL.txt).
+
+The [locally bundled Motion mini module](public/assets/vendor/motion-mini.js) animates section changes, catalog updates and featured project entrances. It contains Motion 15.0.2 and its dependencies. The MIT notices for Motion B.V. and Framer B.V. accompany the bundle. [Included versions and license text](public/assets/vendor/motion-LICENSE.txt).
+
+Logos identify tools used by the linked projects. They are served locally at their original aspect ratio. The original framework artwork was retrieved on 2026-10-07.
 
 ## Framework repositories
 
 Original artwork, downloaded without redrawing or recoloring.
 
-- `robotframework.svg`: [official repository asset](https://raw.githubusercontent.com/robotframework/visual-identity/main/logo/robot-framework.svg).
+- Robot Framework uses the [official black SVG](https://raw.githubusercontent.com/robotframework/visual-identity/main/logo/robot-framework.svg) on light surfaces and the [official white PNG](https://raw.githubusercontent.com/robotframework/visual-identity/main/logo/robot-framework-white.png) on dark surfaces. Both marks are unmodified.
 - `appium-color.svg`: [official repository asset](https://raw.githubusercontent.com/openjs-foundation/artwork/main/projects/appium/appium-icon-color.svg).
 - `codeceptjs-color.svg`: [official repository asset](https://raw.githubusercontent.com/codeceptjs/codeceptjs.github.io/master/logo/icon-violet.svg).
 - `pytest.svg`: [official repository asset](https://raw.githubusercontent.com/pytest-dev/design/master/pytest_logo/pytest_logo_notext.svg).
 - `selenium.svg`: [official repository asset](https://raw.githubusercontent.com/SeleniumHQ/heroku-selenium/2f66891ba030d3aa1f36ab1748c52ba4fb4e057d/selenium-green.svg).
-- `cypress.svg`: [official repository asset](https://raw.githubusercontent.com/cypress-io/cypress/develop/packages/frontend-shared/src/assets/icons/cypress-logo_x16.svg).
+- Cypress uses the original color SVG logomarks from the [official press kit](https://www.cypress.io/press-kit/Cypress-Logos.zip). The dark-lettered version is shown on light surfaces and the white-lettered version on dark surfaces.
 - `k6.svg`: [official repository asset](https://raw.githubusercontent.com/grafana/k6/master/assets/logo.svg).
-- `langchain.svg`: [official repository asset](https://raw.githubusercontent.com/langchain-ai/langchain/master/.github/images/logo-light.svg).
+- LangChain uses the upstream [light-surface SVG](https://raw.githubusercontent.com/langchain-ai/langchain/master/.github/images/logo-light.svg) and [dark-surface SVG](https://raw.githubusercontent.com/langchain-ai/langchain/master/.github/images/logo-dark.svg).
 - `postman.svg`: [Postman official brand asset](https://voyager.postman.com/logo/postman-logo-icon-orange.svg). The repository links to this official artwork CDN.
 
 ## Upstream project artwork
 
 - `playwright.svg`: [upstream file](https://raw.githubusercontent.com/microsoft/playwright/main/packages/web/src/assets/playwright-logo.svg) — Apache-2.0.
-- `detox.png`: [upstream file](https://raw.githubusercontent.com/wix/Detox/master/docs/img/DetoxLogo.png) — MIT.
-- `maestro.svg`: favicon from [Maestro documentation](https://docs.maestro.dev/), unchanged official brand asset for identification.
+- `detox.png` is the compact transparent PNG mark from the [official Detox website source](https://raw.githubusercontent.com/wix/Detox/master/website/static/img/logo.png), licensed under MIT.
+- `maestro.svg` is the [official Maestro wordmark](https://maestro.dev/layout/maestro-logo.svg). Its original paths are displayed in black or white to suit the surface.
 - `pact.png`: [upstream file](https://raw.githubusercontent.com/pact-foundation/docs.pact.io/master/website/docs/media/pact-logo.png) — official Pact project artwork.
 - `pact.svg` uses the horizontal wordmark from the [Pact Foundation](https://github.com/pact-foundation/pact-logo/blob/0dc23433bdb995bb60c56b24a7695cd1b19c446e/media/logo.svg). Its original paths and aspect ratio are preserved. The mark is black in light mode and white in dark mode on the page surface. The SVG includes the upstream MIT notice.
 - `wiremock.svg`: [upstream file](https://raw.githubusercontent.com/wiremock/wiremock.org/main/public/images/logos/wiremock/logo_square.svg) — official WireMock artwork.
@@ -206,20 +212,32 @@ SOFTWARE.
 
 ## Company marks
 
-Retrieved 2026-10-07 from official company profiles. Square profile images are stored locally, unchanged, to identify employers in the career timeline. Marks belong to their respective owners.
+The square profile images were retrieved from official profiles on 2026-10-07. Their original brand backgrounds are retained. Blis now uses its current official SVG icon. Marks belong to their respective owners.
 
 - Mouts: https://www.linkedin.com/company/mouts/ (400 x 400 profile image).
-- Blis AI: https://www.linkedin.com/company/blisai/ (200 x 200 profile image).
+- Blis AI uses the [official SVG icon](https://blisai.com/icon.svg) for the company identified by its [LinkedIn profile](https://www.linkedin.com/company/blisai/).
 - MB Labs: https://www.linkedin.com/company/mblabs/ (400 x 400 profile image).
 - BRK: https://www.linkedin.com/company/brkambiental/ (100 x 100 profile image).
 
 - UNIP: https://www.linkedin.com/school/166597/ (100 x 100 profile image shown in Bruno's education section, retrieved 2026-10-07).
 
+## Course and certificate issuers
+
+The marks in `public/assets/issuers/` identify the organizations named in Bruno's certification records. The files retain the original artwork and colors. Each organization's trademark rights remain with its owner.
+
+- **Udemy** — `udemy.png` is the compact purple-and-black U displayed by the [official brand portal](https://brand.udemy.com/). Its [published icon](https://media.ffycdn.net/us/udemy/Gtn2nsEwbjd9DAp6bW87.png?width=128&rect=83.141955201412,17.502368407392,636.84838948297,636.84838948297&reference_width=800) was requested at 128 px with the portal's original crop.
+- **Roverstack** — `roverstack.svg` is the [official vector icon](https://roverstack.io/favicon.svg) linked by the [school's website](https://roverstack.io/).
+- **Alura** — `alura.png` is the [225 px brand icon](https://www.alura.com.br/img/favicon.png) published on the [Alura website](https://www.alura.com.br/).
+- **LinkedIn** — `linkedin.png` and `linkedin-dark.png` are the original `LI-In-Bug.png` and `InBug-White.png` from the [official In logo kit](https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip), available through [LinkedIn Brand Downloads](https://brand.linkedin.com/downloads).
+- **The Developer's Conference** — `tdc.png` is the [144 px icon](https://thedevconf.com/img/icones/apple-touch-icon-144-precomposed.png) published on the [conference website](https://thedevconf.com/tdc/2026/index.html).
+
+On dark backgrounds, `udemy-dark.svg` uses the original purple uptick and white U paths from the [Udemy reversed wordmark](https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg). `tdc-dark.svg` uses the color cube and white outline from the [conference's reversed logo](https://cdn.thedevconf.com.br/img/logo/logo-tdc-branco.svg), also used by its [navigation stylesheet](https://thedevconf.com/css/2026/geral.min.css). Both symbols retain the source artwork on a transparent canvas.
+
 ## Career attachments
 
 Reviewed 2026-10-07. Trix and Syde links were attached to Bruno's MB Labs experience on [LinkedIn](https://www.linkedin.com/in/baccari/details/experience/). Bruno confirmed that he managed a Banco BMS fintech team from January 2025 until leaving MB Labs in March 2026, splitting responsibilities equally between QA and Product Owner. These sources describe the products; personal contributions are based on Bruno's account, not inferred from company marketing.
 
-- Trix: https://trix.com.br/ — official logo https://trix.com.br/wp-content/uploads/2021/09/TRIX_LOGO_POSITIVO.svg (SVG containing the brand’s 834 × 290 raster). The LinkedIn preview displayed another company’s logo and was discarded.
+- Trix uses the original PNG bytes embedded in its [official positive logo](https://trix.com.br/wp-content/uploads/2021/09/TRIX_LOGO_POSITIVO.svg). On dark surfaces it uses the [official negative wordmark](https://trix.com.br/wp-content/uploads/2023/07/TRIX_LOGO_NEGATIVO_Prancheta-1-1536x595-1.png), trimmed of transparent margins and resized with alpha preserved.
 - Syde: https://www.syngenta.com.br/nova-fintech-do-agro-syngenta-protecao-de-cultivos-lanca-conta-digital-que-oferece-pacote-completo — article linked from the existing LinkedIn attachment. Official vector logo from https://app.syde.agr.br/assets/img/login-welcome-logo.svg, displayed on its public login page. The article URL was retained from the attachment; direct server retrieval returned 403 during this review.
 - Banco BMS: https://bmsscd.com.br/abra-sua-conta/ — official product page. Logo: https://bmsscd.com.br/wp-content/uploads/2024/08/logo-bms-2.svg (official vector, replacing the 150 × 52 PNG).
 - BRK: https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/ — published 2022-09-29, describes the Limeira rollout from October 3. Image credited to BRK: https://diariodejustica.com.br/wp-content/uploads/2022/09/fatura-nova.jpg. Bruno confirmed acceptance-testing participation and the team's delivery across all units in BRK's operating states; the article alone does not establish his role or nationwide scope.

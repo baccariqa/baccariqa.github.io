@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contratos de API com Pact · Bruno Baccari</title>
+  <meta name="description" content="O cliente de reservas depende de um preço inteiro. O teste acusaria uma diferença nesse campo?">
+  <link rel="canonical" href="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/booking-api-contract/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Contratos de API com Pact · Bruno Baccari">
+  <meta property="og:description" content="O cliente de reservas depende de um preço inteiro. O teste acusaria uma diferença nesse campo?">
+  <meta property="og:url" content="https://baccariqa.github.io/casos/contrato-de-reservas/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/casos/contrato-de-reservas/#article","url":"https://baccariqa.github.io/casos/contrato-de-reservas/","mainEntityOfPage":"https://baccariqa.github.io/casos/contrato-de-reservas/","headline":"Contratos de API com Pact","description":"O cliente de reservas depende de um preço inteiro. O teste acusaria uma diferença nesse campo?","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/brunobaccari/pact-api-contracts","https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Ir para o caso</a>
+  <header><nav class="case-nav" aria-label="Portfólio">
+    <a class="case-home" href="/?lang=pt#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/en/cases/booking-api-contract/" hreflang="en" lang="en">English</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Pact · JavaScript · Restful Booker</p>
+        <h1>Contratos de API com Pact</h1>
+        <p class="case-question">O cliente de reservas depende de um preço inteiro. O teste acusaria uma diferença nesse campo?</p>
+        <p class="case-author">Por <a href="/?lang=pt#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Cenário</h2>
+        <div><p>O cliente monta um resumo de reserva a partir da API pública Restful Booker. O contrato descreve os dados consumidos em reservas com depósito pago, depósito pendente e em uma consulta a uma reserva já excluída.</p></div>
+      </section>
+      <section><h2>O que o teste verifica</h2>
+        <div><p>O consumidor gera o contrato. O verificador do Pact o exercita contra o serviço hospedado e usa reservas criadas pela própria execução. Como controle, o teste altera a expectativa de totalprice para texto e exige que o verificador aponte esse campo.</p></div>
+      </section>
+      <section><h2>Evidência</h2>
+        <div><p>O workflow publica o resultado da verificação do contrato, a incompatibilidade provocada e a confirmação da limpeza. Para cada reserva criada, o teste faz a exclusão e confere o retorno HTTP 404.</p>
+          <p class="case-sources"><a href="https://github.com/brunobaccari/pact-api-contracts">Código do projeto</a><a href="https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365">Execução no GitHub Actions</a></p></div>
+      </section>
+      <section><h2>Limites</h2>
+        <div><p>O serviço de demonstração é compartilhado e pode ser reiniciado. O projeto verifica a compatibilidade do consumidor com a API disponível e não controla a versão que o provedor implanta.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/?lang=pt#featured">Outros projetos</a><a href="/?lang=pt#contact">Contato</a></div></footer>
+</body>
+</html>
