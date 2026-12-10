@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, '..');
 const start = '<!-- learning:start -->';
 const end = '<!-- learning:end -->';
 const languages = [
-  { key: 'pt', locale: 'pt-BR', page: 'index.html', title: 'Cursos e certificações', profile: 'Ver no LinkedIn', credential: 'Ver certificado', syllabus: 'Ver conteúdo', issued: 'Emissão', expires: 'Válido até', years: 'Ir para o ano de emissão', undated: 'Sem data de emissão' },
-  { key: 'en', locale: 'en', page: 'en/index.html', title: 'Courses and certifications', profile: 'View on LinkedIn', credential: 'View certificate', syllabus: 'Course details', issued: 'Issued', expires: 'Valid through', years: 'Jump to issue year', undated: 'No issue date' },
+  { key: 'pt', locale: 'pt-BR', page: 'index.html', credential: 'Ver certificado', syllabus: 'Ver conteúdo', issued: 'Emissão', expires: 'Válido até', years: 'Ir para o ano de emissão', undated: 'Sem data de emissão' },
+  { key: 'en', locale: 'en', page: 'en/index.html', credential: 'View certificate', syllabus: 'Course details', issued: 'Issued', expires: 'Valid through', years: 'Jump to issue year', undated: 'No issue date' },
 ];
 
 function escape(value) {
@@ -43,7 +43,7 @@ function list(items, lang, logos) {
     const links = [];
     if (item.url) links.push(link(item.url, lang.credential, 'credential-link'));
     if (item.syllabus && item.syllabus !== item.url) links.push(link(item.syllabus, lang.syllabus, 'syllabus-link'));
-    return `      <li class="course-row${logo ? ' with-logo' : ''}">${mark}<div><h4 class="course-title">${escape(name)}</h4>${meta ? '<span class="course-meta">' + meta + '</span>' : ''}</div>${description}${links.length ? '<div class="course-links">' + links.join(' ') + '</div>' : ''}</li>`;
+    return `      <li class="course-row${logo ? ' with-logo' : ''}">${mark}<div><h5 class="course-title">${escape(name)}</h5>${meta ? '<span class="course-meta">' + meta + '</span>' : ''}</div>${description}${links.length ? '<div class="course-links">' + links.join(' ') + '</div>' : ''}</li>`;
   });
   return '<ul class="learning-list">\n' + entries.join('\n') + '\n    </ul>';
 }
@@ -54,19 +54,10 @@ function render(items, lang, logos) {
   }));
   const jumpLinks = groups.length > 1 ? `<nav class="course-years" aria-label="${lang.years}">${groups.map(group => `<a href="#${group.id}">${group.heading}</a>`).join('')}</nav>` : '';
   const sections = groups.map(group => `<section class="course-year" aria-labelledby="${group.id}">
-      <h3 id="${group.id}" tabindex="-1">${group.heading}</h3>
+      <h4 id="${group.id}" tabindex="-1">${group.heading}</h4>
       ${list(group.courses, lang, logos)}
     </section>`).join('\n    ');
-  return `
-  <section id="courses" data-page="courses" class="wrap learning" aria-labelledby="courses-title">
-    <div class="section-top">
-      <h2 id="courses-title">${lang.title}</h2>
-      <a class="section-link" href="https://www.linkedin.com/in/baccari/details/certifications/">${lang.profile} <span aria-hidden="true">↗</span></a>
-    </div>
-    ${jumpLinks}
-    ${sections}
-  </section>
-`;
+  return `\n      ${jumpLinks}\n      ${sections}\n      `;
 }
 
 async function build() {

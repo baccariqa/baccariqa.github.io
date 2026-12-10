@@ -17,7 +17,7 @@ async function expectSectionAlignment(page, id) {
     function compareMarks(rows, titleSelector) {
       for (const row of rows) {
         const title = row.querySelector(titleSelector);
-        const mark = [...row.querySelectorAll('img, .company-initial')].find(el => el.getClientRects().length);
+        const mark = [...row.querySelectorAll('img')].find(el => el.getClientRects().length);
         compare(title.textContent, centerY(mark.getBoundingClientRect()), centerY(firstLine(title)), 2);
       }
     }
@@ -38,10 +38,12 @@ async function expectSectionAlignment(page, id) {
       compare('heading top inset', heading.top - view.getBoundingClientRect().top, padding);
     }
 
-    if (id === 'courses') compareMarks(view.querySelectorAll('.course-row.with-logo'), '.course-title');
+    if (id === 'courses') {
+      compareMarks(view.querySelectorAll('.course-row.with-logo'), '.course-title');
+      compareMarks(view.querySelectorAll('.education-detail'), 'strong');
+    }
     if (id === 'experience') {
       compareMarks(view.querySelectorAll('.career-heading'), 'h3');
-      compareMarks(view.querySelectorAll('.education-detail'), 'strong');
       if (wide) {
         for (const row of view.querySelectorAll('.timeline > li')) {
           const date = row.querySelector('.career-date');
