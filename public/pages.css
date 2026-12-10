@@ -35,11 +35,13 @@
   :root:not([data-theme="light"]) .issuer-dark { display: block; }
 }
 
+:root { background: var(--paper) url("/assets/qa-field.svg?v=jade-1") repeat; }
 .paged {
   --shell: 100%;
   --bar: calc(64px + env(safe-area-inset-bottom, 0px));
+  --bar-clearance: calc(var(--bar) + 22px);
   scroll-padding-top: 4rem;
-  background: var(--tint) url("/assets/qa-field.svg") repeat;
+  scroll-padding-bottom: var(--bar-clearance);
 }
 .paged body {
   display: flex;
@@ -48,10 +50,7 @@
   min-height: 100vh;
   min-height: 100svh;
   margin-inline: auto;
-  padding-bottom: var(--bar);
-  background-color: var(--paper);
-  background-image: linear-gradient(to right, transparent, var(--paper) 16%, var(--paper) 84%, transparent), url("/assets/qa-field.svg");
-  background-size: auto, 292px 232px;
+  padding-bottom: var(--bar-clearance);
 }
 .paged .wrap { width: min(36rem, calc(100% - 2.5rem)); }
 .paged main { flex: 1; }
@@ -92,20 +91,28 @@
   text-decoration: none;
 }
 .paged .nav nav a svg { width: 20px; height: 20px; }
-.paged .nav nav a[href="#home"] { position: relative; isolation: isolate; }
+.paged .nav nav a[href="#home"] { position: relative; }
 .paged .nav nav a[href="#home"]::before {
   content: "";
+  height: 20px;
+}
+.paged .nav nav a[href="#home"] svg {
   position: absolute;
-  z-index: -1;
-  top: calc(50% - 30px);
-  width: 34px;
-  height: 34px;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border: 3px solid var(--surface);
   border-radius: 50%;
   background: var(--tint);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 12%);
 }
-.paged .nav nav a[href="#home"][aria-current]::before { background: var(--action); }
-.paged .nav nav a[href="#home"] svg { transform: translateY(-4px); }
-.paged .nav nav a[href="#home"][aria-current] svg { color: var(--on-accent); }
+.paged .nav nav a[href="#home"][aria-current] svg { background: var(--action); color: var(--on-accent); }
+.paged .nav nav a[href="#home"]:focus-visible { outline: none; }
+.paged .nav nav a[href="#home"]:focus-visible svg { outline: 3px solid var(--accent); outline-offset: 2px; }
 .paged .nav nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .paged .nav nav a[aria-current="page"] svg { stroke-width: 2.2; }
 .paged .nav nav a:hover { background: var(--tint); }
@@ -120,7 +127,7 @@
   align-items: center;
   justify-content: center;
   gap: 0;
-  min-height: calc(100svh - 57px - var(--bar));
+  min-height: calc(100svh - 57px - var(--bar-clearance));
   padding-block: clamp(1rem, 3vh, 2rem);
   text-align: center;
 }
@@ -177,7 +184,7 @@
 .interest-link[data-interest="all"] { color: var(--accent); }
 .highlight-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; color: var(--accent); font-weight: 550; }
 .paged main > section.wrap:not(.hero), .paged .featured-section { padding-block: 2rem 1.5rem; border: 0; }
-.paged .featured-section { background: var(--paper); }
+.featured-section { background: transparent; }
 .paged .section-top { display: block; margin-bottom: 1.5rem; }
 .paged h2 { font-size: clamp(1.8rem, 7.4vw, 2.15rem); }
 .paged .section-top p, .paged .section-top .section-link { margin-top: .6rem; }
@@ -206,22 +213,21 @@
   :root:not(.paged) .hero-note { grid-area: contact; }
 }
 @media (min-width: 48rem) {
+  :root { background-size: 340px auto; }
   .paged { --shell: 76rem; --bar: 76px; }
-  .paged body {
-    border-inline: 1px solid var(--line);
-    background-image: linear-gradient(to right, transparent, var(--paper) 4.5rem, var(--paper) calc(100% - 4.5rem), transparent), url("/assets/qa-field.svg");
-  }
   .paged .wrap { width: min(67rem, calc(100% - 6rem)); }
   .paged .nav-inner { min-height: 68px; }
   .paged .nav nav {
-    --bar-corners: 16px 16px 0 0;
     width: min(34rem, 100%);
     padding-inline: 0;
-    clip-path: inset(0 round var(--bar-corners));
     border: 1px solid var(--line);
     border-bottom: 0;
-    border-radius: var(--bar-corners);
+    border-radius: 16px 16px 0 0;
+    pointer-events: none;
   }
+  .paged .nav nav a { pointer-events: auto; }
+  .paged .nav nav a:first-child { clip-path: inset(0 round 15px 0 0 0); }
+  .paged .nav nav a:last-child { clip-path: inset(0 round 0 15px 0 0); }
   .paged .hero {
     display: grid;
     grid-template-columns: 1.12fr .88fr;
@@ -229,7 +235,7 @@
     align-content: center;
     align-items: start;
     gap: .85rem clamp(2rem, 5vw, 5rem);
-    min-height: calc(100svh - 69px - var(--bar));
+    min-height: calc(100svh - 69px - var(--bar-clearance));
     padding-block: clamp(3rem, 7vh, 5.5rem);
     text-align: left;
   }

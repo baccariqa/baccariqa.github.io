@@ -128,6 +128,39 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
         await expect(link).toBeFocused();
       }
     }
+    await primary.first().click();
+    await expectView(page, 'experience');
+    const bar = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'});
+    const center = await bar.evaluate(nav => {
+      const bounds = nav.getBoundingClientRect();
+      const home = nav.querySelector('[href="#home"]');
+      const icon = home.querySelector('svg');
+      const circle = icon.getBoundingClientRect();
+      const padding = getComputedStyle(icon);
+      const x = circle.left + circle.width / 2;
+      const y = circle.top + 5;
+      const labels = Array.from(nav.querySelectorAll('a > span'), label => label.getBoundingClientRect().bottom);
+      const radius = padding.borderTopLeftRadius;
+      return { width: circle.width, height: circle.height, lift: bounds.top - circle.top, x, y,
+        radius: radius.endsWith('%') ? circle.width * parseFloat(radius) / 100 : parseFloat(radius),
+        fill: padding.backgroundColor,
+        glyph: icon.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight),
+        centered: Math.abs(x - bounds.left - bounds.width / 2), labels: Math.max(...labels) - Math.min(...labels),
+        hit: home.contains(document.elementFromPoint(x, y)) };
+    });
+    expect(center.width).toBe(56);
+    expect(center.height).toBe(56);
+    expect(center.radius).toBeGreaterThanOrEqual(28);
+    expect(center.fill).not.toBe('rgba(0, 0, 0, 0)');
+    expect(center.glyph).toBe(26);
+    expect(Math.abs(center.lift - 22)).toBeLessThanOrEqual(1);
+    expect(center.centered).toBeLessThanOrEqual(1);
+    expect(center.labels).toBeLessThanOrEqual(1);
+    expect(center.hit).toBe(true);
+    if (testInfo.project.name === 'mobile') await page.touchscreen.tap(center.x, center.y);
+    else await page.mouse.click(center.x, center.y);
+    await expectView(page, 'home');
+    await expect(primary.nth(2)).toHaveAttribute('aria-current', 'page');
     await page.locator('.hero .button[href="#needs"]').click();
     await expectView(page, 'needs');
     await expect(page.getByRole('heading', {name: lang === 'en' ? 'What would you like to explore?' : 'O que você quer explorar?'})).toBeInViewport();
