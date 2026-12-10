@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const learning = require('../data/linkedin-learning.json');
+const issuerLogos = require('../data/learning-issuers.json');
+const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
 
 const views = ['home', 'needs', 'featured', 'projects', 'experience', 'courses', 'about'];
 
@@ -112,6 +114,20 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     }
     const primary = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'}).getByRole('link');
     expect(await primary.evaluateAll(links => links.map(link => link.hash))).toEqual(['#experience', '#needs', '#home', '#courses', '#about']);
+    if (testInfo.project.name === 'desktop') {
+      const bar = page.locator('header nav');
+      for (const [link, edge] of [[primary.first(), 'left'], [primary.last(), 'right']]) {
+        await link.hover();
+        const outsideHitsNav = await bar.evaluate((nav, edge) => {
+          const box = nav.getBoundingClientRect();
+          const x = edge === 'left' ? box.left + 5.5 : box.right - 5.5;
+          return nav.contains(document.elementFromPoint(x, box.top + 1.5));
+        }, edge);
+        expect(outsideHitsNav).toBe(false);
+        await link.focus();
+        await expect(link).toBeFocused();
+      }
+    }
     await page.locator('.hero .button[href="#needs"]').click();
     await expectView(page, 'needs');
     await expect(page.getByRole('heading', {name: lang === 'en' ? 'What would you like to explore?' : 'O que você quer explorar?'})).toBeInViewport();
@@ -169,17 +185,35 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expectLogoImages(page.locator('#experience .company-logo img, #experience .career-attachment img'));
     await page.locator('header nav a[href="#courses"]').click();
     await expectView(page, 'courses');
-    const names = learning.items.map(item => item.title[lang === 'en' ? 'en' : 'pt'] || item.title.pt || item.title.en);
-    const courses = page.locator('#courses .learning-list > li .course-title');
-    const initiallyVisible = await page.locator('#courses .learning-list > li:visible').count();
-    expect(names).toHaveLength(24);
-    expect(initiallyVisible).toBe(4);
-    const more = page.locator('#courses details summary');
-    await expect(more).toContainText(String(names.length - initiallyVisible));
-    await more.click();
-    await expect(page.locator('#courses .learning-list > li:visible')).toHaveCount(names.length);
-    await expect(courses).toHaveText(names);
-    await more.click();
+    const code = lang === 'en' ? 'en' : 'pt';
+    const years = coursesByYear(learning.items, code);
+    const ordered = [...years.values()].flat();
+    expect(learning.items.length).toBeGreaterThan(0);
+    expect(ordered).toHaveLength(learning.items.length);
+    const rows = page.locator('#courses .learning-list > li:visible');
+    await expect(rows).toHaveCount(ordered.length);
+    await expect(rows.locator('.course-title')).toHaveText(ordered.map(course => courseTitle(course, code)));
+    const labels = [...years.keys()].map(year => String(year || (code === 'pt' ? 'Sem data de emissão' : 'No issue date')));
+    await expect(page.locator('.course-year h3')).toHaveText(labels);
+    await expect(page.locator('.course-years a')).toHaveText(labels);
+    for (const [index, course] of ordered.entries()) {
+      const row = rows.nth(index);
+      if (course.issuer) await expect(row.locator('.course-meta')).toContainText(course.issuer);
+      const logo = row.locator('.issuer-logo:visible');
+      const asset = issuerLogos[course.issuer];
+      if (asset) {
+        const theme = await page.locator('.theme-toggle').getAttribute('data-current');
+        await expect(logo).toHaveAttribute('src', typeof asset === 'string' ? asset : asset[theme]);
+        await expectLogoImages(logo);
+      } else {
+        await expect(logo).toHaveCount(0);
+      }
+      if (course.url) await expect(row.locator('.credential-link')).toHaveAttribute('href', course.url);
+      else await expect(row.locator('.credential-link')).toHaveCount(0);
+    }
+    await page.locator('.course-years a').last().click();
+    await expect(page.locator('.course-year h3').last()).toBeFocused();
+    await expect(page.locator('.course-year h3').last()).toBeInViewport();
     const canonical = `https://baccariqa.github.io${path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute('href', 'https://baccariqa.github.io/');
@@ -250,7 +284,16 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
         await visitView(page, id);
         if (id === 'needs') await expect(page.locator('.board')).toHaveCSS('animation-name', 'none');
         if (id === 'featured' || id === 'projects') await expectPact(page, id, theme);
-        if (id === 'courses') await page.locator('#courses details').evaluate(details => { details.open = true; });
+        if (id === 'courses') {
+          for (const asset of Object.values(issuerLogos)) {
+            const url = typeof asset === 'string' ? asset : asset[theme];
+            const logo = page.locator(`#courses .issuer-logo[src="${url}"]:visible`).first();
+            await expectLogoImages(logo);
+            await expect(logo).toHaveCSS('object-fit', 'contain');
+            await expect(logo).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+            await expect(logo).toHaveCSS('border-width', '0px');
+          }
+        }
         if (id === 'projects' && theme === 'dark') {
           for (const strip of await page.locator('.project-logos').all()) {
             await expect(strip).toHaveCSS('background-image', 'none');

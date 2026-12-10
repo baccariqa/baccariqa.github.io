@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-learning.cjs && node scripts/build-resumes.cjs",
-    "test": "playwright test"
+    "test": "node --test tests/learning-order.cjs && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

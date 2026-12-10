@@ -221,6 +221,18 @@ The square profile images were retrieved from official profiles on 2026-10-07. T
 
 - UNIP: https://www.linkedin.com/school/166597/ (100 x 100 profile image shown in Bruno's education section, retrieved 2026-10-07).
 
+## Course and certificate issuers
+
+The marks in `public/assets/issuers/` identify the organizations named in Bruno's certification records. The files retain the original artwork and colors. Each organization's trademark rights remain with its owner.
+
+- **Udemy** — `udemy.png` is the compact purple-and-black U displayed by the [official brand portal](https://brand.udemy.com/). Its [published icon](https://media.ffycdn.net/us/udemy/Gtn2nsEwbjd9DAp6bW87.png?width=128&rect=83.141955201412,17.502368407392,636.84838948297,636.84838948297&reference_width=800) was requested at 128 px with the portal's original crop.
+- **Roverstack** — `roverstack.svg` is the [official vector icon](https://roverstack.io/favicon.svg) linked by the [school's website](https://roverstack.io/).
+- **Alura** — `alura.png` is the [225 px brand icon](https://www.alura.com.br/img/favicon.png) published on the [Alura website](https://www.alura.com.br/).
+- **LinkedIn** — `linkedin.png` is the original `LI-In-Bug.png` from the [official In logo kit](https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip), available through [LinkedIn Brand Downloads](https://brand.linkedin.com/downloads).
+- **The Developer's Conference** — `tdc.png` is the [144 px icon](https://thedevconf.com/img/icones/apple-touch-icon-144-precomposed.png) published on the [conference website](https://thedevconf.com/tdc/2026/index.html).
+
+On dark backgrounds, `udemy-dark.svg` uses the original purple uptick and white U paths from the [Udemy reversed wordmark](https://www.udemy.com/staticx/udemy/images/v7/logo-udemy-inverted.svg). `tdc-dark.svg` uses the color cube and white outline from the [conference's reversed logo](https://cdn.thedevconf.com.br/img/logo/logo-tdc-branco.svg), also used by its [navigation stylesheet](https://thedevconf.com/css/2026/geral.min.css). Both symbols retain the source artwork on a transparent canvas.
+
 ## Career attachments
 
 Reviewed 2026-10-07. Trix and Syde links were attached to Bruno's MB Labs experience on [LinkedIn](https://www.linkedin.com/in/baccari/details/experience/). Bruno confirmed that he managed a Banco BMS fintech team from January 2025 until leaving MB Labs in March 2026, splitting responsibilities equally between QA and Product Owner. These sources describe the products; personal contributions are based on Bruno's account, not inferred from company marketing.

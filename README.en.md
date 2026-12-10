@@ -14,7 +14,7 @@ On a first visit, `/` opens in Portuguese and `/en/` in English. Links to the ro
 
 ## Edit content
 
-- Edit the text, projects and links in `public/index.html` and `public/en/index.html`. The courses section is generated from `data/linkedin-learning.json`.
+- Edit the text, projects and links in `public/index.html` and `public/en/index.html`. The Courses tab uses `data/linkedin-learning.json` and groups entries by issue year, newest first. Issuer images live in `public/assets/issuers/`. The file `data/learning-issuers.json` maps issuer names to their images.
 - Edit work experience, education and the other résumé details in `data/resume.json`. The build combines them with the courses and generates two single-column PDFs with selectable text and structured headings for applicant tracking systems (ATS). [Portuguese résumé](public/cv/Bruno_Baccari_QA_PTBR.pdf) · [English résumé](public/cv/Bruno_Baccari_QA_EN.pdf).
 - Typography and themes live in `public/styles.css`. Responsive navigation uses `public/pages.css` and `public/pages.js`. The catalog uses `public/catalog.css` and `public/site.js`, and featured projects use `public/featured.css`. Transitions use a locally served copy of Motion 15.0.2 under the MIT license. [Artwork credits and licenses](ASSETS.md).
 

@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { chromium } = require('@playwright/test');
+const { text, webUrl, courseTitle, learningItems, coursesByYear } = require('./learning.cjs');
 
 const root = path.resolve(__dirname, '..');
 const labels = {
@@ -13,36 +14,8 @@ const labels = {
     skills: 'Technical Skills', experience: 'Professional Experience', education: 'Education', learning: 'Courses and Certifications' },
 };
 
-function text(value, field) {
-  if (typeof value !== 'string' || !value.trim()) throw new Error('Texto inválido em ' + field);
-  return value.trim();
-}
-
 function escapeHtml(value) {
   return text(value, 'conteúdo').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-function webUrl(value) {
-  const parsed = new URL(text(value, 'url'));
-  if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password) {
-    throw new Error('O currículo aceita apenas URLs HTTP(S) sem credenciais.');
-  }
-  return parsed.href;
-}
-
-function learningItems(imported) {
-  if (!Array.isArray(imported) || imported.length === 0) throw new Error('O currículo exige uma lista não vazia de cursos ou certificações.');
-  return imported.map(item => {
-    if (!item || !['course', 'certification'].includes(item.kind)) throw new Error('Tipo de curso ou certificação inválido.');
-    const title = {};
-    for (const language of ['pt', 'en']) {
-      if (item.title?.[language]) title[language] = text(item.title[language], 'title.' + language);
-    }
-    if (!Object.keys(title).length) throw new Error('Curso ou certificação sem título.');
-    const record = { title };
-    if (item.url) record.url = webUrl(item.url);
-    return record;
-  });
 }
 
 function resumeHtml(data, language, learning, font) {
@@ -60,8 +33,8 @@ function resumeHtml(data, language, learning, font) {
     <p class="details">${escapeHtml(job.details)}</p>
     <ul>${job.description.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>
   </article>`).join('');
-  const courses = learning.map(item => {
-    const name = escapeHtml(item.title[language] || item.title.pt || item.title.en);
+  const courses = [...coursesByYear(learning, language).values()].flat().map(item => {
+    const name = escapeHtml(courseTitle(item, language));
     const linkedName = item.url ? `<a href="${escapeHtml(item.url)}">${name}</a>` : name;
     return `<li>${linkedName}</li>`;
   }).join('');

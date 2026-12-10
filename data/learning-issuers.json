@@ -1,0 +1,13 @@
+{
+  "Udemy": {
+    "light": "/assets/issuers/udemy.png",
+    "dark": "/assets/issuers/udemy-dark.svg"
+  },
+  "Roverstack": "/assets/issuers/roverstack.svg",
+  "Alura": "/assets/issuers/alura.png",
+  "LinkedIn": "/assets/issuers/linkedin.png",
+  "The Developer's Conference": {
+    "light": "/assets/issuers/tdc.png",
+    "dark": "/assets/issuers/tdc-dark.svg"
+  }
+}
