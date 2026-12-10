@@ -1,0 +1,548 @@
+{
+  "semesters": [
+    [
+      "Física para Computação",
+      "Estudos Disciplinares",
+      "Interpretação e Produção de Textos",
+      "Programação Web Responsiva",
+      "Tópicos de Matemática Aplicada",
+      "Noções de Direito",
+      "Interface Humano-Computador",
+      "Programação para Dispositivos Móveis",
+      "Tópicos de Ambiente Web",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Circuitos Lógicos Digitais",
+      "Comunicação e Expressão",
+      "Introdução à Programação Estruturada",
+      "Lógica de Programação e Algoritmos",
+      "Geometria Analítica",
+      "Lógica Matemática",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Álgebra Linear",
+      "Homem e Sociedade",
+      "Linguagem de Programação Orientada a Objetos",
+      "Banco de Dados",
+      "Paradigmas de Linguagens",
+      "Estatística e Probabilidade",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Ciências Sociais",
+      "Educação Ambiental (optativa)",
+      "Linguagem de Programação de Banco de Dados",
+      "Estrutura de Dados",
+      "Aplicações de Linguagem de Programação Orientada a Objetos",
+      "Cálculo para Computação",
+      "Matemática Discreta",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Metodologia do Trabalho Acadêmico",
+      "Análise Matemática",
+      "Teoria dos Grafos",
+      "Linguagens Formais e Autômatos",
+      "Arquitetura de Computadores Modernos",
+      "Arquitetura de Redes de Computadores",
+      "Sistemas Operacionais",
+      "Inteligência Artificial",
+      "Computação Gráfica",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Aspectos Teóricos da Computação",
+      "Cálculo Numérico Computacional",
+      "Estudos Disciplinares",
+      "Ciência de Dados",
+      "Métodos de Pesquisa",
+      "Ciência da Computação Interdisciplinar",
+      "Pesquisa Operacional",
+      "Sistemas Operacionais Abertos e Mobile",
+      "Gestão de Projetos",
+      "Processamento de Imagem e Visão Computacional",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Análise de Algoritmos",
+      "Fundamentos de Realidade Virtual e Aumentada",
+      "Sistemas Distribuídos",
+      "Ciência da Computação Integrada",
+      "Legislação Computacional e Ética",
+      "Administração",
+      "Trabalho de Curso I",
+      "Engenharia de Software",
+      "Atividades Práticas Supervisionadas"
+    ],
+    [
+      "Estudos Disciplinares",
+      "Desenvolvimento de Sistemas Distribuídos",
+      "Estágio",
+      "Atividades Complementares",
+      "Empreendedorismo",
+      "Tópicos de Atuação Profissional em Ciência da Computação",
+      "Compiladores e Computabilidade",
+      "Trabalho de Curso II",
+      "Orientação de Estágio",
+      "Qualidade de Software",
+      "Atividades Práticas Supervisionadas"
+    ]
+  ],
+  "subjects": {
+    "Administração": {
+      "en": "Business Administration",
+      "description": {
+        "pt": "Estuda como organizações planejam atividades, distribuem recursos e coordenam o trabalho.",
+        "en": "Examines how organizations plan activities, allocate resources and coordinate work."
+      }
+    },
+    "Análise Matemática": {
+      "en": "Mathematical Analysis",
+      "description": {
+        "pt": "Examina limites e continuidade para descrever com precisão o comportamento de funções.",
+        "en": "Examines limits and continuity to describe how functions behave."
+      }
+    },
+    "Análise de Algoritmos": {
+      "en": "Algorithm Analysis",
+      "description": {
+        "pt": "Compara como o tempo de execução e o uso de memória crescem com o tamanho da entrada.",
+        "en": "Compares how runtime and memory use grow with input size."
+      }
+    },
+    "Aplicações de Linguagem de Programação Orientada a Objetos": {
+      "en": "Applications of Object-Oriented Programming",
+      "description": {
+        "pt": "Combina classes e interfaces em aplicações, distribuindo responsabilidades e reaproveitando comportamentos.",
+        "en": "Combines classes and interfaces in applications, assigning responsibilities and reusing behavior."
+      }
+    },
+    "Arquitetura de Computadores Modernos": {
+      "en": "Modern Computer Architecture",
+      "description": {
+        "pt": "Investiga como processador, memória e dispositivos de entrada e saída cooperam na execução de instruções.",
+        "en": "Examines how the processor, memory and input/output devices work together to execute instructions."
+      }
+    },
+    "Arquitetura de Redes de Computadores": {
+      "en": "Computer Network Architecture",
+      "description": {
+        "pt": "Estuda como uma rede organiza a comunicação entre dispositivos e encaminha dados ao destino.",
+        "en": "Examines how a network organizes communication between devices and routes data to its destination."
+      }
+    },
+    "Aspectos Teóricos da Computação": {
+      "en": "Theoretical Aspects of Computing",
+      "description": {
+        "pt": "Usa modelos abstratos para investigar quais problemas um computador consegue resolver.",
+        "en": "Uses abstract models to investigate which problems a computer can solve."
+      }
+    },
+    "Atividades Complementares": {
+      "en": "Complementary Activities",
+      "description": {
+        "pt": "Reúne experiências formativas que ampliam os estudos das disciplinas regulares.",
+        "en": "Brings together learning experiences that extend beyond regular coursework."
+      }
+    },
+    "Atividades Práticas Supervisionadas": {
+      "en": "Supervised Practical Activities",
+      "description": {
+        "pt": "Aplica conteúdos do curso em atividades práticas com orientação docente.",
+        "en": "Puts coursework into practice under faculty guidance."
+      }
+    },
+    "Banco de Dados": {
+      "en": "Databases",
+      "description": {
+        "pt": "Modela entidades e relacionamentos, organiza tabelas e formula consultas para recuperar informações.",
+        "en": "Models entities and relationships, organizes tables and writes queries to retrieve information."
+      }
+    },
+    "Circuitos Lógicos Digitais": {
+      "en": "Digital Logic Circuits",
+      "description": {
+        "pt": "Combina portas lógicas e usa tabelas-verdade para prever a saída de um circuito a partir de suas entradas.",
+        "en": "Combines logic gates and uses truth tables to predict a circuit’s output from its inputs."
+      }
+    },
+    "Ciência da Computação Integrada": {
+      "en": "Integrated Computer Science",
+      "description": {
+        "pt": "Reúne conceitos de diferentes disciplinas da computação para analisar um mesmo problema.",
+        "en": "Draws on concepts from different areas of computer science to analyze a single problem."
+      }
+    },
+    "Ciência da Computação Interdisciplinar": {
+      "en": "Interdisciplinary Computer Science",
+      "description": {
+        "pt": "Relaciona métodos da computação a problemas que exigem conhecimentos de outras áreas.",
+        "en": "Connects computing methods with problems that draw on knowledge from other disciplines."
+      }
+    },
+    "Ciência de Dados": {
+      "en": "Data Science",
+      "description": {
+        "pt": "Explora como organizar e analisar dados para responder a uma pergunta.",
+        "en": "Explores how to organize and analyze data to answer a question."
+      }
+    },
+    "Ciências Sociais": {
+      "en": "Social Sciences",
+      "description": {
+        "pt": "Analisa como instituições, relações de trabalho e desigualdades influenciam a organização da sociedade.",
+        "en": "Looks at how institutions, labor relations and inequality shape society."
+      }
+    },
+    "Compiladores e Computabilidade": {
+      "en": "Compilers and Computability",
+      "description": {
+        "pt": "Estuda a tradução de programas entre linguagens e os limites do que um algoritmo pode calcular.",
+        "en": "Examines how programs are translated between languages and the limits of what algorithms can compute."
+      }
+    },
+    "Computação Gráfica": {
+      "en": "Computer Graphics",
+      "description": {
+        "pt": "Estuda como representar formas, transformá-las e gerar sua imagem na tela.",
+        "en": "Explores how to represent and transform shapes and render them on screen."
+      }
+    },
+    "Comunicação e Expressão": {
+      "en": "Communication and Expression",
+      "description": {
+        "pt": "Trabalha a escolha de linguagem e a organização de ideias para comunicar uma mensagem oralmente e por escrito.",
+        "en": "Explores how word choice and structure shape a message in speech and in writing."
+      }
+    },
+    "Cálculo Numérico Computacional": {
+      "en": "Computational Numerical Methods",
+      "description": {
+        "pt": "Estuda métodos para aproximar soluções matemáticas e estimar o erro dos resultados.",
+        "en": "Studies methods for approximating mathematical solutions and estimating their error."
+      }
+    },
+    "Cálculo para Computação": {
+      "en": "Calculus for Computing",
+      "description": {
+        "pt": "Usa limites, derivadas e integrais para descrever variações e grandezas acumuladas.",
+        "en": "Uses limits, derivatives and integrals to describe rates of change and accumulated quantities."
+      }
+    },
+    "Desenvolvimento de Sistemas Distribuídos": {
+      "en": "Distributed Systems Development",
+      "description": {
+        "pt": "Aborda a implementação de componentes que executam em máquinas distintas e se comunicam pela rede.",
+        "en": "Covers building components that run on different machines and communicate over a network."
+      }
+    },
+    "Educação Ambiental (optativa)": {
+      "en": "Environmental Education (elective)",
+      "description": {
+        "pt": "Discute como as atividades humanas afetam o ambiente e como avaliar alternativas de uso dos recursos naturais.",
+        "en": "Examines the environmental effects of human activity and ways to assess alternatives for using natural resources."
+      }
+    },
+    "Empreendedorismo": {
+      "en": "Entrepreneurship",
+      "description": {
+        "pt": "Examina como identificar uma oportunidade, propor um negócio e avaliar sua viabilidade.",
+        "en": "Examines how to identify an opportunity, propose a business and assess its feasibility."
+      }
+    },
+    "Engenharia de Software": {
+      "en": "Software Engineering",
+      "description": {
+        "pt": "Relaciona requisitos e decisões de projeto à construção e à manutenção de software.",
+        "en": "Links requirements and design decisions to software development and maintenance."
+      }
+    },
+    "Estatística e Probabilidade": {
+      "en": "Statistics and Probability",
+      "description": {
+        "pt": "Resume conjuntos de dados e usa probabilidades para quantificar a incerteza de um resultado.",
+        "en": "Summarizes data sets and uses probability to quantify uncertainty about an outcome."
+      }
+    },
+    "Estrutura de Dados": {
+      "en": "Data Structures",
+      "description": {
+        "pt": "Compara listas, pilhas, filas e árvores e como cada estrutura afeta a busca, a inserção e a remoção de elementos.",
+        "en": "Compares lists, stacks, queues and trees and how each affects search, insertion and deletion."
+      }
+    },
+    "Estudos Disciplinares": {
+      "en": "Disciplinary Studies",
+      "description": {
+        "pt": "Retoma conceitos das disciplinas do semestre e os aplica à resolução de problemas.",
+        "en": "Revisits concepts from the semester’s courses and applies them to problems."
+      }
+    },
+    "Estágio": {
+      "en": "Internship",
+      "description": {
+        "pt": "Relaciona a formação em computação às atividades exercidas em um ambiente de trabalho.",
+        "en": "Connects computer science coursework with tasks carried out in the workplace."
+      }
+    },
+    "Fundamentos de Realidade Virtual e Aumentada": {
+      "en": "Fundamentals of Virtual and Augmented Reality",
+      "description": {
+        "pt": "Explora a interação com ambientes simulados e a sobreposição de elementos digitais ao mundo físico.",
+        "en": "Explores interaction with simulated environments and digital elements overlaid on the physical world."
+      }
+    },
+    "Física para Computação": {
+      "en": "Physics for Computing",
+      "description": {
+        "pt": "Relaciona grandezas como força, energia e movimento e usa equações para representar fenômenos físicos.",
+        "en": "Uses equations to relate force, energy and motion and to model physical phenomena."
+      }
+    },
+    "Geometria Analítica": {
+      "en": "Analytic Geometry",
+      "description": {
+        "pt": "Representa pontos, retas e planos com coordenadas para calcular distâncias e interseções.",
+        "en": "Represents points, lines and planes with coordinates to calculate distances and intersections."
+      }
+    },
+    "Gestão de Projetos": {
+      "en": "Project Management",
+      "description": {
+        "pt": "Aborda como delimitar o escopo, planejar as entregas e acompanhar o andamento de um projeto.",
+        "en": "Covers how to define scope, plan deliverables and track a project’s progress."
+      }
+    },
+    "Homem e Sociedade": {
+      "en": "Human Beings and Society",
+      "description": {
+        "pt": "Investiga como a cultura e a convivência em grupo influenciam valores, identidades e comportamentos.",
+        "en": "Examines how culture and life in groups shape values, identities and behavior."
+      }
+    },
+    "Inteligência Artificial": {
+      "en": "Artificial Intelligence",
+      "description": {
+        "pt": "Explora como representar conhecimento e escolher ações para resolver problemas por computador.",
+        "en": "Explores how computers can represent knowledge and select actions to solve problems."
+      }
+    },
+    "Interface Humano-Computador": {
+      "en": "Human–Computer Interfaces",
+      "description": {
+        "pt": "Estuda como as pessoas interagem com sistemas e como avaliar se uma interface facilita uma tarefa.",
+        "en": "Studies how people interact with systems and how to evaluate whether an interface makes a task easier."
+      }
+    },
+    "Interpretação e Produção de Textos": {
+      "en": "Reading and Writing",
+      "description": {
+        "pt": "Trabalha a leitura de argumentos e a escrita de textos com ideias encadeadas e adequadas ao leitor.",
+        "en": "Examines how arguments are built and how to write a coherent text for a particular reader."
+      }
+    },
+    "Introdução à Programação Estruturada": {
+      "en": "Introduction to Structured Programming",
+      "description": {
+        "pt": "Organiza programas em blocos com decisões, repetições e funções para que cada etapa possa ser acompanhada.",
+        "en": "Organizes programs into blocks using decisions, loops and functions so each step can be followed."
+      }
+    },
+    "Legislação Computacional e Ética": {
+      "en": "Computing Law and Ethics",
+      "description": {
+        "pt": "Discute as responsabilidades legais e éticas envolvidas no desenvolvimento e no uso de sistemas.",
+        "en": "Examines the legal and ethical responsibilities involved in developing and using computer systems."
+      }
+    },
+    "Linguagem de Programação Orientada a Objetos": {
+      "en": "Object-Oriented Programming Languages",
+      "description": {
+        "pt": "Modela dados e comportamentos em classes e define como os objetos colaboram entre si.",
+        "en": "Models data and behavior in classes and defines how objects work together."
+      }
+    },
+    "Linguagem de Programação de Banco de Dados": {
+      "en": "Database Programming Languages",
+      "description": {
+        "pt": "Trabalha com instruções para consultar e alterar dados e com rotinas executadas no próprio banco.",
+        "en": "Works with statements for querying and changing data and with routines that run inside the database."
+      }
+    },
+    "Linguagens Formais e Autômatos": {
+      "en": "Formal Languages and Automata",
+      "description": {
+        "pt": "Relaciona regras de formação de palavras aos modelos que reconhecem sequências de símbolos.",
+        "en": "Connects rules for forming strings with models that recognize sequences of symbols."
+      }
+    },
+    "Lógica Matemática": {
+      "en": "Mathematical Logic",
+      "description": {
+        "pt": "Usa proposições, conectivos e regras de inferência para verificar se uma conclusão decorre das premissas.",
+        "en": "Uses propositions, connectives and inference rules to check whether a conclusion follows from its premises."
+      }
+    },
+    "Lógica de Programação e Algoritmos": {
+      "en": "Programming Logic and Algorithms",
+      "description": {
+        "pt": "Decompõe um problema em instruções ordenadas e acompanha a execução para verificar o resultado.",
+        "en": "Breaks a problem into ordered instructions and traces their execution to check the result."
+      }
+    },
+    "Matemática Discreta": {
+      "en": "Discrete Mathematics",
+      "description": {
+        "pt": "Estuda conjuntos, relações e técnicas de contagem para representar problemas com elementos distintos.",
+        "en": "Studies sets, relations and counting methods for problems involving distinct elements."
+      }
+    },
+    "Metodologia do Trabalho Acadêmico": {
+      "en": "Academic Research Methods",
+      "description": {
+        "pt": "Aborda como organizar um trabalho acadêmico, fundamentar argumentos e citar fontes.",
+        "en": "Covers how to structure an academic paper, support an argument and cite sources."
+      }
+    },
+    "Métodos de Pesquisa": {
+      "en": "Research Methods",
+      "description": {
+        "pt": "Relaciona a pergunta de pesquisa à escolha de métodos para reunir e analisar evidências.",
+        "en": "Connects a research question with appropriate methods for gathering and analyzing evidence."
+      }
+    },
+    "Noções de Direito": {
+      "en": "Introduction to Law",
+      "description": {
+        "pt": "Apresenta como leis, direitos e obrigações orientam relações entre pessoas, organizações e o Estado.",
+        "en": "Introduces the laws, rights and duties that govern relationships between people, organizations and the state."
+      }
+    },
+    "Orientação de Estágio": {
+      "en": "Internship Advising",
+      "description": {
+        "pt": "Oferece acompanhamento acadêmico para discutir as atividades realizadas no estágio.",
+        "en": "Provides academic guidance for reflecting on work carried out during the internship."
+      }
+    },
+    "Paradigmas de Linguagens": {
+      "en": "Programming Language Paradigms",
+      "description": {
+        "pt": "Compara diferentes maneiras de expressar uma solução, como uma sequência de comandos, funções ou objetos.",
+        "en": "Compares ways of expressing a solution as a sequence of instructions, a set of functions or interacting objects."
+      }
+    },
+    "Pesquisa Operacional": {
+      "en": "Operations Research",
+      "description": {
+        "pt": "Modela decisões com objetivos e restrições para comparar soluções possíveis.",
+        "en": "Models decisions in terms of objectives and constraints to compare possible solutions."
+      }
+    },
+    "Processamento de Imagem e Visão Computacional": {
+      "en": "Image Processing and Computer Vision",
+      "description": {
+        "pt": "Estuda como transformar imagens digitais e extrair informações de seu conteúdo visual.",
+        "en": "Examines how to transform digital images and extract information from their visual content."
+      }
+    },
+    "Programação Web Responsiva": {
+      "en": "Responsive Web Programming",
+      "description": {
+        "pt": "Adapta páginas para que o conteúdo se reorganize e continue legível em telas de tamanhos diferentes.",
+        "en": "Builds pages whose content reflows and stays readable across different screen sizes."
+      }
+    },
+    "Programação para Dispositivos Móveis": {
+      "en": "Mobile Programming",
+      "description": {
+        "pt": "Trata da criação de aplicativos que respondem ao toque e lidam com o ciclo de vida de uma tela.",
+        "en": "Covers building mobile apps that handle touch input and the lifecycle of a screen."
+      }
+    },
+    "Qualidade de Software": {
+      "en": "Software Quality",
+      "description": {
+        "pt": "Examina como avaliar um software em relação aos requisitos e identificar falhas por meio de testes.",
+        "en": "Examines how to evaluate software against requirements and identify defects through testing."
+      }
+    },
+    "Sistemas Distribuídos": {
+      "en": "Distributed Systems",
+      "description": {
+        "pt": "Estuda como computadores independentes trocam mensagens e coordenam tarefas para oferecer um serviço.",
+        "en": "Examines how independent computers exchange messages and coordinate tasks to provide a service."
+      }
+    },
+    "Sistemas Operacionais": {
+      "en": "Operating Systems",
+      "description": {
+        "pt": "Estuda como o sistema distribui tempo de processamento e memória entre programas em execução.",
+        "en": "Examines how an operating system allocates processor time and memory to running programs."
+      }
+    },
+    "Sistemas Operacionais Abertos e Mobile": {
+      "en": "Open and Mobile Operating Systems",
+      "description": {
+        "pt": "Examina como sistemas operacionais abertos e móveis gerenciam aplicações e recursos do dispositivo.",
+        "en": "Examines how open and mobile operating systems manage applications and device resources."
+      }
+    },
+    "Teoria dos Grafos": {
+      "en": "Graph Theory",
+      "description": {
+        "pt": "Representa relações por vértices e arestas para estudar caminhos e conexões.",
+        "en": "Represents relationships as vertices and edges to study paths and connectivity."
+      }
+    },
+    "Trabalho de Curso I": {
+      "en": "Undergraduate Capstone I",
+      "description": {
+        "pt": "Trata da definição do tema, dos objetivos e do plano de trabalho do projeto de conclusão de curso.",
+        "en": "Covers choosing a topic, defining objectives and planning the capstone project."
+      }
+    },
+    "Trabalho de Curso II": {
+      "en": "Undergraduate Capstone II",
+      "description": {
+        "pt": "Dá continuidade ao projeto de conclusão de curso e à apresentação dos resultados.",
+        "en": "Continues the capstone project and covers how to present its results."
+      }
+    },
+    "Tópicos de Ambiente Web": {
+      "en": "Topics in Web Environments",
+      "description": {
+        "pt": "Acompanha o caminho de uma requisição entre navegador e servidor até a entrega de uma página.",
+        "en": "Follows a request from a browser to a server and back to see how a page is delivered."
+      }
+    },
+    "Tópicos de Atuação Profissional em Ciência da Computação": {
+      "en": "Professional Practice in Computer Science",
+      "description": {
+        "pt": "Discute as possibilidades de atuação e as responsabilidades de quem trabalha com computação.",
+        "en": "Explores career paths and professional responsibilities in computing."
+      }
+    },
+    "Tópicos de Matemática Aplicada": {
+      "en": "Topics in Applied Mathematics",
+      "description": {
+        "pt": "Traduz problemas em relações matemáticas e interpreta o resultado de um cálculo no contexto do problema.",
+        "en": "Expresses problems in mathematical terms and interprets what the calculated result means in context."
+      }
+    },
+    "Álgebra Linear": {
+      "en": "Linear Algebra",
+      "description": {
+        "pt": "Usa vetores e matrizes para representar transformações e resolver sistemas de equações.",
+        "en": "Uses vectors and matrices to represent transformations and solve systems of equations."
+      }
+    }
+  }
+}

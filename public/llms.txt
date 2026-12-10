@@ -26,6 +26,7 @@ Bruno started as a C# developer at InfoMais Online in July 2020 and moved into Q
 
 ## Courses and certifications
 
+- [Grade de Ciência da Computação](https://baccariqa.github.io/#education) · [Computer Science curriculum](https://baccariqa.github.io/en/#education). The UNIP curriculum is organized by semester, with a short explanation of each subject in Portuguese and English.
 - [Cursos e certificações](https://baccariqa.github.io/#courses) · [Courses and certifications](https://baccariqa.github.io/en/#courses). Each entry gives the title, issuer and issue date. Entries with an issuer link open the credential directly.
 - [LinkedIn certification list](https://www.linkedin.com/in/baccari/details/certifications/). LinkedIn may require sign-in.
 - [BDD eXperience certificate (PDF)](https://udemy-certificate.s3.amazonaws.com/pdf/UC-8561f021-9980-4f98-805e-b0b5e4bc25f5.pdf) and [continuous testing with Cypress in GitHub Actions certificate (PDF)](https://udemy-certificate.s3.amazonaws.com/pdf/UC-39303572-6604-42aa-9728-921cac18fda4.pdf). Both are listed under Roverstack, October 2024.

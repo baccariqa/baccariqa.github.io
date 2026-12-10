@@ -1,9 +1,25 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { courseTitle, coursesByYear, learningItems } = require('../scripts/learning.cjs');
-const { render, languages } = require('../scripts/build-learning.cjs');
+const { render, languages, curriculum } = require('../scripts/build-learning.cjs');
 
 const course = (issued, pt, en) => ({ issued, title: { pt, en } });
+
+test('degree subjects keep semester order, including repeated subjects, and escape bilingual copy', () => {
+  const semesters = [['Lógica & prova'], ['Lógica & prova']];
+  const subjects = { 'Lógica & prova': { en: 'Logic & proof', description: { pt: 'Se A < B', en: 'If A < B' } } };
+  for (const [lang, title, description, headings] of [
+    ['pt', 'Lógica &amp; prova', 'Se A &lt; B', ['1º semestre', '2º semestre']],
+    ['en', 'Logic &amp; proof', 'If A &lt; B', ['Semester 1', 'Semester 2']],
+  ]) {
+    const html = curriculum({ semesters, subjects }, lang);
+    assert.deepEqual(Array.from(html.matchAll(/<h5>(.*?)<\/h5>/g), match => match[1]), headings);
+    const row = '<li><strong>' + title + '</strong><span>' + description + '</span></li>';
+    assert.equal(html.split(row).length - 1, 2);
+  }
+  assert.throws(() => curriculum({ semesters, subjects: {} }, 'pt'), /Lógica & prova/);
+  assert.throws(() => curriculum({ semesters, subjects: { 'Lógica & prova': { en: 'Logic', description: { pt: 'Descrição' } } } }, 'en'), /Lógica & prova/);
+});
 
 test('issue dates sort before undated records and ties use the displayed title', () => {
   const input = [course('', 'Sem data', 'Undated'), course('2024', 'Ano', 'Year'), course('ago. de 2024', 'Zeta', 'Alpha'),

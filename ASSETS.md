@@ -217,8 +217,7 @@ The square profile images were retrieved from official profiles on 2026-10-07. T
 - Mouts: https://www.linkedin.com/company/mouts/ (400 x 400 profile image).
 - Blis AI uses the [official SVG icon](https://blisai.com/icon.svg) for the company identified by its [LinkedIn profile](https://www.linkedin.com/company/blisai/).
 - MB Labs: https://www.linkedin.com/company/mblabs/ (400 x 400 profile image).
-- Bruno Baccari supplied the full Versatile Soluções Tecnológicas mark used in the career timeline. Both versions retain the original blue symbol and lettering shapes from the 425 × 181 px image. The white background was removed. The dark version uses light lettering for contrast.
-- Bruno Baccari supplied the 440 × 106 px InfoMais Online logo used in the career timeline. The two WebP variants use the artwork from his file for light and dark backgrounds.
+- The square Versatile and InfoMais Online icons use the symbols from the logos supplied by Bruno Baccari. Both keep the original shape on a transparent background. The dark variants lift the blue strokes and the four center squares respectively for contrast.
 - BRK: https://www.linkedin.com/company/brkambiental/ (100 x 100 profile image).
 
 - UNIP: https://www.linkedin.com/school/166597/ (100 x 100 profile image shown in Bruno's education section, retrieved 2026-10-07).

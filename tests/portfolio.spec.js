@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const learning = require('../data/linkedin-learning.json');
 const issuerLogos = require('../data/learning-issuers.json');
+const curriculum = require('../data/degree-curriculum.json');
 const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
 const { expectSectionAlignment } = require('./alignment.cjs');
 
@@ -294,13 +295,18 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       ? /freelance assignment through Versatile for BRK Ambiental.*July to September 2021.*through Versatile from October 2021 to February 2023/
       : /freela pela Versatile para a BRK Ambiental.*julho a setembro de 2021.*pela Versatile de outubro de 2021 a fevereiro de 2023/);
     await expect(versatile.locator('.career-heading img')).toHaveAttribute('src', '/assets/companies/versatile.webp');
+    await expect(versatile.locator('a[href="http://versatilesolucoes.com.br/"]')).toBeVisible();
     await expect(versatile.locator('.career-attachment')).toHaveAttribute('href', 'https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/');
     await expect(versatile.locator('.career-attachment img')).toHaveAttribute('src', '/assets/career/brk-fatura.jpg');
     const infoMais = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'InfoMais Online' }) });
     await expect(infoMais.locator('.career-heading img')).toHaveAttribute('src', '/assets/companies/infomais.webp');
     await expect(infoMais.locator('.career-date')).toHaveText('Jul 2020');
     await expect(infoMais.locator('.career-role')).toHaveText(lang === 'en' ? 'C# Developer · Freelance' : 'Desenvolvedor C# · Freelance');
-    await expect(infoMais.locator('.career-body > p')).toContainText(/Limeira.*ASP\.NET MVC.*Entity Framework/);
+    const infoMaisCopy = infoMais.locator('.career-body > p');
+    await expect(infoMaisCopy).toHaveCount(2);
+    await expect(infoMaisCopy.first()).toContainText(/Limeira.*ASP\.NET MVC.*Entity Framework/);
+    await expect(infoMaisCopy.last()).toContainText(lang === 'en' ? /CRM.*credit brokers/ : /CRM.*correspondentes de crédito/);
+    await expect(infoMais.getByRole('link', { name: /CRM/ })).toHaveAttribute('href', 'https://infomais.online/lpinfomais');
     await expect(page.locator('.bms-attachment .attachment-image')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('#experience #education')).toHaveCount(0);
     await expectLogoImages(page.locator('#experience .company-logo img, #experience .career-attachment img'));
@@ -320,14 +326,41 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expectView(page, 'courses');
     const degree = page.locator('#courses #education');
     await expect(degree).toHaveAccessibleName(lang === 'en' ? 'Degree' : 'Graduação');
-    await expect(degree.locator('strong')).toHaveText(lang === 'en' ? 'Bachelor’s degree in Computer Science' : 'Bacharelado em Ciência da Computação');
-    await expect(degree.locator('.education-summary')).toContainText(lang === 'en' ? 'first-in, first-out queue' : 'fila FIFO');
+    await expect(degree.locator('.education-copy p strong')).toHaveText(lang === 'en' ? 'Bachelor’s degree in Computer Science' : 'Bacharelado em Ciência da Computação');
     await expect(degree.locator('a')).toHaveCount(0);
     await expectLogoImages(degree.locator('.company-logo img'));
     await page.goto(new URL('#education', page.url()).href);
     await expectView(page, 'courses');
     await expect(degree).toBeInViewport();
     const code = lang === 'en' ? 'en' : 'pt';
+    const grade = degree.locator('details.degree-curriculum');
+    const toggle = grade.locator('summary');
+    const headings = grade.getByRole('heading', { level: 5 });
+    const more = lang === 'en' ? 'Show more degree subjects' : 'Ver mais disciplinas da graduação';
+    const less = lang === 'en' ? 'Show less degree subjects' : 'Ver menos disciplinas da graduação';
+    await expect(grade).toHaveJSProperty('open', false);
+    await expect(toggle).toHaveAccessibleName(more);
+    expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(headings).toHaveCount(0);
+    await toggle.press('Enter');
+    await expect(grade).toHaveJSProperty('open', true);
+    await expect(toggle).toHaveAccessibleName(less);
+    await expect(headings).toHaveText(curriculum.semesters.map((_, i) => code === 'en' ? 'Semester ' + (i + 1) : (i + 1) + 'º semestre'));
+    const semesterLists = grade.getByRole('list');
+    await expect(semesterLists).toHaveCount(8);
+    await expect(grade.getByRole('listitem')).toHaveCount(78);
+    for (const [i, names] of curriculum.semesters.entries()) {
+      const list = semesterLists.nth(i);
+      await expect(list.locator('li > strong')).toHaveText(names.map(name => code === 'pt' ? name : curriculum.subjects[name].en));
+      await expect(list.locator('li > span')).toHaveText(names.map(name => curriculum.subjects[name].description[code]));
+    }
+    await toggle.press('Space');
+    await expect(grade).toHaveJSProperty('open', false);
+    await toggle.click();
+    await expect(grade).toHaveJSProperty('open', true);
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName(more);
+    await expect(headings).toHaveCount(0);
     const years = coursesByYear(learning.items, code);
     const ordered = [...years.values()].flat();
     expect(learning.items.length).toBeGreaterThan(0);
@@ -361,6 +394,9 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       else await expect(row.locator('.credential-link')).toHaveCount(0);
     }
     for (const [index, link] of (await yearLinks.all()).entries()) {
+      const target = await link.boundingBox();
+      expect(target.width).toBeGreaterThanOrEqual(44);
+      expect(target.height).toBeGreaterThanOrEqual(44);
       await link.click();
       const heading = page.locator('.course-year > h4').nth(index);
       await expect(heading).toBeFocused();
@@ -437,12 +473,24 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
         await expectSectionAlignment(page, id);
         if (id === 'needs') await expect(page.locator('.board')).toHaveCSS('animation-name', 'none');
         if (id === 'experience') {
+          const marks = await page.locator('.timeline .career-heading .company-logo').evaluateAll(elements =>
+            elements.map(el => [el.offsetWidth, el.offsetHeight]));
+          expect(marks).toHaveLength(5);
+          const [side] = marks[0];
+          expect(side).toBeGreaterThan(0);
+          for (const mark of marks) expect(mark).toEqual([side, side]);
           for (const brand of ['infomais', 'versatile']) {
             const logo = page.locator('.' + brand + '-logo img');
             await expect(logo).toHaveCSS('object-fit', 'contain');
             const variant = theme === 'dark' ? brand + '-dark.webp' : brand + '.webp';
-            const resource = await page.request.get('/assets/companies/' + variant);
-            expect(resource.ok()).toBe(true);
+            const [width, height] = await logo.evaluate(async (el, filename) => {
+              const variantImage = new Image();
+              variantImage.src = new URL(filename, el.src).href;
+              await variantImage.decode();
+              return [variantImage.naturalWidth, variantImage.naturalHeight];
+            }, variant);
+            expect(width).toBeGreaterThan(0);
+            expect(height).toBe(width);
             if (theme === 'dark') await expect(logo).toHaveCSS('content', new RegExp(variant.replace('.', '\\.')));
           }
         }

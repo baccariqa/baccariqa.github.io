@@ -3,8 +3,6 @@ const path = require('node:path');
 const { learningItems, courseTitle, coursesByYear } = require('./learning.cjs');
 
 const root = path.resolve(__dirname, '..');
-const start = '<!-- learning:start -->';
-const end = '<!-- learning:end -->';
 const languages = [
   { key: 'pt', locale: 'pt-BR', page: 'index.html', credential: 'Ver certificado', syllabus: 'Ver conteúdo', issued: 'Emissão', expires: 'Válido até', years: 'Ir para o ano de emissão', undated: 'Sem data de emissão' },
   { key: 'en', locale: 'en', page: 'en/index.html', credential: 'View certificate', syllabus: 'Course details', issued: 'Issued', expires: 'Valid through', years: 'Jump to issue year', undated: 'No issue date' },
@@ -60,9 +58,37 @@ function render(items, lang, logos) {
   return `\n      ${jumpLinks}\n      ${sections}\n      `;
 }
 
+function curriculum({ semesters, subjects }, lang) {
+  return semesters.map((names, index) => {
+    const number = index + 1;
+    const heading = lang === 'pt' ? number + 'º semestre' : 'Semester ' + number;
+    const rows = names.map(name => {
+      const subject = subjects[name];
+      const title = lang === 'pt' ? name : subject?.en;
+      const description = subject?.description?.[lang];
+      if (!title || !description) throw new Error('Disciplina sem tradução ou descrição: ' + name);
+      return '          <li><strong>' + escape(title) + '</strong><span>' + escape(description) + '</span></li>';
+    });
+    return '        <h5>' + heading + '</h5>\n        <ul class="curriculum-subjects">\n' + rows.join('\n') + '\n        </ul>';
+  }).join('\n');
+}
+
+function replaceSection(html, name, content, page) {
+  const start = '<!-- ' + name + ':start -->';
+  const end = '<!-- ' + name + ':end -->';
+  const from = html.indexOf(start);
+  const to = html.indexOf(end);
+  if (from < 0 || to < from || from !== html.lastIndexOf(start) || to !== html.lastIndexOf(end)) {
+    throw new Error('Marcadores inválidos para ' + name + ' em ' + page);
+  }
+  return html.slice(0, from + start.length) + content + html.slice(to);
+}
+
 async function build() {
   const readData = async name => JSON.parse(await fs.readFile(path.join(root, 'data', name), 'utf8'));
-  const [data, logos] = await Promise.all([readData('linkedin-learning.json'), readData('learning-issuers.json')]);
+  const [data, logos, degree] = await Promise.all([
+    readData('linkedin-learning.json'), readData('learning-issuers.json'), readData('degree-curriculum.json'),
+  ]);
   if (!logos || typeof logos !== 'object' || Array.isArray(logos)) throw new Error('Mapa de instituições inválido.');
   for (const logo of Object.values(logos)) {
     const files = typeof logo === 'string' ? [logo] : [logo?.light, logo?.dark];
@@ -75,15 +101,11 @@ async function build() {
   const pages = await Promise.all(languages.map(async lang => {
     const filename = path.join(root, 'public', lang.page);
     const html = await fs.readFile(filename, 'utf8');
-    const from = html.indexOf(start);
-    const to = html.indexOf(end);
-    if (from < 0 || to < from || from !== html.lastIndexOf(start) || to !== html.lastIndexOf(end)) {
-      throw new Error('Marcadores da seção de cursos inválidos em ' + lang.page);
-    }
-    return { filename, html: html.slice(0, from + start.length) + render(items, lang, logos) + html.slice(to) };
+    const withCourses = replaceSection(html, 'learning', render(items, lang, logos), lang.page);
+    return { filename, html: replaceSection(withCourses, 'curriculum', '\n' + curriculum(degree, lang.key) + '\n        ', lang.page) };
   }));
   for (const page of pages) await fs.writeFile(page.filename, page.html);
 }
 
 if (require.main === module) build().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { render, languages };
+module.exports = { render, languages, curriculum };
