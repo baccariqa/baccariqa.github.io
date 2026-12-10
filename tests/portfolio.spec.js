@@ -141,6 +141,25 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(aboutLink).toBeFocused();
     await page.keyboard.press('Enter');
     await expectView(page, 'about');
+    const about = page.locator('#about');
+    const aboutPhoto = about.locator('.about-portrait img');
+    await expect(aboutPhoto).toHaveAttribute('src', await portrait.getAttribute('src'));
+    await expect.poll(() => aboutPhoto.evaluate(img => img.complete && img.naturalWidth === 460)).toBe(true);
+    const fade = await portrait.evaluate(img => getComputedStyle(img).maskImage);
+    expect(fade).toContain('radial-gradient');
+    await expect(aboutPhoto).toHaveCSS('mask-image', fade);
+    await expect(about.locator('figcaption')).toContainText('Bruno Baccari');
+    const imageBox = await aboutPhoto.boundingBox();
+    const caption = await about.locator('figcaption').boundingBox();
+    const bio = await about.locator('.about-copy').boundingBox();
+    if (await page.evaluate(() => matchMedia('(min-width: 48rem)').matches)) {
+      expect(imageBox.x + imageBox.width).toBeLessThan(bio.x);
+    } else {
+      expect(imageBox.x + imageBox.width).toBeLessThan(caption.x);
+      expect(imageBox.y + imageBox.height).toBeLessThan(bio.y);
+    }
+    await expect(about.locator('figcaption a')).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/in\/baccari\/(en)?$/);
+    await expect(about.locator('.about-story')).toContainText(/(desenvolvedor|developer).*Versatile.*BRK Ambiental.*MB Labs.*Syde.*Trix Investimentos.*Banco BMS.*Blis AI.*Mouts TI/s);
     await expect(page.locator('.about-paths a')).toHaveCount(2);
     await page.locator('.about-paths a[href="#experience"]').click();
     await expectView(page, 'experience');
@@ -254,8 +273,8 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('#language')).toHaveValue(lang === 'en' ? 'en' : 'pt');
     await page.locator('.nav nav a[href="#experience"]').click();
     await expectView(page, 'experience');
-    await expect(page.locator('.timeline > li')).toHaveCount(4);
-    await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'BRK Ambiental']);
+    await expect(page.locator('.timeline > li')).toHaveCount(5);
+    await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'Versatile', 'InfoMais Online']);
     await expect(page.locator('.career-attachment')).toHaveCount(5);
     const mouts = page.locator('.timeline li').filter({ has: page.getByRole('heading', { name: 'Mouts TI' }) });
     await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'QA Engineer · IT outsourcing' : 'QA Engineer · Outsourcing de TI');
@@ -264,6 +283,23 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(client).toHaveAttribute('href', 'https://cora-revenda.ambev.com.br/precos/');
     await expect(client).toContainText(lang === 'en' ? 'Ambev Cora · Pricing' : 'Ambev Cora · Preços');
     await expect(client).toContainText('Microsoft Azure');
+    const mbLabs = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'MB Labs' }) });
+    await expect(mbLabs.locator('.career-role')).toHaveText('QA Engineer');
+    await expect(mbLabs.locator('.career-body > p').first()).toContainText(/QA.*Syde.*QA.*Trix Investimentos/);
+    await expect(mbLabs.locator('.attachment-copy strong')).toHaveText(['Syde', 'Trix Investimentos', 'Banco BMS']);
+    await expect(mbLabs.locator('.career-body > p').nth(1)).toContainText(/Banco BMS.*2025.*2026.*QA \(50%\).*Product Owner \(50%\)/);
+    const versatile = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'Versatile' }) });
+    await expect(versatile.locator('.career-role')).toContainText('BRK Ambiental');
+    await expect(versatile.locator('.career-body > p').first()).toContainText(lang === 'en'
+      ? /freelance assignment through Versatile for BRK Ambiental.*July to September 2021.*through Versatile from October 2021 to February 2023/
+      : /freela pela Versatile para a BRK Ambiental.*julho a setembro de 2021.*pela Versatile de outubro de 2021 a fevereiro de 2023/);
+    await expect(versatile.locator('.career-heading .company-initial')).toHaveAttribute('aria-hidden', 'true');
+    await expect(versatile.locator('.career-attachment')).toHaveAttribute('href', 'https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/');
+    await expect(versatile.locator('.career-attachment img')).toHaveAttribute('src', '/assets/career/brk-fatura.jpg');
+    const infoMais = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'InfoMais Online' }) });
+    await expect(infoMais.locator('.career-date')).toHaveText('Jul 2020');
+    await expect(infoMais.locator('.career-role')).toHaveText(lang === 'en' ? 'C# Developer · Freelance' : 'Desenvolvedor C# · Freelance');
+    await expect(infoMais.locator('.career-body > p')).toContainText(/Limeira.*ASP\.NET MVC.*Entity Framework/);
     await expect(page.locator('.bms-attachment .attachment-image')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(page.locator('.education .company-logo img')).toHaveCount(1);
     const education = page.locator('#experience .education-detail');
