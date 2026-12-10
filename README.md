@@ -6,11 +6,13 @@ Portfólio bilíngue de QA com projetos, código e evidências de execução. A 
 
 ## Navegação e aparência
 
-A barra inferior tem cinco destinos e respeita a área segura do iPhone. No celular, a navegação mostra uma seção por vez e a rolagem acompanha o documento. A partir de 768 px, a capa ganha duas colunas e o catálogo usa a largura adicional. Os títulos usam Manrope e os textos, DM Sans. O monograma autoral combina a letra B com um sinal de verificação. A textura de QA é um único SVG estático repetido pelo CSS. Divisórias, contornos de cartões e controles compartilham as variáveis de estilo em `public/styles.css`. Na capa e na aba Sobre, o recorte da foto acompanha o mouse ou o dedo em até 4 px na horizontal e 3 px na vertical. Ele volta ao centro no fim do gesto e permanece parado com a preferência Reduzir Movimento.
+A barra inferior tem cinco destinos e respeita a área segura do iPhone. No celular, a navegação mostra uma seção por vez e a rolagem acompanha o documento. A partir de 768 px, a capa ganha duas colunas e o catálogo usa a largura adicional. Os títulos usam Manrope e os textos, DM Sans. O monograma autoral combina a letra B com um sinal de verificação. Os ícones de QA usam um único SVG. O CSS inclina a textura em torno do centro da tela, até 0,55° para cada lado, em um ciclo de 16 segundos. Com Reduzir Movimento, a textura fica parada. Divisórias, contornos de cartões e controles compartilham as variáveis de estilo em `public/styles.css`. Na capa e na aba Sobre, o recorte da foto acompanha o mouse ou o dedo em até 4 px na horizontal e 3 px na vertical. Ele volta ao centro no fim do gesto e permanece parado com a preferência Reduzir Movimento.
 
 Projetos abre `#needs`. Escolher Web, APIs, mobile, IA ou performance abre `#projects` com a área selecionada. Ver todos abre o catálogo completo e `#featured` abre os destaques. A URL preserva os filtros de área (`area`), tecnologia (`stack`) e busca (`q`) ao compartilhar ou trocar de idioma. Voltar e Avançar restauram a seção e seus filtros.
 
 Na primeira visita, `/` abre em português e `/en/` em inglês. Na raiz, links com filtros ou âncoras seguem o idioma do navegador até que o visitante salve uma preferência no seletor. `/?lang=pt` seleciona português explicitamente. O tema acompanha o sistema até a escolha manual. As duas versões mantêm o conteúdo e os links disponíveis sem JavaScript.
+
+Na primeira visita pela capa, o monograma aparece por cerca de meio segundo e se fecha ao primeiro gesto. O site abre diretamente no conteúdo ao seguir um link interno, retornar na mesma aba ou ativar Reduzir Movimento.
 
 A barra inferior acompanha a aba ativa com um traço. Ao abrir “Como organizo um teste”, uma linha liga Contexto, Execução e Evidência. Na grade da UNIP, a seta indica qual semestre está aberto. Com Reduzir Movimento, esses controles mostram o estado final imediatamente.
 

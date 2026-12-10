@@ -43,7 +43,7 @@
     const internal = target && target !== page && target !== heading && target.id !== page.dataset.page;
     const destination = internal ? target : heading || page;
     if (focus) {
-      if (!destination.matches('a[href], button, input, select, textarea, [tabindex]')) destination.tabIndex = -1;
+      if (!destination.matches('a[href], button, input, select, textarea, summary, [tabindex]')) destination.tabIndex = -1;
       destination.focus({ preventScroll: true });
     }
     if (internal) destination.scrollIntoView({ block: 'start', behavior: 'instant' });

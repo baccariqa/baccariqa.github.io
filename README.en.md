@@ -6,11 +6,13 @@ A bilingual QA portfolio with public projects, source code and test runs. The ho
 
 ## Navigation and appearance
 
-The bottom navigation has five destinations and leaves room for the iPhone safe area. On mobile, navigation shows one section at a time and the content scrolls with the document. At 768 px and above, the introduction has two columns and the catalog uses the extra width. Headings use Manrope and body text uses DM Sans. The original monogram combines a B with a check mark. The QA background repeats a single static SVG with CSS. Dividers, card edges and form controls share the design variables in `public/styles.css`. On the home and About pages, the portrait follows the pointer or a finger by up to 4 px horizontally and 3 px vertically. It settles back to center after the gesture and stays still when reduced motion is enabled.
+The bottom navigation has five destinations and leaves room for the iPhone safe area. On mobile, navigation shows one section at a time and the content scrolls with the document. At 768 px and above, the introduction has two columns and the catalog uses the extra width. Headings use Manrope and body text uses DM Sans. The original monogram combines a B with a check mark. The QA icons share a single SVG. CSS tilts the texture around the center of the viewport by up to 0.55° each way over a 16-second cycle. With reduced motion enabled, the texture stays still. Dividers, card edges and form controls share the design variables in `public/styles.css`. On the home and About pages, the portrait follows the pointer or a finger by up to 4 px horizontally and 3 px vertically. It settles back to center after the gesture and stays still when reduced motion is enabled.
 
 Projects opens `#needs`. Choosing web, API, mobile, AI or performance opens `#projects` with the corresponding filter. View all opens the full catalog and `#featured` opens the highlights. URLs preserve area (`area`), technology (`stack`) and search (`q`) when shared or when switching languages. Browser Back and Forward restore the section and its filters.
 
 On a first visit, `/` opens in Portuguese and `/en/` in English. Links to the root with filters or a fragment follow the browser language until the visitor saves a preference in the language selector. `/?lang=pt` explicitly selects Portuguese. The theme follows the system until the visitor chooses one. Both versions keep their content and links available without JavaScript.
+
+The first visit through the home page opens with a brief monogram animation. Interacting dismisses it immediately. Deep links, returning visits in the same tab and reduced motion open directly on the content.
 
 An indicator follows the active tab in the bottom navigation. Opening the test workflow connects its three stages, and an arrow marks the open semester in the degree curriculum. With reduced motion enabled, the controls show their final state immediately.
 

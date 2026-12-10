@@ -107,6 +107,42 @@ async function checkPortraitMotion(page, image, mobile, release, checkReduced = 
   }
 }
 
+async function checkBackgroundMotion(page) {
+  const texture = await page.evaluate(() => {
+    const css = getComputedStyle(document.body, '::before');
+    const animation = document.body.getAnimations({ subtree: true }).find(item => item.animationName === css.animationName);
+    if (!animation) throw new Error('Expected the background texture to be animated');
+    const { duration, delay } = animation.effect.getTiming();
+    const origin = css.transformOrigin.split(' ').map(parseFloat);
+    const start = animation.currentTime;
+    animation.pause();
+    const angles = [];
+    let overflows = false;
+    // Two iterations also cover keyframes played with alternating direction.
+    for (let step = 0; step < 8; step++) {
+      animation.currentTime = delay + duration * step / 4;
+      const transform = css.transform;
+      const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+      angles.push(Math.atan2(matrix.b, matrix.a) * 180 / Math.PI);
+      overflows ||= document.documentElement.scrollWidth > document.documentElement.clientWidth;
+    }
+    animation.currentTime = start;
+    animation.play();
+    return { angles, overflows, background: css.backgroundImage, pointer: css.pointerEvents,
+      centered: Math.abs(origin[0] - parseFloat(css.width) / 2) < 1 && Math.abs(origin[1] - parseFloat(css.height) / 2) < 1 };
+  });
+  expect(texture.background).toContain('/assets/qa-field.svg');
+  expect(texture.pointer).toBe('none');
+  expect(texture.centered).toBe(true);
+  expect(Math.min(...texture.angles)).toBeLessThan(0);
+  expect(Math.max(...texture.angles)).toBeGreaterThan(0);
+  expect(Math.max(...texture.angles.map(Math.abs))).toBeLessThan(2);
+  expect(texture.overflows).toBe(false);
+  await page.emulateMedia({ media: 'print' });
+  expect(await page.evaluate(() => getComputedStyle(document.body, '::before').animationName)).toBe('none');
+  await page.emulateMedia({ media: 'screen' });
+}
+
 for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en', 'AI', 'All']]) {
   test(`catalog, filters and accessibility: ${lang}`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
@@ -118,6 +154,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await page.goto(path);
     await expect(page.locator('main [data-page]')).toHaveCount(views.length);
     await expectView(page, 'home');
+    await checkBackgroundMotion(page);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.getByRole('heading', { level: 1, name: 'Bruno Baccari' })).toBeInViewport();
     await expect(page.locator('.hero .intro')).toBeVisible();
@@ -169,6 +206,8 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     expect(headerWidth.actual).toBeCloseTo(headerWidth.viewport, 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const resume = page.locator('.hero .resume-link');
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body, '::before').animationName)).toBe('none');
+    expect(await page.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage)).toContain('/assets/qa-field.svg');
     const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
     await expect(resume).toHaveAttribute('href', resumePath);
     const pdf = await page.request.get(resumePath);
@@ -638,7 +677,66 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
   });
 }
 
-test('language navigation, project destinations and agent index', async ({ page, request }) => {
+async function checkBrandOpening(page, browser, baseURL, home) {
+  await page.context().addInitScript(() => {
+    window.sawBrandOpening = false;
+    document.addEventListener('animationstart', event => {
+      if (!event.target.matches('.brand-intro')) return;
+      const style = getComputedStyle(event.target);
+      if (style.visibility === 'visible' && style.pointerEvents === 'none' && Number(style.opacity) > 0) {
+        window.sawBrandOpening = true;
+      }
+    });
+  });
+  const intro = page.locator('.brand-intro');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(home);
+  await expect.poll(() => page.evaluate(() => window.sawBrandOpening)).toBe(true);
+  await expect(intro).toHaveAttribute('aria-hidden', 'true');
+  const markParts = intro.locator('svg use');
+  await expect(markParts).toHaveCount(2);
+  const favicon = await page.request.get('/favicon.svg');
+  const official = await page.evaluate(svg => {
+    const image = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    return Array.from(image.querySelectorAll('#monogram path'), path => path.getAttribute('d'));
+  }, await favicon.text());
+  expect(await markParts.evaluateAll(parts => parts.map(part =>
+    document.querySelector('.brand-mark svg ' + part.getAttribute('href'))?.getAttribute('d')
+  ))).toEqual(official);
+  await expect(intro).toBeHidden();
+  await page.reload();
+  await expect(intro).toBeHidden();
+  await page.locator('header nav a[href="#about"]').click();
+  await page.locator('header nav a[href="#home"]').click();
+  await expect(intro).toBeHidden();
+  expect(await page.evaluate(() => window.sawBrandOpening)).toBe(false);
+
+  for (const [entry, motion] of [['/#education', 'no-preference'], ['/?area=web', 'no-preference'], ['/', 'reduce']]) {
+    const tab = await page.context().newPage();
+    await tab.emulateMedia({ reducedMotion: motion });
+    await tab.goto(entry);
+    await expect(tab.locator('html')).not.toHaveClass(/brand-opening/);
+    await expect(tab.locator('.brand-intro')).toBeHidden();
+    expect(await tab.evaluate(() => window.sawBrandOpening)).toBe(false);
+    await tab.close();
+  }
+  const noRouter = await page.context().newPage();
+  await noRouter.route('**/pages.js?*', route => route.abort());
+  await noRouter.goto(home);
+  await expect(noRouter.locator('html')).not.toHaveClass(/paged/);
+  await expect.poll(() => noRouter.evaluate(() => window.sawBrandOpening)).toBe(true);
+  await expect(noRouter.locator('.brand-intro')).toBeHidden();
+  await expect(noRouter.locator('#home h1')).toBeVisible();
+  await noRouter.close();
+  const staticPage = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await staticPage.goto(home);
+  await expect(staticPage.locator('.brand-intro')).toBeHidden();
+  await expect(staticPage.locator('#home h1')).toBeVisible();
+  await staticPage.close();
+}
+
+test('language navigation, project destinations and agent index', async ({ page, request, browser, baseURL }, testInfo) => {
+  await checkBrandOpening(page, browser, baseURL, testInfo.project.name === 'mobile' ? '/en/#home' : '/');
   await page.goto('/');
   await page.locator('#language').selectOption('en');
   await expect(page).toHaveURL(/\/en\/$/);
