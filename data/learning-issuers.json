@@ -5,7 +5,10 @@
   },
   "Roverstack": "/assets/issuers/roverstack.svg",
   "Alura": "/assets/issuers/alura.png",
-  "LinkedIn": "/assets/issuers/linkedin.png",
+  "LinkedIn": {
+    "light": "/assets/issuers/linkedin.png",
+    "dark": "/assets/issuers/linkedin-dark.png"
+  },
   "The Developer's Conference": {
     "light": "/assets/issuers/tdc.png",
     "dark": "/assets/issuers/tdc-dark.svg"
