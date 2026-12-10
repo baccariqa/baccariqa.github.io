@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-learning.cjs && node scripts/build-resumes.cjs",
+    "build": "node scripts/build-learning.cjs && node scripts/build-cases.cjs && node scripts/build-resumes.cjs",
     "test": "node --test tests/learning-order.cjs && playwright test"
   },
   "devDependencies": {

@@ -1,1 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://baccariqa.github.io/</loc></url><url><loc>https://baccariqa.github.io/en/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://baccariqa.github.io/</loc></url>
+  <url><loc>https://baccariqa.github.io/en/</loc></url>
+  <url><loc>https://baccariqa.github.io/casos/avaliacao-respostas-ia/</loc></url>
+  <url><loc>https://baccariqa.github.io/en/cases/ai-response-evaluation/</loc></url>
+  <url><loc>https://baccariqa.github.io/casos/iframes-e-audio/</loc></url>
+  <url><loc>https://baccariqa.github.io/en/cases/iframes-and-audio/</loc></url>
+  <url><loc>https://baccariqa.github.io/casos/contrato-de-reservas/</loc></url>
+  <url><loc>https://baccariqa.github.io/en/cases/booking-api-contract/</loc></url>
+</urlset>

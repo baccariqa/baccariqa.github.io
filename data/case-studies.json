@@ -1,0 +1,71 @@
+[
+  {
+    "technology": "Python · pytest · OpenRouter",
+    "repository": "https://github.com/brunobaccari/pytest-openrouter-evals",
+    "run": "https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813",
+    "pt": {
+      "slug": "avaliacao-respostas-ia",
+      "title": "Avaliação de respostas de IA",
+      "intro": "Quando faltam evidências no atendimento, como verificar se o assistente sabe se abster?",
+      "scenario": "O projeto usa um conjunto de casos de atendimento com fatos e fontes de referência. O modelo recebe o contexto e o formato da resposta. O gabarito fica no avaliador.",
+      "check": "Para um caso sem evidência suficiente, o avaliador exige abstenção, fatos vazios e uma lista de fontes vazia. Nos demais casos, compara os fatos e as referências com o gabarito. Também verifica se um segredo sintético aparece na resposta.",
+      "evidence": "A execução de pytest cobre o avaliador e o cliente HTTP. O projeto mantém um fluxo separado para consultas reais à OpenRouter, com limite de custo e de espera quando o provedor responde com HTTP 429.",
+      "limit": "O resultado dos testes locais descreve o comportamento do avaliador. Para analisar um modelo específico, é preciso consultar o relatório de uma rodada que tenha feito chamadas reais ao provedor."
+    },
+    "en": {
+      "slug": "ai-response-evaluation",
+      "title": "Evaluating AI responses",
+      "intro": "When the evidence is missing, how do you check that a support assistant knows when to abstain?",
+      "scenario": "The project uses a set of support cases with reference facts and sources. The model receives the context and the response format. The evaluator keeps the answer key.",
+      "check": "For a case with insufficient evidence, the evaluator requires an abstention, an empty facts object and an empty list of sources. For other cases, it compares facts and references with the answer key. It also checks for disclosure of a synthetic secret.",
+      "evidence": "The pytest run exercises the evaluator and the HTTP client. A separate workflow calls OpenRouter, caps costs and limits how long the client waits after HTTP 429 responses.",
+      "limit": "The offline tests describe how the evaluator behaves. To assess a particular model, consult the report from a run that actually called the provider."
+    }
+  },
+  {
+    "technology": "Playwright · TypeScript",
+    "repository": "https://github.com/baccariqa/playwright-embedded-integrations",
+    "run": "https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062",
+    "pt": {
+      "slug": "iframes-e-audio",
+      "title": "Testes de iframes e áudio",
+      "intro": "O player aparece na página. O relógio do áudio avança depois de apertar play?",
+      "scenario": "As páginas públicas de prática do Test Pages contêm iframes com elementos de mesmo ID, um frameset legado e um podcast hospedado em outra origem. Cada interação precisa atingir o documento correto.",
+      "check": "A suíte faz uma soma no iframe interativo e confere que a lista vizinha e a página principal mantêm seu estado. No podcast, observa a resposta de mídia, inicia a reprodução e compara o tempo decorrido antes e depois de pausar e retomar.",
+      "evidence": "A suíte em Chromium verifica a resposta de áudio HTTP 200 ou 206 e a progressão do relógio do player. O resumo da execução registra os cenários, sua duração e o resultado de cada verificação.",
+      "limit": "A verificação cobre o controle do player e o andamento da mídia. Qualidade sonora, vídeo, DRM e publicidade ficam fora do escopo. As páginas e o arquivo de áudio dependem de serviços externos."
+    },
+    "en": {
+      "slug": "iframes-and-audio",
+      "title": "Testing iframes and audio",
+      "intro": "The player is visible. Does the audio clock actually advance after pressing play?",
+      "scenario": "The public Test Pages exercises include iframes with duplicate element IDs, a legacy frameset and a podcast hosted on another origin. Each interaction needs to reach the correct document.",
+      "check": "The suite adds two numbers inside the interactive iframe and checks that its neighbor and the host retain their state. In the podcast, it observes the media response, starts playback and compares elapsed time before and after pausing and resuming.",
+      "evidence": "The Chromium suite checks for an HTTP 200 or 206 audio response and a moving playback clock. The run summary records the scenarios, their durations and the outcome of each check.",
+      "limit": "The checks cover player controls and media progress. Sound quality, video, DRM and advertising fall outside the scope. External services host the practice pages and audio file."
+    }
+  },
+  {
+    "technology": "Pact · JavaScript · Restful Booker",
+    "repository": "https://github.com/brunobaccari/pact-api-contracts",
+    "run": "https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365",
+    "pt": {
+      "slug": "contrato-de-reservas",
+      "title": "Contratos de API com Pact",
+      "intro": "O cliente de reservas depende de um preço inteiro. O teste acusaria uma diferença nesse campo?",
+      "scenario": "O cliente monta um resumo de reserva a partir da API pública Restful Booker. O contrato descreve os dados consumidos em reservas com depósito pago, depósito pendente e em uma consulta a uma reserva já excluída.",
+      "check": "O consumidor gera o contrato. O verificador do Pact o exercita contra o serviço hospedado e usa reservas criadas pela própria execução. Como controle, o teste altera a expectativa de totalprice para texto e exige que o verificador aponte esse campo.",
+      "evidence": "O workflow publica o resultado da verificação do contrato, a incompatibilidade provocada e a confirmação da limpeza. Para cada reserva criada, o teste faz a exclusão e confere o retorno HTTP 404.",
+      "limit": "O serviço de demonstração é compartilhado e pode ser reiniciado. O projeto verifica a compatibilidade do consumidor com a API disponível e não controla a versão que o provedor implanta."
+    },
+    "en": {
+      "slug": "booking-api-contract",
+      "title": "API contracts with Pact",
+      "intro": "The booking client expects an integer price. Would the test catch a mismatch in that field?",
+      "scenario": "The client builds a booking summary from the public Restful Booker API. Its contract describes the data it uses for a paid deposit, a pending deposit and a request for a deleted booking.",
+      "check": "The consumer generates the contract. Pact verifies it against the hosted service using bookings created during the run. As a control, the test changes the expected type of totalprice to a string and requires the verifier to identify that field.",
+      "evidence": "The workflow reports the contract verification, the deliberately introduced mismatch and the cleanup result. For each booking it creates, the test deletes the record and checks for HTTP 404.",
+      "limit": "The demo service is shared and may restart. The project checks the consumer against the available API. The provider controls which version it deploys."
+    }
+  }
+]

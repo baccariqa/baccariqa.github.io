@@ -2,7 +2,7 @@
 
 ## Portrait and visual identity
 
-Bruno Baccari supplied the color photograph used on the home page. The [WebP portrait](public/assets/bruno-baccari.webp) also serves as the poster for the [local video loop](public/assets/retrato-loop.mp4). The video plays inline, is muted and has a pause control. Visitors who prefer reduced motion see the still photograph initially.
+Bruno supplied the color photograph used to create the [transparent portfolio avatar](public/assets/bruno-avatar.webp). The cutout keeps the original photographic RGB values for every visible pixel, with a separate alpha mask for the silhouette. CSS feathers the lower torso. The [photograph with its original background](public/assets/bruno-baccari.webp) is also used in the About section and social previews.
 
 The original [B and check mark monogram](public/favicon.svg) is shared by the favicon and the site header. The [static background pattern](public/assets/qa-field.svg) repeats small QA symbols in both themes.
 

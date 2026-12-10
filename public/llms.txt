@@ -36,6 +36,10 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 
 ## Featured test runs
 
+- AI response evaluation — [Caso em português](https://baccariqa.github.io/casos/avaliacao-respostas-ia/) · [English case study](https://baccariqa.github.io/en/cases/ai-response-evaluation/).
+- Iframes and embedded audio — [Caso em português](https://baccariqa.github.io/casos/iframes-e-audio/) · [English case study](https://baccariqa.github.io/en/cases/iframes-and-audio/).
+- Booking API contract — [Caso em português](https://baccariqa.github.io/casos/contrato-de-reservas/) · [English case study](https://baccariqa.github.io/en/cases/booking-api-contract/).
+
 - [AI response evaluation](https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813). The README distinguishes offline evaluator checks from live provider calls.
 - [Embedded audio](https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062). Playwright exercises playback inside an iframe.
 - [API contracts with Pact](https://github.com/brunobaccari/pact-api-contracts/actions/runs/37520125365). The suite includes a deliberate type mismatch.
@@ -83,4 +87,4 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 ## Optional
 
 - [Website source](https://github.com/baccariqa/baccariqa.github.io): Static website and deployment checks.
-- [Sitemap](https://baccariqa.github.io/sitemap.xml): Canonical Portuguese and English page URLs.
+- [Sitemap](https://baccariqa.github.io/sitemap.xml): The two portfolio profiles and six localized case studies.

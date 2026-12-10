@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testes de iframes e áudio · Bruno Baccari</title>
+  <meta name="description" content="O player aparece na página. O relógio do áudio avança depois de apertar play?">
+  <link rel="canonical" href="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/iframes-and-audio/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Testes de iframes e áudio · Bruno Baccari">
+  <meta property="og:description" content="O player aparece na página. O relógio do áudio avança depois de apertar play?">
+  <meta property="og:url" content="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/casos/iframes-e-audio/#article","url":"https://baccariqa.github.io/casos/iframes-e-audio/","mainEntityOfPage":"https://baccariqa.github.io/casos/iframes-e-audio/","headline":"Testes de iframes e áudio","description":"O player aparece na página. O relógio do áudio avança depois de apertar play?","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/baccariqa/playwright-embedded-integrations","https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Ir para o caso</a>
+  <header><nav class="case-nav" aria-label="Portfólio">
+    <a class="case-home" href="/?lang=pt#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/en/cases/iframes-and-audio/" hreflang="en" lang="en">English</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Playwright · TypeScript</p>
+        <h1>Testes de iframes e áudio</h1>
+        <p class="case-question">O player aparece na página. O relógio do áudio avança depois de apertar play?</p>
+        <p class="case-author">Por <a href="/?lang=pt#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Cenário</h2>
+        <div><p>As páginas públicas de prática do Test Pages contêm iframes com elementos de mesmo ID, um frameset legado e um podcast hospedado em outra origem. Cada interação precisa atingir o documento correto.</p></div>
+      </section>
+      <section><h2>O que o teste verifica</h2>
+        <div><p>A suíte faz uma soma no iframe interativo e confere que a lista vizinha e a página principal mantêm seu estado. No podcast, observa a resposta de mídia, inicia a reprodução e compara o tempo decorrido antes e depois de pausar e retomar.</p></div>
+      </section>
+      <section><h2>Evidência</h2>
+        <div><p>A suíte em Chromium verifica a resposta de áudio HTTP 200 ou 206 e a progressão do relógio do player. O resumo da execução registra os cenários, sua duração e o resultado de cada verificação.</p>
+          <p class="case-sources"><a href="https://github.com/baccariqa/playwright-embedded-integrations">Código do projeto</a><a href="https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062">Execução no GitHub Actions</a></p></div>
+      </section>
+      <section><h2>Limites</h2>
+        <div><p>A verificação cobre o controle do player e o andamento da mídia. Qualidade sonora, vídeo, DRM e publicidade ficam fora do escopo. As páginas e o arquivo de áudio dependem de serviços externos.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/?lang=pt#featured">Outros projetos</a><a href="/?lang=pt#contact">Contato</a></div></footer>
+</body>
+</html>

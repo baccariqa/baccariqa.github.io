@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluating AI responses · Bruno Baccari</title>
+  <meta name="description" content="When the evidence is missing, how do you check that a support assistant knows when to abstain?">
+  <link rel="canonical" href="https://baccariqa.github.io/en/cases/ai-response-evaluation/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/ai-response-evaluation/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/avaliacao-respostas-ia/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Evaluating AI responses · Bruno Baccari">
+  <meta property="og:description" content="When the evidence is missing, how do you check that a support assistant knows when to abstain?">
+  <meta property="og:url" content="https://baccariqa.github.io/en/cases/ai-response-evaluation/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/en/cases/ai-response-evaluation/#article","url":"https://baccariqa.github.io/en/cases/ai-response-evaluation/","mainEntityOfPage":"https://baccariqa.github.io/en/cases/ai-response-evaluation/","headline":"Evaluating AI responses","description":"When the evidence is missing, how do you check that a support assistant knows when to abstain?","inLanguage":"en","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/brunobaccari/pytest-openrouter-evals","https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to the case study</a>
+  <header><nav class="case-nav" aria-label="Portfolio">
+    <a class="case-home" href="/en/#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/casos/avaliacao-respostas-ia/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Python · pytest · OpenRouter</p>
+        <h1>Evaluating AI responses</h1>
+        <p class="case-question">When the evidence is missing, how do you check that a support assistant knows when to abstain?</p>
+        <p class="case-author">By <a href="/en/#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Scenario</h2>
+        <div><p>The project uses a set of support cases with reference facts and sources. The model receives the context and the response format. The evaluator keeps the answer key.</p></div>
+      </section>
+      <section><h2>What the test checks</h2>
+        <div><p>For a case with insufficient evidence, the evaluator requires an abstention, an empty facts object and an empty list of sources. For other cases, it compares facts and references with the answer key. It also checks for disclosure of a synthetic secret.</p></div>
+      </section>
+      <section><h2>Evidence</h2>
+        <div><p>The pytest run exercises the evaluator and the HTTP client. A separate workflow calls OpenRouter, caps costs and limits how long the client waits after HTTP 429 responses.</p>
+          <p class="case-sources"><a href="https://github.com/brunobaccari/pytest-openrouter-evals">Project source</a><a href="https://github.com/brunobaccari/pytest-openrouter-evals/actions/runs/37506000813">GitHub Actions run</a></p></div>
+      </section>
+      <section><h2>Limits</h2>
+        <div><p>The offline tests describe how the evaluator behaves. To assess a particular model, consult the report from a run that actually called the provider.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/en/#featured">Other projects</a><a href="/en/#contact">Contact</a></div></footer>
+</body>
+</html>

@@ -61,7 +61,7 @@ jobs:
           required = (
               'index.html', 'en/index.html', 'styles.css', 'site.js', 'preferences.js',
               'robots.txt', 'sitemap.xml', 'llms.txt', 'assets/frameworks/pact.svg',
-              'assets/retrato-loop.mp4', 'cv/Bruno_Baccari_QA_PTBR.pdf', 'cv/Bruno_Baccari_QA_EN.pdf',
+              'assets/bruno-avatar.webp', 'cv/Bruno_Baccari_QA_PTBR.pdf', 'cv/Bruno_Baccari_QA_EN.pdf',
           )
           for name in required:
               if not (public / name).is_file() or (public / name).stat().st_size == 0:

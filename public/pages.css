@@ -20,6 +20,11 @@
   align-items: start;
   gap: .75rem;
 }
+/* Center each mark on the first line even when the title wraps. */
+.course-row.with-logo .course-title { padding-top: max(0px, calc(22px - .775em)); }
+.education-detail { align-items: flex-start; }
+.education-detail p { padding-top: max(0px, calc(1.625rem - .825em)); }
+.project-logos { min-height: 2.25rem; }
 .issuer-logo {
   display: block;
   width: 44px;
@@ -35,7 +40,6 @@
   :root:not([data-theme="light"]) .issuer-dark { display: block; }
 }
 
-:root { background: var(--paper) url("/assets/qa-field.svg?v=jade-1") repeat; }
 .paged {
   --shell: 100%;
   --bar: calc(64px + env(safe-area-inset-bottom, 0px));
@@ -75,6 +79,7 @@
   min-height: var(--bar);
   background: var(--surface);
   border-top: 1px solid var(--line);
+  border-image: var(--rule-fade) 1;
 }
 .paged .nav nav a {
   display: flex;
@@ -132,9 +137,7 @@
   text-align: center;
 }
 .paged .hero h1 { font: 800 clamp(2.25rem, 10.6vw, 3.15rem)/1.08 var(--display); letter-spacing: -.055em; }
-.paged .hero .portrait { width: min(100%, 31vh, 18rem); width: min(100%, 31svh, 18rem); max-width: none; margin: .6rem auto .7rem; }
-.paged .portrait-frame { aspect-ratio: 1.12; }
-.paged .portrait-frame :is(img,video) { object-position: center 20%; }
+.paged .hero .portrait { width: min(100%, 34vh, 20rem); width: min(100%, 34svh, 20rem); max-width: none; margin: .6rem auto .7rem; }
 .paged .hero-copy { padding: 0; }
 .paged .hero-role { margin: 0; font: 600 clamp(1.02rem, 4.5vw, 1.22rem)/1.35 var(--display); }
 .paged .intro { max-width: 36ch; margin: .75rem auto 0; font-size: 1rem; line-height: 1.55; }
@@ -171,10 +174,10 @@
   align-items: center;
   min-height: 52px;
   padding: .6rem .75rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--framed-surface);
   font-size: .94rem;
   font-weight: 550;
   line-height: 1.35;
@@ -196,6 +199,7 @@
 .paged .feature-body { padding-top: 1rem; }
 .paged .timeline > li { padding-block: 1.25rem; }
 .paged .timeline > li, .paged .education { gap: .75rem; }
+.paged .about h2 { margin-top: 0; }
 .paged .career-attachment, .paged .single .career-attachment { flex-direction: row; }
 .paged .attachment-image, .paged .single .attachment-image { width: 26%; height: auto; padding: .5rem; flex: none; }
 .paged .project-card h3, .paged .career-heading h3 { font-size: 1.25rem; }
@@ -213,16 +217,16 @@
   :root:not(.paged) .hero-note { grid-area: contact; }
 }
 @media (min-width: 48rem) {
-  :root { background-size: 340px auto; }
   .paged { --shell: 76rem; --bar: 76px; }
   .paged .wrap { width: min(67rem, calc(100% - 6rem)); }
   .paged .nav-inner { min-height: 68px; }
   .paged .nav nav {
     width: min(34rem, 100%);
     padding-inline: 0;
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-bottom: 0;
     border-radius: 16px 16px 0 0;
+    background: var(--framed-surface);
     pointer-events: none;
   }
   .paged .nav nav a { pointer-events: auto; }
@@ -241,7 +245,6 @@
   }
   .paged .hero h1 { grid-area: name; font-size: clamp(3.2rem, 5.5vw, 5.5rem); }
   .paged .hero .portrait { grid-area: photo; align-self: center; width: min(100%, 28rem); margin: 0 auto; }
-  .paged .hero .portrait-frame { aspect-ratio: 1; }
   .paged .hero-copy { grid-area: copy; }
   .paged .hero-role { font-size: clamp(1.23rem, 2vw, 1.62rem); }
   .paged .intro { max-width: 43ch; margin: 1rem 0 0; font-size: 1.13rem; }
@@ -257,6 +260,7 @@
   .paged .learning-list, .paged .toolbar { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .paged .feature .visual { height: 184px; }
   .paged .about, .paged .education, .paged .timeline > li { grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 2rem; }
+  .paged .career-date { padding-top: max(0px, calc(1.625rem - .775em)); }
   .paged .career-attachments { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .paged .method { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .paged .method-title { grid-column: 1/-1; }

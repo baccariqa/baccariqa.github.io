@@ -3,6 +3,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 const learning = require('../data/linkedin-learning.json');
 const issuerLogos = require('../data/learning-issuers.json');
 const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
+const { expectSectionAlignment } = require('./alignment.cjs');
 
 const views = ['home', 'needs', 'featured', 'projects', 'experience', 'courses', 'about'];
 
@@ -58,28 +59,41 @@ async function expectPact(page, id, theme) {
   })).toBeGreaterThanOrEqual(65);
 }
 
-async function expectIconlessControl(control) {
-  expect(await control.getAttribute('title')).toBeNull();
-  await expect(control.locator('svg, img, i, canvas, picture')).toHaveCount(0);
-  await expect(control).toHaveCSS('background-image', 'none');
-  for (const pseudo of ['::before', '::after']) {
-    expect(await control.evaluate((el, pseudo) => getComputedStyle(el, pseudo).content, pseudo)).toMatch(/^(none|normal|"")$/);
-  }
-}
-
 for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en', 'AI', 'All']]) {
   test(`catalog, filters and accessibility: ${lang}`, async ({ page }, testInfo) => {
     test.setTimeout(180_000);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const mediaRequests = [];
+    page.on('request', request => {
+      if (/\.mp4$/i.test(new URL(request.url()).pathname)) mediaRequests.push(request.url());
+    });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(path);
     await expect(page.locator('main [data-page]')).toHaveCount(views.length);
     await expectView(page, 'home');
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.getByRole('heading', { level: 1, name: 'Bruno Baccari' })).toBeInViewport();
     await expect(page.locator('.hero .intro')).toBeVisible();
-    const portrait = page.locator('.hero img.hero-art');
-    await expect(portrait).toHaveAttribute('src', '/assets/bruno-baccari.webp');
-    await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    const portrait = page.locator('.hero .portrait img');
+    await expect(portrait).toHaveAttribute('src', '/assets/bruno-avatar.webp');
+    await expect(portrait).toHaveAttribute('alt', /Bruno Baccari/i);
+    await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
+    const pixels = await portrait.evaluate(img => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 32;
+      const context = canvas.getContext('2d');
+      context.drawImage(img, 0, 0, 32, 32);
+      return Array.from(context.getImageData(0, 0, 32, 32).data).filter((_, i) => i % 4 === 3);
+    });
+    expect(pixels).toContain(0);
+    expect(pixels.some(opacity => opacity >= 250)).toBe(true);
+    const avatarFile = await page.request.get('/assets/bruno-avatar.webp');
+    expect(avatarFile.ok()).toBe(true);
+    const bytes = await avatarFile.body();
+    expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
+    if (bytes.toString('ascii', 12, 16) === 'VP8X') expect(bytes[20] & 2).toBe(0);
+    await expect(page.locator('#home video, .portrait-toggle, .portrait :is(button, a, [role="button"])')).toHaveCount(0);
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const resume = page.locator('.hero .resume-link');
     const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
     await expect(resume).toHaveAttribute('href', resumePath);
@@ -93,25 +107,9 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => document.querySelector('main').contains(document.activeElement))).toBe(true);
     await expectView(page, 'home');
-    const video = page.locator('.portrait-player video');
-    const control = page.locator('.portrait-toggle');
-    await expect(video).toHaveAttribute('poster', await portrait.getAttribute('src'));
-    await expect(video).toBeHidden();
-    await expect(video).toHaveJSProperty('paused', true);
-    expect(await video.getAttribute('src')).toBeNull();
-    await expectIconlessControl(control);
-    if (await video.evaluate(el => Boolean(el.canPlayType('video/mp4')))) {
-      await expect(control).toBeVisible();
-      await control.focus();
-      await expectIconlessControl(control);
-      await control.click();
-      await expect(control).toHaveAttribute('data-playing', 'true');
-      await expect(video).toBeVisible();
-      await expectIconlessControl(control);
-      await control.click();
-      await expect(video).toHaveJSProperty('paused', true);
-      await expectIconlessControl(control);
-    }
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.hero .button')).toBeFocused();
     const primary = page.getByRole('navigation', {name: lang === 'en' ? 'Main navigation' : 'Navegação principal'}).getByRole('link');
     expect(await primary.evaluateAll(links => links.map(link => link.hash))).toEqual(['#experience', '#needs', '#home', '#courses', '#about']);
     if (testInfo.project.name === 'desktop') {
@@ -322,6 +320,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       await expect(page.locator('.theme-toggle')).toHaveAttribute('data-current', theme);
       for (const id of views) {
         await visitView(page, id);
+        await expectSectionAlignment(page, id);
         if (id === 'needs') await expect(page.locator('.board')).toHaveCSS('animation-name', 'none');
         if (id === 'featured' || id === 'projects') await expectPact(page, id, theme);
         if (id === 'courses') {
@@ -358,6 +357,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
         expect(audit.violations, [lang, id, theme].join(' / ')).toEqual([]);
       }
     }
+    expect(mediaRequests).toEqual([]);
   });
 }
 

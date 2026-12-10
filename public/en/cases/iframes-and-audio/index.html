@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing iframes and audio · Bruno Baccari</title>
+  <meta name="description" content="The player is visible. Does the audio clock actually advance after pressing play?">
+  <link rel="canonical" href="https://baccariqa.github.io/en/cases/iframes-and-audio/">
+  <link rel="alternate" hreflang="pt-BR" href="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <link rel="alternate" hreflang="en" href="https://baccariqa.github.io/en/cases/iframes-and-audio/">
+  <link rel="alternate" hreflang="x-default" href="https://baccariqa.github.io/casos/iframes-e-audio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Testing iframes and audio · Bruno Baccari">
+  <meta property="og:description" content="The player is visible. Does the audio clock actually advance after pressing play?">
+  <meta property="og:url" content="https://baccariqa.github.io/en/cases/iframes-and-audio/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script src="/preferences.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cases.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://baccariqa.github.io/en/cases/iframes-and-audio/#article","url":"https://baccariqa.github.io/en/cases/iframes-and-audio/","mainEntityOfPage":"https://baccariqa.github.io/en/cases/iframes-and-audio/","headline":"Testing iframes and audio","description":"The player is visible. Does the audio clock actually advance after pressing play?","inLanguage":"en","author":{"@type":"Person","@id":"https://baccariqa.github.io/#bruno-baccari","name":"Bruno Baccari","url":"https://baccariqa.github.io/"},"isPartOf":{"@type":"WebSite","@id":"https://baccariqa.github.io/#website"},"citation":["https://github.com/baccariqa/playwright-embedded-integrations","https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062"]}</script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to the case study</a>
+  <header><nav class="case-nav" aria-label="Portfolio">
+    <a class="case-home" href="/en/#home"><img src="/favicon.svg" width="30" height="30" alt="">Bruno Baccari</a>
+    <a href="/casos/iframes-e-audio/" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="case-intro">
+        <p class="technology">Playwright · TypeScript</p>
+        <h1>Testing iframes and audio</h1>
+        <p class="case-question">The player is visible. Does the audio clock actually advance after pressing play?</p>
+        <p class="case-author">By <a href="/en/#about">Bruno Baccari</a></p>
+      </header>
+      <section><h2>Scenario</h2>
+        <div><p>The public Test Pages exercises include iframes with duplicate element IDs, a legacy frameset and a podcast hosted on another origin. Each interaction needs to reach the correct document.</p></div>
+      </section>
+      <section><h2>What the test checks</h2>
+        <div><p>The suite adds two numbers inside the interactive iframe and checks that its neighbor and the host retain their state. In the podcast, it observes the media response, starts playback and compares elapsed time before and after pausing and resuming.</p></div>
+      </section>
+      <section><h2>Evidence</h2>
+        <div><p>The Chromium suite checks for an HTTP 200 or 206 audio response and a moving playback clock. The run summary records the scenarios, their durations and the outcome of each check.</p>
+          <p class="case-sources"><a href="https://github.com/baccariqa/playwright-embedded-integrations">Project source</a><a href="https://github.com/brunobaccari/playwright-embedded-integrations/actions/runs/37504326062">GitHub Actions run</a></p></div>
+      </section>
+      <section><h2>Limits</h2>
+        <div><p>The checks cover player controls and media progress. Sound quality, video, DRM and advertising fall outside the scope. External services host the practice pages and audio file.</p></div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="case-foot"><a href="/en/#featured">Other projects</a><a href="/en/#contact">Contact</a></div></footer>
+</body>
+</html>

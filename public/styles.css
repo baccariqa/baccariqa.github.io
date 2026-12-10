@@ -28,10 +28,19 @@
   --hover: #d0dfcf;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --space: clamp(3rem, 5.5vw, 5rem);
+  --rule-fade: linear-gradient(90deg, transparent, var(--line) min(18%, 3.5rem), var(--line) max(82%, calc(100% - 3.5rem)), transparent);
+  --frame-ink: color-mix(in srgb, var(--line) 45%, var(--surface));
+  --frame-edge: linear-gradient(125deg, var(--line), var(--frame-ink) 55%, var(--line));
+  --framed-surface: linear-gradient(var(--surface), var(--surface)) padding-box, var(--frame-edge) border-box;
+  --control-edge: color-mix(in srgb, var(--muted) 68%, var(--surface));
+  --control-radius: .5rem;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--paper) url("/assets/qa-field.svg?v=jade-1") repeat;
   font-family: var(--body);
   font-synthesis: none;
+}
+@media (min-width: 48rem) {
+  :root { background-size: 340px auto; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -96,7 +105,12 @@ h1, h2, h3, p, figure { margin: 0; }
 h2 { font: 700 clamp(1.9rem, 3.25vw, 2.9rem)/1.12 var(--display); letter-spacing: -.035em; }
 h3 { line-height: 1.22; }
 .nav { position: sticky; z-index: 10; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
-.nav, .hero-note { border-image: linear-gradient(to right, transparent, var(--line) 30%, var(--line) 65%, transparent) 1; }
+/* Shared dividers fade into the page. Rounded interactive surfaces use --frame-edge. */
+.nav, .hero-note, .learning-list li, .board, main > section.wrap + section.wrap, .featured-section,
+.timeline > li, .education, .method, .filter-panel, .filter-footer, .project-card,
+.feature-body .card-links, .feature .visual, .page-tabs, .footer-inner {
+  border-image: var(--rule-fade) 1;
+}
 .nav-inner { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 2rem; min-height: 72px; }
 .brand-mark { --verification: var(--accent); display: inline-flex; align-items: center; justify-content: flex-start; justify-self: start; width: 44px; height: 44px; color: var(--ink); }
 .brand-mark:hover { color: var(--accent); }
@@ -127,34 +141,14 @@ h3 { line-height: 1.22; }
 .button svg, .resume-link svg, .section-link svg { width: 17px; height: 17px; }
 .resume-link, .section-link { min-height: 44px; }
 .portrait { width: 100%; max-width: 25.5rem; justify-self: end; }
-.portrait-player, .portrait-frame { position: relative; }
-.portrait-frame {
-  aspect-ratio: 1.12;
-  border-radius: 42% 39% 36% 41%;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, rgba(0,0,0,.98) 69%, rgba(0,0,0,.75) 80%, rgba(0,0,0,.26) 91%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, rgba(0,0,0,.98) 69%, rgba(0,0,0,.75) 80%, rgba(0,0,0,.26) 91%, transparent 100%);
-}
-.hero-art, .portrait-frame video {
-  position: absolute;
-  inset: 0;
+.hero-art {
+  --portrait-fade: radial-gradient(ellipse 94% 100% at 50% 0%, #000 76%, rgba(0,0,0,.74) 90%, transparent 100%);
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-}
-.portrait-toggle {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
+  height: auto;
+  border-radius: 0 0 35% 35% / 0 0 15% 15%;
+  -webkit-mask-image: var(--portrait-fade);
+  mask-image: var(--portrait-fade);
 }
 .hero-note { color: var(--muted); margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .65rem; font-size: .86rem; }
 .contact-line, .contact-links, .hero-note span, .hero-note a { display: flex; align-items: center; }
@@ -214,8 +208,6 @@ details[open] .disclosure-icon { transform: rotate(45deg); }
   .intro { margin-top: 1.1rem; }
   .actions { margin-top: 1.3rem; gap: 1rem; }
   .portrait { max-width: none; }
-  .portrait-frame { aspect-ratio: 1.32; }
-  .hero-art, .portrait-frame video { object-position: center 8%; }
   .learning-list { grid-template-columns: minmax(0, 1fr); }
   .section-top { gap: .6rem; margin-bottom: 1.5rem; }
   .section-link { justify-content: start; }
@@ -238,4 +230,6 @@ details[open] .disclosure-icon { transform: rotate(45deg); }
 
 @media (forced-colors: active) {
   .button, .theme-toggle { border: 1px solid ButtonText; }
+  .interest-link, .career-attachment, .filters button, .stack-filter select, .search input { border-color: ButtonText; }
+  :focus-visible { outline-color: Highlight; }
 }

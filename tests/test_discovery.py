@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 ORIGIN = "https://baccariqa.github.io"
 VERSIONS = {"pt-BR": ORIGIN + "/", "en": ORIGIN + "/en/"}
+CASES = json.loads((PUBLIC.parent / "data/case-studies.json").read_text(encoding="utf-8"))
 CRAWLERS = ("Googlebot", "Google-Extended", "bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot")
 
 
@@ -68,6 +69,11 @@ class DiscoveryTests(unittest.TestCase):
         }
         cls.index = (PUBLIC / "llms.txt").read_text(encoding="utf-8")
 
+    @staticmethod
+    def case_urls(case):
+        return {"pt-BR": ORIGIN + "/casos/" + case["pt"]["slug"] + "/",
+                "en": ORIGIN + "/en/cases/" + case["en"]["slug"] + "/"}
+
     def test_crawler_permissions_and_canonical_sitemap(self):
         robots = robotparser.RobotFileParser()
         robots.parse((PUBLIC / "robots.txt").read_text(encoding="utf-8").splitlines())
@@ -75,7 +81,8 @@ class DiscoveryTests(unittest.TestCase):
         sitemap = ET.parse(PUBLIC / "sitemap.xml")
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = [node.text for node in sitemap.findall("sm:url/sm:loc", ns)]
-        self.assertCountEqual(urls, VERSIONS.values())
+        self.assertEqual(len(CASES), 3)
+        self.assertCountEqual(urls, [*VERSIONS.values(), *(url for case in CASES for url in self.case_urls(case).values())])
         for bot in CRAWLERS:
             for url in [*urls, ORIGIN + "/sitemap.xml", ORIGIN + "/llms.txt"]:
                 with self.subTest(bot=bot, url=url):
@@ -105,16 +112,37 @@ class DiscoveryTests(unittest.TestCase):
                 ))
 
     def test_source_and_run_links_match_the_public_catalog(self):
-        self.assertEqual(self.pages["en"].articles, self.pages["pt-BR"].articles)
+        self.assertEqual(self.pages["en"].articles["project-card"], self.pages["pt-BR"].articles["project-card"])
         projects = self.pages["en"].articles
         self.assertTrue(projects["project-card"] and projects["feature"])
         for source, runs in projects["project-card"]:
             self.assertEqual(runs, source + "/actions")
             self.assertIn("](" + source + ")", self.index)
             self.assertIn("](" + runs + ")", self.index)
-        for _, run in projects["feature"]:
-            self.assertRegex(run, r"^https://github\.com/[^/]+/[^/]+/actions/runs/\d+$")
-            self.assertIn("](" + run + ")", self.index)
+    def test_case_studies_are_crawlable_in_both_languages(self):
+        for case in CASES:
+            variants = self.case_urls(case)
+            for lang, url in variants.items():
+                with self.subTest(url=url):
+                    route = urlsplit(url).path
+                    page = PortfolioHTML((PUBLIC / route.strip("/") / "index.html").read_text(encoding="utf-8"))
+                    self.assertIn([route, case["repository"], case["run"]], self.pages[lang].articles["feature"])
+                    self.assertEqual(page.language, lang)
+                    self.assertEqual([a["href"] for a in page.links if a.get("rel") == "canonical"], [url])
+                    alternates = [(a["hreflang"], a["href"]) for a in page.links if a.get("rel") == "alternate"]
+                    self.assertCountEqual(alternates, {**variants, "x-default": variants["pt-BR"]}.items())
+                    self.assertEqual(page.schema["@type"], "TechArticle")
+                    self.assertEqual(page.schema["url"], url)
+                    self.assertEqual(page.schema["inLanguage"], lang)
+                    self.assertEqual(page.schema["author"]["@id"], ORIGIN + "/#bruno-baccari")
+                    self.assertEqual(page.schema["citation"], [case["repository"], case["run"]])
+                    self.assertRegex(case["run"], r"^https://github\.com/[^/]+/[^/]+/actions/runs/\d+$")
+                    links = [a["href"] for a in page.anchors]
+                    self.assertIn(case["repository"], links)
+                    self.assertIn(case["run"], links)
+                    self.assertTrue(any(urlsplit(urljoin(url, a)).fragment == "contact" for a in links))
+                    self.assertIn("](" + url + ")", self.index)
+                    self.assertIn("](" + case["run"] + ")", self.index)
 
     def test_indexed_credential_examples_match_both_languages(self):
         section = self.index.split("## Courses and certifications\n", 1)[1].split("\n## ", 1)[0]
