@@ -1,41 +1,52 @@
 # Bruno Baccari's portfolio
 
-[Website](https://baccariqa.github.io/en/) · [Versão em português](README.md)
+[English website](https://baccariqa.github.io/en/) · [README em português](README.md)
 
-A static Portuguese/English site with public QA projects, category filters, search, code and run links. The portrait from the public GitHub profile and the fonts are served from `public/assets/`.
+A bilingual QA portfolio with public projects, source code and test runs. The home page includes the color portrait Bruno supplied, his contact links and the résumé in the selected language.
 
-## Edit and verify
+## Navigation and appearance
 
-- `public/index.html` and `public/en/index.html`: equivalent content and projects in both languages.
-- `public/styles.css`: typography, themes, navigation and introduction. `public/featured.css` styles the three featured projects and `public/catalog.css` covers the catalog and career history.
-- `public/site.js`: filters and search without API calls.
+The bottom navigation has five destinations and leaves room for the iPhone safe area. On mobile, each section uses the full screen and scrolls with the document. At 768 px and above, the introduction has two columns and the catalog uses the extra width. Headings use Manrope and body text uses DM Sans. The original monogram combines a B with a check mark. The background pattern is static. Visitors can play or pause the portrait. With reduced motion enabled, the home page starts with the still photograph.
+
+Projects opens `#needs`. Choosing web, API, mobile, AI or performance opens `#projects` with the corresponding filter. View all opens the full catalog and `#featured` opens the highlights. URLs preserve area (`area`), technology (`stack`) and search (`q`) when shared or when switching languages. Browser Back and Forward restore the section and its filters.
+
+On a first visit, `/` opens in Portuguese and `/en/` in English. Links to the root with filters or a fragment follow the browser language until the visitor saves a preference in the language selector. `/?lang=pt` explicitly selects Portuguese. The theme follows the system until the visitor chooses one. Both versions keep their content and links available without JavaScript.
+
+## Edit content
+
+- Edit the text, projects and links in `public/index.html` and `public/en/index.html`. The courses section is generated from `data/linkedin-learning.json`.
+- Edit work experience, education and the other résumé details in `data/resume.json`. The build combines them with the courses and generates two single-column PDFs with selectable text and structured headings for applicant tracking systems (ATS). [Portuguese résumé](public/cv/Bruno_Baccari_QA_PTBR.pdf) · [English résumé](public/cv/Bruno_Baccari_QA_EN.pdf).
+- Typography and themes live in `public/styles.css`. Responsive navigation uses `public/pages.css` and `public/pages.js`. The catalog uses `public/catalog.css` and `public/site.js`, and featured projects use `public/featured.css`. Transitions use a locally served copy of Motion 15.0.2 under the MIT license. [Artwork credits and licenses](ASSETS.md).
+
+### Import LinkedIn courses and certifications
+
+Supply the official ZIP or the directory containing the CSV files, using the flag for the language of its titles. If only one export is available, omit the other flag. Run the command from the repository root.
 
 ```bash
-python -m http.server 8771 --bind 127.0.0.1 --directory public
+python scripts/import_linkedin_learning.py --pt "export-pt.zip" --en "export-en"
 ```
 
-Open `http://127.0.0.1:8771`. To verify with Node 24 and Python 3:
+The local importer reads only courses and certifications and merges the records into `data/linkedin-learning.json`. It retains official titles, issuers, dates and public links when available. When a title exists in only one language, both versions display the original. The published data excludes contact details and private IDs. Review the JSON changes before building the site and PDFs.
+
+## Build and test
+
+Run from the repository root with Node 24 and Python 3.
 
 ```bash
 npm ci
 npx playwright install chromium
+npm run build
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/summary.py --self-test
 npm test
 ```
 
-CI checks both languages on desktop and mobile: combined filters, empty state, navigation, link destinations, overflow and axe. Eight tests; failures, skips or incomplete reports block deployment. Summary, JUnit, HTML and failure traces are retained as artifacts for 14 days. Automated accessibility checks do not certify full compliance.
+To browse the result, run `python -m http.server 8771 --bind 127.0.0.1 --directory public` and open `http://127.0.0.1:8771`.
 
-Only `public/` is deployed. Every push to `main` must pass verification before publishing. After deployment, the pipeline compares the public HTML, assets, robots.txt and sitemap with the published files.
+## Deployment
 
-SEO includes canonical URLs, hreflang, a sitemap and ProfilePage/Person data, with a shared identity across both languages and references to GitHub and LinkedIn. Project content is present in the HTML and does not require JavaScript to read. This supports crawling, but does not prove indexing or guarantee search rankings or AI recommendations. [Google guidance for AI features](https://developers.google.com/search/docs/appearance/ai-features).
+CI validates the data, builds the two HTML pages and PDFs, and runs eight Playwright tests in Chromium at mobile and desktop sizes. These cover both languages and include axe accessibility checks. A failure, skipped test or incomplete report blocks deployment. Reports and failure traces are retained for 14 days.
 
-[Official GitHub Pages Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+On pushes to `main` and manual runs, GitHub Pages publishes the same `public/` artifact that passed testing. After deployment, the workflow compares the served files against the build's SHA-256 hashes, including the résumés, portrait video and Pact SVG. [Portfolio workflow](.github/workflows/pages.yml) · [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-`public/llms.txt` provides identity, official sources and a project index for agents supporting the [llms.txt proposal](https://llmstxt.org/). Both pages reference it through `rel="describedby"`. Update this index when projects change; it is not a guaranteed ranking signal and does not replace the sitemap or indexing monitoring in Search Console.
-
-## Navigation and visual references
-
-Area and technology filters combine with search. The URL keeps `area`, `stack` and `q`, including language switches; Clear filters restores the catalog. Need-based shortcuts use the same search. Contact is available in the hero, sticky header and closing section. Animation respects `prefers-reduced-motion`.
-
-The introduction includes Bruno’s portrait, a link to the three featured projects and the résumé in the current language. Each featured sample illustrates what its test checks. The horizontal Pact mark keeps its aspect ratio there and in the catalog.
-
-At `/`, browser language selects Portuguese for `pt` and English for other languages. Manual choice is stored in localStorage; `/?lang=pt` forces Portuguese and `/en/` opens English directly. Query and fragment are preserved. Both HTML pages remain accessible without JavaScript. The theme follows the system on first visit; one button toggles light/dark and saves the choice locally. The language selector shows the displayed version. Career history and education follow the resumes published in `public/cv/`.
+The pages have canonical URLs, `hreflang`, a sitemap and `ProfilePage`/`Person` structured data. When changing projects, review the index in `public/llms.txt`, linked from the HTML through `rel="describedby"`. [llms.txt proposal](https://llmstxt.org/) · [Google guidance on AI features in search](https://developers.google.com/search/docs/appearance/ai-features).

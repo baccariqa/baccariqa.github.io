@@ -1,41 +1,52 @@
 # Portfólio de Bruno Baccari
 
-[Site](https://baccariqa.github.io/) · [English version](README.en.md)
+[Site em português](https://baccariqa.github.io/) · [English README](README.en.md)
 
-Site estático em português e inglês com projetos públicos de QA, filtros por área, busca e links para código e execuções. O retrato do perfil público do GitHub e as fontes são servidos de `public/assets/`.
+Portfólio bilíngue de QA com projetos, código e evidências de execução. A capa reúne o retrato colorido fornecido por Bruno, seus canais de contato e o currículo no idioma da página.
 
-## Editar e verificar
+## Navegação e aparência
 
-- `public/index.html` e `public/en/index.html`: conteúdo e projetos, equivalentes nos dois idiomas.
-- `public/styles.css`: tipografia, temas, navegação e apresentação. `public/featured.css` contém os três destaques e `public/catalog.css` organiza o catálogo e a trajetória.
-- `public/site.js`: filtro e busca, sem chamadas de API.
+A barra inferior tem cinco destinos e respeita a área segura do iPhone. No celular, cada seção ocupa uma tela com rolagem própria da página. A partir de 768 px, a capa ganha duas colunas e o catálogo usa a largura adicional. Os títulos usam Manrope e os textos, DM Sans. O monograma autoral combina a letra B com um sinal de verificação. A textura de fundo é estática. O retrato tem um controle de reprodução e pausa. Com movimento reduzido, a capa começa com a fotografia.
+
+Projetos abre `#needs`. Escolher Web, APIs, mobile, IA ou performance abre `#projects` com a área selecionada. Ver todos abre o catálogo completo e `#featured` abre os destaques. A URL preserva os filtros de área (`area`), tecnologia (`stack`) e busca (`q`) ao compartilhar ou trocar de idioma. Voltar e Avançar restauram a seção e seus filtros.
+
+Na primeira visita, `/` abre em português e `/en/` em inglês. Na raiz, links com filtros ou âncoras seguem o idioma do navegador até que o visitante salve uma preferência no seletor. `/?lang=pt` seleciona português explicitamente. O tema acompanha o sistema até a escolha manual. As duas versões mantêm o conteúdo e os links disponíveis sem JavaScript.
+
+## Editar o conteúdo
+
+- Edite o texto, os projetos e seus links em `public/index.html` e `public/en/index.html`. A seção de cursos é gerada a partir de `data/linkedin-learning.json`.
+- Edite a experiência, a formação e os demais dados do currículo em `data/resume.json`. O build combina esses dados com os cursos e gera dois PDFs em coluna única, com texto selecionável e títulos estruturados para leitura por sistemas de recrutamento (ATS). [Currículo PT-BR](public/cv/Bruno_Baccari_QA_PTBR.pdf) · [Currículo EN](public/cv/Bruno_Baccari_QA_EN.pdf).
+- A tipografia e os temas ficam em `public/styles.css`. A navegação responsiva fica em `public/pages.css` e `public/pages.js`. O catálogo usa `public/catalog.css` e `public/site.js`, e os destaques usam `public/featured.css`. As transições usam uma cópia local do Motion 15.0.2 sob licença MIT. [Créditos visuais e licenças](ASSETS.md).
+
+### Importar cursos e certificações do LinkedIn
+
+Passe o ZIP oficial ou a pasta com os CSVs no idioma dos títulos. Se houver apenas uma exportação, omita a outra opção. Execute o comando na raiz do repositório.
 
 ```bash
-python -m http.server 8771 --bind 127.0.0.1 --directory public
+python scripts/import_linkedin_learning.py --pt "exportacao-pt.zip" --en "exportacao-en"
 ```
 
-Abra `http://127.0.0.1:8771`. Para verificar com Node 24 e Python 3:
+O importador local lê apenas cursos e certificações e combina os registros com `data/linkedin-learning.json`. Conserva títulos oficiais, emissor, datas e links públicos disponíveis. Quando há um título em um único idioma, as duas versões exibem o original. Dados de contato e IDs privados ficam fora da base publicada. Revise as alterações no JSON antes de gerar o site e os PDFs.
+
+## Gerar e verificar
+
+Com Node 24 e Python 3, execute na raiz do repositório.
 
 ```bash
 npm ci
 npx playwright install chromium
+npm run build
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/summary.py --self-test
 npm test
 ```
 
-O CI verifica os dois idiomas em desktop e mobile: filtros combinados, estado vazio, navegação, destinos dos links, overflow e axe. Oito testes; falha, skip ou relatório incompleto bloqueiam a publicação. Summary, JUnit, HTML e traces de falhas ficam nos artifacts por 14 dias. A verificação automatizada de acessibilidade não certifica conformidade completa.
+Para navegar no resultado, rode `python -m http.server 8771 --bind 127.0.0.1 --directory public` e abra `http://127.0.0.1:8771`.
 
-Somente `public/` é publicado. Cada push em `main` passa pelas verificações antes do deploy. Depois, a pipeline compara o HTML, os assets, robots.txt e sitemap servidos no endereço público com os arquivos publicados.
+## Publicação
 
-SEO inclui canonical, hreflang, sitemap e ProfilePage/Person, com a mesma identidade nas duas versões e referências ao GitHub e LinkedIn. O conteúdo está no HTML, sem exigir execução de JavaScript para ler os projetos. Isso permite rastreamento, mas não comprova indexação nem garante posição em buscas ou recomendações de IA. [Orientação do Google sobre recursos de IA](https://developers.google.com/search/docs/appearance/ai-features).
+A CI valida os dados, gera os dois HTMLs e PDFs e executa oito testes Playwright em Chromium, nos tamanhos mobile e desktop, com os dois idiomas e verificações de acessibilidade por axe. Falhas, testes pulados ou um relatório incompleto bloqueiam o deploy. Os relatórios e os traces de falha ficam disponíveis por 14 dias.
 
-[Publicação oficial do GitHub Pages por Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Em pushes para `main` ou execuções manuais, o GitHub Pages publica o mesmo artefato de `public/` que passou nos testes. Depois do deploy, o workflow compara os arquivos servidos com os hashes SHA-256 do build, incluindo os currículos, o vídeo e o SVG do Pact. [Workflow do portfólio](.github/workflows/pages.yml) · [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-`public/llms.txt` reúne identidade, fontes oficiais e o índice dos projetos para agentes compatíveis com a [proposta llms.txt](https://llmstxt.org/). As páginas apontam para ele com `rel="describedby"`. Ao alterar os projetos, atualize esse índice; ele não é um sinal de ranking garantido nem substitui o sitemap ou o acompanhamento de indexação no Search Console.
-
-## Navegação e referências visuais
-
-Filtros de área e tecnologia combinam com a busca. A URL guarda `area`, `stack` e `q`, inclusive ao trocar de idioma; Limpar filtros restaura o catálogo. Os atalhos por necessidade apontam para essa mesma busca. O contato está na abertura, no cabeçalho fixo e no final. Animações respeitam `prefers-reduced-motion`.
-
-A abertura traz o retrato de Bruno, um atalho para os três projetos em destaque e o currículo no idioma da página. Nos destaques, as amostras ilustram o que cada teste verifica. A marca horizontal do Pact conserva sua proporção tanto ali quanto no catálogo.
-
-Na entrada `/`, o idioma do navegador escolhe PT-BR para português e inglês para os demais idiomas. A escolha manual fica no localStorage; `/?lang=pt` força a versão portuguesa e `/en/` abre a inglesa diretamente. Query e fragmento são preservados. Sem JavaScript, ambas as páginas continuam disponíveis como HTML. O tema segue o sistema na primeira visita; um único botão alterna entre claro e escuro e guarda a escolha local. O seletor de idioma mostra a versão exibida. A trajetória profissional e a formação refletem os currículos publicados em `public/cv/`.
+As páginas usam URLs canônicas, `hreflang`, sitemap e dados estruturados `ProfilePage`/`Person`. Ao atualizar os projetos, revise também o índice em `public/llms.txt`, referenciado no HTML por `rel="describedby"`. [Proposta llms.txt](https://llmstxt.org/) · [Orientações do Google sobre recursos de IA na busca](https://developers.google.com/search/docs/appearance/ai-features).

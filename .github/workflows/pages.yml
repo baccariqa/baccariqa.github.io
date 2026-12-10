@@ -13,6 +13,8 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      manifest: ${{ steps.manifest.outputs.checksums }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: npm run build
       - run: python scripts/summary.py --self-test
       - name: Desktop and mobile checks
         id: tests
@@ -43,10 +47,44 @@ jobs:
             results/summary.md
           retention-days: 14
           if-no-files-found: error
+      - name: Record tested site checksums
+        id: manifest
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import quote
+
+          public = Path('public')
+          required = (
+              'index.html', 'en/index.html', 'styles.css', 'site.js', 'preferences.js',
+              'robots.txt', 'sitemap.xml', 'llms.txt', 'assets/frameworks/pact.svg',
+              'assets/retrato-loop.mp4', 'cv/Bruno_Baccari_QA_PTBR.pdf', 'cv/Bruno_Baccari_QA_EN.pdf',
+          )
+          for name in required:
+              if not (public / name).is_file() or (public / name).stat().st_size == 0:
+                  raise SystemExit(f'Missing required output: {name}')
+          manifest = {}
+          for file in sorted(public.rglob('*')):
+              if file.is_file() and not any(part.startswith('.') for part in file.relative_to(public).parts):
+                  route = file.relative_to(public).as_posix()
+                  if file.name == 'index.html':
+                      route = route[:-len('index.html')]
+                  manifest[quote(route)] = hashlib.sha256(file.read_bytes()).hexdigest()
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print('checksums=' + json.dumps(manifest, separators=(',', ':')), file=output)
+      - name: Upload tested site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
   deploy:
     if: github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
@@ -55,26 +93,50 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
       - name: Check published HTML and assets
+        shell: python
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          CHECKSUMS: ${{ needs.verify.outputs.manifest }}
         run: |
-          for path in '' 'en/' 'styles.css' 'site.js' 'preferences.js' 'robots.txt' 'sitemap.xml' 'llms.txt' 'cv/Bruno_Baccari_QA_PTBR.pdf' 'cv/Bruno_Baccari_QA_EN.pdf'; do
-            local_path="$path"
-            case "$path" in
-              '') local_path='index.html' ;;
-              'en/') local_path='en/index.html' ;;
-            esac
-            curl --fail --silent --show-error --retry 4 --retry-delay 15 --max-time 30 \
-              "${SITE_URL}${path}" --output "$RUNNER_TEMP/published-file"
-            cmp "public/$local_path" "$RUNNER_TEMP/published-file"
-            echo "Verified: ${SITE_URL}${path}" >> "$GITHUB_STEP_SUMMARY"
-          done
+          from concurrent.futures import ThreadPoolExecutor
+          import hashlib
+          from http.client import HTTPException
+          import json
+          import os
+          import time
+          from urllib.error import URLError
+          from urllib.request import Request, urlopen
+
+          base = os.environ['SITE_URL'].rstrip('/') + '/'
+          manifest = json.loads(os.environ['CHECKSUMS'])
+          if not manifest or '' not in manifest:
+              raise SystemExit('Missing tested site manifest')
+
+          def check(route):
+              request = Request(base + route, headers={'Cache-Control': 'no-cache'})
+              try:
+                  with urlopen(request, timeout=15) as response:
+                      actual = hashlib.sha256(response.read()).hexdigest()
+                  return None if actual == manifest[route] else 'checksum mismatch'
+              except (URLError, OSError, HTTPException) as error:
+                  return str(error)
+
+          pending = list(manifest)
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              for attempt in range(6):
+                  failures = {route: reason for route, reason in zip(pending, pool.map(check, pending)) if reason}
+                  if not failures:
+                      break
+                  pending = list(failures)
+                  print(f'Check {attempt + 1}: {failures}', flush=True)
+                  if attempt < 5:
+                      time.sleep(15)
+              else:
+                  raise SystemExit('Published site differs from the verified artifact')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
+              print(f'Verified {len(manifest)} public routes and assets by SHA-256 at {base}', file=report)

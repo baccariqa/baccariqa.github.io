@@ -2,7 +2,10 @@
   "name": "baccariqa-portfolio",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "test": "playwright test" },
+  "scripts": {
+    "build": "node scripts/build-learning.cjs && node scripts/build-resumes.cjs",
+    "test": "playwright test"
+  },
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "@axe-core/playwright": "4.11.1"

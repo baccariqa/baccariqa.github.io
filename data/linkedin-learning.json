@@ -1,0 +1,271 @@
+{
+  "items": [
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Tricentis Tosca Test Automation - The Complete Masterclass",
+        "en": "Tricentis Tosca Test Automation - The Complete Masterclass"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2026-07",
+      "url": "https://www.udemy.com/certificate/UC-529fda4a-def6-4e80-a25b-16966d9fe61b/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Ninja do Cypress",
+        "en": "Ninja do Cypress"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2026-05",
+      "url": "https://www.udemy.com/certificate/UC-37a58740-d4ff-4ad9-a0fe-d46e543dc442/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Programming Foundations: Software Testing/QA",
+        "en": "Programming Foundations: Software Testing/QA"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "LinkedIn",
+      "issued": "2025-10",
+      "url": "https://www.linkedin.com/learning/certificates/0ddcd6fa89a1ad7ed9a4f5d36c1b2060ac83fe0d76132569b388b77805a0ac64/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Comunicação não violenta - Aprenda a se comunicar melhor!",
+        "en": "Comunicação não violenta - Aprenda a se comunicar melhor!"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2025-06",
+      "url": "https://www.udemy.com/certificate/UC-934e0d6c-a99e-4b96-8c6a-8ca702e35c95/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Trilha TESTES e QUALITY MANAGEMENT",
+        "en": "Trilha TESTES e QUALITY MANAGEMENT"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "The Developer's Conference",
+      "issued": "2024-08"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "BDD eXperience",
+        "en": "BDD eXperience"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-10",
+      "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-8561f021-9980-4f98-805e-b0b5e4bc25f5.pdf",
+      "expires": "2034-12"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Testes contínuos em Cypress no Github Actions",
+        "en": "Testes contínuos em Cypress no Github Actions"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-10",
+      "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-39303572-6604-42aa-9728-921cac18fda4.pdf",
+      "expires": "2034-12"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Testando API REST com MongoDB e RabbitMQ em Cypress",
+        "en": "Testando API REST com MongoDB e RabbitMQ em Cypress"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-10",
+      "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-125e6678-1989-476e-87b6-a33e8181d560.pdf",
+      "expires": "2034-12"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Testes de Mapas, Geolocalização e Componentes com Cypress",
+        "en": "Testes de Mapas, Geolocalização e Componentes com Cypress"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-10",
+      "url": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-4703a7af-fa8f-4fc2-bd0d-6cf3c174893f.pdf",
+      "expires": "2034-12"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Testes contínuos em Robot Framework no Github Actions",
+        "en": "Testes contínuos em Robot Framework no Github Actions"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-07",
+      "url": "https://www.udemy.com/certificate/UC-f3babfb0-b5b8-47d6-8e60-94d7f13a6ba5/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Robot eXpress",
+        "en": "Robot eXpress"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-07",
+      "url": "https://www.udemy.com/certificate/UC-ff52512e-1af7-4f3d-b517-4ac24aaee892/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Linux para iniciantes - Ubuntu",
+        "en": "Linux para iniciantes - Ubuntu"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2024-07",
+      "url": "https://www.udemy.com/certificate/UC-382e0ec0-9a92-41d4-b1ba-82819f10d017/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Robot Framework e Appium para Android e iOS",
+        "en": "Robot Framework e Appium para Android e iOS"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Roverstack",
+      "issued": "2024-04",
+      "url": "https://www.udemy.com/certificate/UC-42ec60c4-c72a-4fd7-8430-c6de9c74d0ed/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Master JavaScript from Basics to Advanced [2024] | 5+ Bonus",
+        "en": "Master JavaScript from Basics to Advanced [2024] | 5+ Bonus"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2023-08",
+      "url": "https://www.udemy.com/certificate/UC-ea01a2b6-a3f4-44d2-aa35-157245b9b232/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "The Ultimate MySQL Crash Course 2024",
+        "en": "The Ultimate MySQL Crash Course 2024"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2023-09",
+      "url": "https://www.udemy.com/certificate/UC-9251cf31-4616-4f39-a420-fa4545f687b1/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Python Programming - From Basics to Advanced level [2024]",
+        "en": "Python Programming - From Basics to Advanced level [2024]"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2024-02",
+      "url": "https://www.udemy.com/certificate/UC-af184b46-8cc4-4cbb-8187-0ae6e4bab8d9/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "React-Native - Aprendendo rápido",
+        "en": "React-Native - Aprendendo rápido"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2024-01"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Automação de Testes com Robot Framework - Avançado",
+        "en": "Automação de Testes com Robot Framework - Avançado"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2024-02",
+      "url": "https://www.udemy.com/certificate/UC-9547c6e4-86e7-4b42-a9c1-1827c95e74c3/"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Automação de Testes com Robot Framework - Básico",
+        "en": "Automação de Testes com Robot Framework - Básico"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Udemy",
+      "issued": "2023-09",
+      "url": "http://ude.my/UC-59afb057-fb8e-4e69-ba1a-c6405f1c6236"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Scrum parte 4: planejando projetos com Agile",
+        "en": "Scrum parte 4: planejando projetos com Agile"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Alura",
+      "issued": "2022-07",
+      "url": "https://cursos.alura.com.br/certificate/3ae8475a-ca47-48fe-9cf2-0f33e7834abc"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Scrum parte 3: projetos com Agile",
+        "en": "Scrum parte 3: projetos com Agile"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Alura",
+      "issued": "2022-06",
+      "url": "https://cursos.alura.com.br/certificate/503deb78-0a1b-4610-b39d-790df826a53b"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Scrum parte 1: gerencie o seu projeto de forma ágil",
+        "en": "Scrum parte 1: gerencie o seu projeto de forma ágil"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Alura",
+      "issued": "2022-06",
+      "url": "https://cursos.alura.com.br/certificate/06b0485e-cce4-48f2-a43c-0b86807e3aaa"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Scrum parte 2: o Manifesto Ágil, liderança e organização em Scrum",
+        "en": "Scrum parte 2: o Manifesto Ágil, liderança e organização em Scrum"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Alura",
+      "issued": "2022-06",
+      "url": "https://cursos.alura.com.br/certificate/65c5892b-88c4-4725-b652-ecce12c3ca99"
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Quality Assurance: plano de testes e gestão de bugs",
+        "en": "Quality Assurance: plano de testes e gestão de bugs"
+      },
+      "source": "https://www.linkedin.com/in/baccari/details/certifications/",
+      "issuer": "Alura",
+      "issued": "2022-05",
+      "url": "https://cursos.alura.com.br/certificate/0e655ab9-e0bc-4c92-97fc-d39ca1ea03c0"
+    }
+  ],
+  "complete": true
+}
