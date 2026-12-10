@@ -158,8 +158,8 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       expect(imageBox.x + imageBox.width).toBeLessThan(caption.x);
       expect(imageBox.y + imageBox.height).toBeLessThan(bio.y);
     }
-    await expect(about.locator('.about-writing a')).toHaveAttribute('href', /^https:\/\/pt\.linkedin\.com\/posts\/baccari_.*activity-7506756087539359745-feSX$/);
-    await expect(about.locator('.about-copy')).toContainText('Postman');
+    await expect(about.locator('figcaption a')).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/in\/baccari\/(en)?$/);
+    await expect(about.locator('.about-story')).toContainText(/BRK Ambiental.*MB Labs.*Banco BMS.*Blis AI.*Mouts TI/s);
     await expect(page.locator('.about-paths a')).toHaveCount(2);
     await page.locator('.about-paths a[href="#experience"]').click();
     await expectView(page, 'experience');
