@@ -18,6 +18,7 @@
   --display: "Manrope", "DM Sans", Arial, sans-serif;
   --paper: #dce4d9;
   --canvas-warm: #e8e5d9;
+  --canvas-wash: linear-gradient(92deg, var(--canvas-warm), var(--paper) 80%);
   --surface: #eef0e7;
   --ink: #25382e;
   --muted: #45584b;
@@ -37,7 +38,7 @@
   --control-radius: .5rem;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: url("/assets/qa-field.svg?v=jade-1"), linear-gradient(92deg, var(--canvas-warm), var(--paper) 80%);
+  background-image: url("/assets/qa-field.svg?v=jade-1"), var(--canvas-wash);
   background-repeat: repeat, no-repeat;
   font-family: var(--body);
   font-synthesis: none;
@@ -109,7 +110,7 @@ main > section.wrap + section.wrap { border-top: 1px solid var(--line); }
 h1, h2, h3, p, figure { margin: 0; }
 h2 { font: 700 clamp(1.9rem, 3.25vw, 2.9rem)/1.12 var(--display); letter-spacing: -.035em; }
 h3 { line-height: 1.22; }
-.nav { position: sticky; z-index: 10; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; z-index: 10; top: 0; background: var(--paper) var(--canvas-wash); border-bottom: 1px solid var(--line); }
 /* Shared dividers fade into the page. Rounded interactive surfaces use --frame-edge. */
 .nav, .hero-note, .learning-list li, .board, main > section.wrap + section.wrap, .featured-section,
 .timeline > li, .education, .method, .filter-panel, .filter-footer, .project-card,

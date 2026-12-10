@@ -59,7 +59,6 @@
 .paged body {
   display: flex;
   flex-direction: column;
-  max-width: var(--shell);
   min-height: 100vh;
   min-height: 100svh;
   margin-inline: auto;

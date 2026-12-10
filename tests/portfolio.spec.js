@@ -102,6 +102,10 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(portrait).toHaveCSS('animation-name', 'none');
     await expect(portrait).toHaveCSS('filter', 'none');
     await expect(page.locator('.portrait')).toHaveCSS('background-image', 'none');
+    const headerWidth = await page.locator('header.nav').evaluate(header => ({
+      actual: header.getBoundingClientRect().width, viewport: document.documentElement.clientWidth,
+    }));
+    expect(headerWidth.actual).toBeCloseTo(headerWidth.viewport, 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const resume = page.locator('.hero .resume-link');
     const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
