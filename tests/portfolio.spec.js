@@ -381,6 +381,16 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(grade).toHaveJSProperty('open', false);
     await toggle.click();
     await expect(grade).toHaveJSProperty('open', true);
+    if (testInfo.project.name === 'mobile') {
+      const viewport = page.viewportSize();
+      await page.setViewportSize({ width: 320, height: viewport.height });
+      await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+      const overflow = await page.locator('#education, .curriculum-semester summary, #certificates-title')
+        .evaluateAll(elements => elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.tagName));
+      expect(overflow).toEqual([]);
+      await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+      await page.setViewportSize(viewport);
+    }
     await toggle.click();
     await expect(toggle).toHaveAccessibleName(more);
     await expect(semesters.locator('summary:visible')).toHaveCount(0);
