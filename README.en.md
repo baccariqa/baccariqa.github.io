@@ -2,12 +2,12 @@
 
 [Website](https://baccariqa.github.io/en/) · [Versão em português](README.md)
 
-A static Portuguese/English site with public QA projects, category filters, search, code and run links. HTML, CSS and JavaScript; no backend, form or analytics. Fonts load from Google Fonts and the portrait from the public GitHub profile.
+A static Portuguese/English site with public QA projects, category filters, search, code and run links. The portrait from the public GitHub profile and the fonts are served from `public/assets/`.
 
 ## Edit and verify
 
 - `public/index.html` and `public/en/index.html`: equivalent content and projects in both languages.
-- `public/styles.css`: visual identity and responsive layouts.
+- `public/styles.css`: typography, themes, navigation and introduction. `public/featured.css` styles the three featured projects and `public/catalog.css` covers the catalog and career history.
 - `public/site.js`: filters and search without API calls.
 
 ```bash
@@ -36,8 +36,6 @@ SEO includes canonical URLs, hreflang, a sitemap and ProfilePage/Person data, wi
 
 Area and technology filters combine with search. The URL keeps `area`, `stack` and `q`, including language switches; Clear filters restores the catalog. Need-based shortcuts use the same search. Contact is available in the hero, sticky header and closing section. Animation respects `prefers-reduced-motion`.
 
-Visual references reviewed on October 7, 2026: [David Ho](https://dswho2.github.io/) (identity and contact) and [Adam Lim](https://jung028.github.io/) (specialty categories). Original layout and content, keeping the cream, blue and dark palette.
+The introduction includes Bruno’s portrait, a link to the three featured projects and the résumé in the current language. Each featured sample illustrates what its test checks. The horizontal Pact mark keeps its aspect ratio there and in the catalog.
 
 At `/`, browser language selects Portuguese for `pt` and English for other languages. Manual choice is stored in localStorage; `/?lang=pt` forces Portuguese and `/en/` opens English directly. Query and fragment are preserved. Both HTML pages remain accessible without JavaScript. The theme follows the system on first visit; one button toggles light/dark and saves the choice locally. The language selector shows the displayed version. Career history and education follow the resumes published in `public/cv/`.
-
-[Sagar Gupta](https://sagargupta.online/portfolio-react/) also informed the layered dark surfaces and ambient glow.

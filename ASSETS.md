@@ -1,5 +1,11 @@
 # Framework artwork
 
+## Portfolio portrait and typography
+
+The local portrait comes from [Bruno Baccari’s public GitHub profile image](https://avatars.githubusercontent.com/u/63763462?v=4). The page displays it in grayscale.
+
+DM Sans and Instrument Serif use the Latin WOFF2 subsets distributed by Google Fonts. Their SIL Open Font License notices are included alongside the fonts in `public/assets/fonts/`. [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Instrument Serif](https://github.com/google/fonts/tree/main/ofl/instrumentserif).
+
 Logos identify tools used by the linked projects; they do not imply endorsement. Assets are served locally, at their original aspect ratio. Retrieved 2026-10-07.
 
 ## Framework repositories
@@ -169,7 +175,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Theme controls
 
-Sun and Moon SVGs: [Radix Icons](https://github.com/radix-ui/icons/tree/main/packages/radix-icons/icons), retrieved 2026-10-07, inlined with accessibility attributes. Framework artwork remains unaltered; Appium and CodeceptJS now use the official color variants.
+Earlier theme controls used [Radix Icons](https://github.com/radix-ui/icons/tree/main/packages/radix-icons/icons). The current controls use inline line drawings. The notice below records the earlier source.
 
 ```text
 MIT License
