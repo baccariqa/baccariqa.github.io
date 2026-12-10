@@ -193,17 +193,21 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     const rows = page.locator('#courses .learning-list > li:visible');
     await expect(rows).toHaveCount(ordered.length);
     await expect(rows.locator('.course-title')).toHaveText(ordered.map(course => courseTitle(course, code)));
+    const columns = await page.locator('.course-year .learning-list').first().evaluate(list => getComputedStyle(list).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(await page.evaluate(() => matchMedia('(min-width: 48rem)').matches ? 2 : 1));
     const labels = [...years.keys()].map(year => String(year || (code === 'pt' ? 'Sem data de emissão' : 'No issue date')));
     await expect(page.locator('.course-year h3')).toHaveText(labels);
-    await expect(page.locator('.course-years a')).toHaveText(labels);
+    const yearLinks = page.locator('.course-years a');
+    if (years.size > 1) await expect(yearLinks).toHaveText(labels);
+    else await expect(yearLinks).toHaveCount(0);
+    const initialTheme = await page.locator('.theme-toggle').getAttribute('data-current');
     for (const [index, course] of ordered.entries()) {
       const row = rows.nth(index);
       if (course.issuer) await expect(row.locator('.course-meta')).toContainText(course.issuer);
       const logo = row.locator('.issuer-logo:visible');
       const asset = issuerLogos[course.issuer];
       if (asset) {
-        const theme = await page.locator('.theme-toggle').getAttribute('data-current');
-        await expect(logo).toHaveAttribute('src', typeof asset === 'string' ? asset : asset[theme]);
+        await expect(logo).toHaveAttribute('src', typeof asset === 'string' ? asset : asset[initialTheme]);
         await expectLogoImages(logo);
       } else {
         await expect(logo).toHaveCount(0);
@@ -211,9 +215,12 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       if (course.url) await expect(row.locator('.credential-link')).toHaveAttribute('href', course.url);
       else await expect(row.locator('.credential-link')).toHaveCount(0);
     }
-    await page.locator('.course-years a').last().click();
-    await expect(page.locator('.course-year h3').last()).toBeFocused();
-    await expect(page.locator('.course-year h3').last()).toBeInViewport();
+    for (const [index, link] of (await yearLinks.all()).entries()) {
+      await link.click();
+      const heading = page.locator('.course-year h3').nth(index);
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+    }
     const canonical = `https://baccariqa.github.io${path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute('href', 'https://baccariqa.github.io/');
