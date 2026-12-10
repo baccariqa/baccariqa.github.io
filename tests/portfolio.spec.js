@@ -5,6 +5,38 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
   test(`catalog, filters and accessibility: ${lang}`, async ({ page }, testInfo) => {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    const portrait = page.locator('.hero img.hero-art');
+    await expect(portrait).toHaveAttribute('src', '/assets/bruno-baccari.webp');
+    await expect.poll(() => portrait.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    const resume = page.locator('.hero .resume-link');
+    const resumePath = '/cv/Bruno_Baccari_QA_' + (lang === 'en' ? 'EN' : 'PTBR') + '.pdf';
+    await expect(resume).toHaveAttribute('href', resumePath);
+    const pdf = await page.request.get(resumePath);
+    expect(pdf.ok()).toBe(true);
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip')).toBeFocused();
+    await expect(page.locator('.skip')).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main$/);
+    await page.locator('.hero .button[href="#featured"]').click();
+    await expect(page.locator('#featured .feature').first()).toBeInViewport();
+    const disclosure = page.locator('.board details').first();
+    const summary = disclosure.locator('summary');
+    await summary.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(summary).toBeFocused();
+    expect(await summary.evaluate(el => el.matches(':focus-visible') &&
+      getComputedStyle(el).outlineStyle !== 'none' && parseFloat(getComputedStyle(el).outlineWidth) > 0)).toBe(true);
+    const wasOpen = await disclosure.evaluate(el => el.open);
+    await page.keyboard.press('Enter');
+    await expect(disclosure).toHaveJSProperty('open', !wasOpen);
+    await page.keyboard.press('Enter');
+    await expect(disclosure).toHaveJSProperty('open', wasOpen);
+
     await expect(page.locator('.theme-toggle')).toHaveCount(1);
     await expect(page.locator('#language')).toHaveValue(lang === 'en' ? 'en' : 'pt');
     await expect(page.locator('.timeline > li')).toHaveCount(4);
@@ -27,6 +59,20 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       await logo.scrollIntoViewIfNeeded();
       await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       await expect(logo).toHaveAttribute('alt', '');
+    }
+    for (const section of ['#featured', '#projects']) {
+      const pact = page.locator(section + ' img[src$="/pact.svg"]');
+      await expect(pact).toHaveCount(1);
+      await expect(pact).toHaveCSS('object-fit', 'contain');
+      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(pact).toHaveCSS('filter', 'none');
+      const paintedWidth = await pact.evaluate(img => {
+        const style = getComputedStyle(img);
+        const width = img.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const height = img.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        return Math.min(width, height * img.naturalWidth / img.naturalHeight);
+      });
+      expect(paintedWidth).toBeGreaterThanOrEqual(65);
     }
     await page.locator('#projects').scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('frameworks.png'), fullPage: true });
@@ -68,12 +114,26 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('#contact .button')).toHaveAttribute('href', 'https://www.linkedin.com/in/baccari/');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     expect(await page.locator('.board').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
-    if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+    if (testInfo.project.name === 'mobile') {
+      await page.setViewportSize({ width: 320, height: 740 });
+      for (const field of ['#language', '#framework', '#project-search']) {
+        expect(await page.locator(field).evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+      }
+      for (const target of await page.locator('.nav a, .nav button, #language, .hero-note a, .card-links a').all()) {
+        const bounds = await target.boundingBox();
+        expect(bounds.width).toBeGreaterThanOrEqual(44);
+        expect(bounds.height).toBeGreaterThanOrEqual(44);
+      }
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(audit.violations).toEqual([]);
     await page.locator('.theme-toggle').click();
     await expect(page.locator('.theme-toggle')).toHaveAttribute('data-current', 'dark');
+    for (const pact of await page.locator('img.pact-logo').all()) {
+      await expect(pact).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(pact).toHaveCSS('filter', 'invert(1)');
+    }
     for (const strip of await page.locator('.project-logos').all()) {
       expect(await strip.evaluate(el => getComputedStyle(el).backgroundImage)).toBe('none');
       expect(await strip.evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
@@ -90,13 +150,31 @@ test('language navigation, project destinations and agent index', async ({ page,
   await expect(page).toHaveURL(/\/en\/$/);
   await page.locator('#language').selectOption('pt');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  const links = await page.locator('.project-card .card-links a').evaluateAll(elements => elements.map(e => e.href));
+  const projects = await page.locator('.project-card').evaluateAll(cards =>
+    cards.map(card => [...card.querySelectorAll('.card-links a')].map(link => link.href)));
+  const links = projects.flat();
   expect(links).toHaveLength(48);
   expect(new Set(links).size).toBe(48);
-  for (const repo of ['cypress-serverest', 'robot-selenium-demo', 'RobotFramework-Appium-Flutter-Demo', 'selenium-test-checkout-automation']) {
-    expect(links).toContain(`https://github.com/baccariqa/${repo}`);
+  const repositories = {
+    baccariqa: [
+      'langchain-grounding-tests', 'detox-react-native-lifecycle', 'playwright-accessibility',
+      'k6-api-performance', 'codeceptjs-web-flows', 'espresso-android-intents',
+      'playwright-checkout-quality', 'playwright-embedded-integrations', 'cypress-catalog-quality',
+      'pytest-api-booking', 'java-wiremock-shipping', 'robot-selenium-checkout', 'karate-api-catalog',
+      'cypress-serverest', 'robot-selenium-demo', 'selenium-test-checkout-automation',
+    ],
+    brunobaccari: [
+      'postman-newman-http-contracts', 'robot-appium-android-cart', 'pact-api-contracts',
+      'pytest-openrouter-evals', 'maestro-android-checkout', 'selenium-saucedemo-tests',
+      'serverest-cypress', 'RobotFramework-Appium-Flutter-Demo',
+    ],
+  };
+  for (const [owner, names] of Object.entries(repositories)) {
+    for (const name of names) {
+      const repository = `https://github.com/${owner}/${name}`;
+      expect(projects).toContainEqual([repository, repository + '/actions']);
+    }
   }
-  for (const link of links) expect(link).toMatch(/^https:\/\/github\.com\/baccariqa\/[a-zA-Z0-9-]+(?:\/actions)?$/);
   const response = await request.get('/llms.txt');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('text/plain');

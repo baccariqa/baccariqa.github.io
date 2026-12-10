@@ -34,7 +34,7 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 
 ## AI evaluation and context
 
-- [pytest · OpenRouter evaluations](https://github.com/baccariqa/pytest-openrouter-evals): Response contracts, sources, abstention, context, prompt injection and HTTP 429 handling. Offline evaluator tests and real provider calls run separately.
+- [pytest · OpenRouter evaluations](https://github.com/brunobaccari/pytest-openrouter-evals): Response contracts, sources, abstention, context, prompt injection and HTTP 429 handling. Offline evaluator tests and real provider calls run separately.
 - [LangChain · Grounding tests](https://github.com/baccariqa/langchain-grounding-tests): Current-policy selection, allowed references, abstention and strict parsing. Offline chain tests, not a live model benchmark.
 
 ## Web automation and accessibility
@@ -45,14 +45,14 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 - [Cypress · Catalog](https://github.com/baccariqa/cypress-catalog-quality): UI/API consistency and restrictions on product changes by ordinary users.
 - [CodeceptJS · Web flows](https://github.com/baccariqa/codeceptjs-web-flows): Hosted Selenium forms, Unicode, readonly/disabled fields, uploads and asynchronous changes, using the Playwright helper.
 - [Robot Framework · Selenium checkout](https://github.com/baccariqa/robot-selenium-checkout): Login, purchase, cart and checkout resumption through reusable Robot keywords.
-- [Selenium · SauceDemo](https://github.com/baccariqa/selenium-saucedemo-tests): Catalog, sorting, product details and blocked access after logout.
-- [Cypress · ServeRest](https://github.com/baccariqa/serverest-cypress): UI and API tests with CI reports and videos.
+- [Selenium · SauceDemo](https://github.com/brunobaccari/selenium-saucedemo-tests): Catalog, sorting, product details and blocked access after logout.
+- [Cypress · ServeRest](https://github.com/brunobaccari/serverest-cypress): UI and API tests with CI reports and videos.
 
 ## APIs, contracts and performance
 
-- [Postman · Newman HTTP contracts](https://github.com/baccariqa/postman-newman-http-contracts): Unicode, encoding, JSON types, status and authentication on hosted Postman Echo.
+- [Postman · Newman HTTP contracts](https://github.com/brunobaccari/postman-newman-http-contracts): Unicode, encoding, JSON types, status and authentication on hosted Postman Echo.
 - [pytest · Booking API](https://github.com/baccariqa/pytest-api-booking): Create, read, update, delete, persistence and authorization on Restful Booker.
-- [Pact · API contracts](https://github.com/baccariqa/pact-api-contracts): Consumer contracts against hosted Restful Booker, deliberate type mismatch and verified cleanup of owned records.
+- [Pact · API contracts](https://github.com/brunobaccari/pact-api-contracts): Consumer contracts against hosted Restful Booker, deliberate type mismatch and verified cleanup of owned records.
 - [Java · WireMock shipping](https://github.com/baccariqa/java-wiremock-shipping): Shipping contracts, timeout handling, invalid responses and recovery of a simulated service.
 - [k6 · API performance](https://github.com/baccariqa/k6-api-performance): Small hosted QuickPizza smoke suite covering contracts, restrictions, authentication and time limits.
 
@@ -60,16 +60,16 @@ Bruno reports participation in Syde, Banco BMS and Trix Investimentos projects d
 
 ## Mobile automation
 
-- [Robot Framework · Appium Android cart](https://github.com/baccariqa/robot-appium-android-cart): Native cart quantity, totals, removal, background resumption and restart using the official Sauce Labs APK.
+- [Robot Framework · Appium Android cart](https://github.com/brunobaccari/robot-appium-android-cart): Native cart quantity, totals, removal, background resumption and restart using the official Sauce Labs APK.
 - [Detox · React Native lifecycle](https://github.com/baccariqa/detox-react-native-lifecycle): UI state, background/resumption and process restart in the official Wix example.
 - [Espresso · Android intents](https://github.com/baccariqa/espresso-android-intents): Intents, contact result/cancellation and Activity recreation; dialing is intercepted.
-- [Maestro · Android checkout](https://github.com/baccariqa/maestro-android-checkout): Purchase journey, quantities and negative cases in My Demo App, running on an Android emulator in CI.
+- [Maestro · Android checkout](https://github.com/brunobaccari/maestro-android-checkout): Purchase journey, quantities and negative cases in My Demo App, running on an Android emulator in CI.
 
 ## Additional QA projects
 
 - [Cypress · ServeRest UI/API](https://github.com/baccariqa/cypress-serverest): Login, users and products through the ServeRest UI and API. Unique data per spec, cleanup of created records and CI screenshots.
 - [Robot · SauceDemo](https://github.com/baccariqa/robot-selenium-demo): Two login and checkout scenarios with SeleniumLibrary. Checks product, quantity, subtotal, tax, total, confirmation and an empty cart.
-- [Robot · Appium Flutter](https://github.com/baccariqa/RobotFramework-Appium-Flutter-Demo): Android login in Reflectly with page-based keywords. CI checks configuration and dry-run; real execution requires the app, an account and a device.
+- [Robot · Appium Flutter](https://github.com/brunobaccari/RobotFramework-Appium-Flutter-Demo): Android login in Reflectly with page-based keywords. CI checks configuration and dry-run; real execution requires the app, an account and a device.
 - [Selenium · Checkout](https://github.com/baccariqa/selenium-test-checkout-automation): SauceDemo login, cart and checkout journey with pytest. Checks amounts and purchase confirmation; JUnit and screenshots in artifacts.
 
 ## Optional

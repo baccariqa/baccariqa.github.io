@@ -2,12 +2,12 @@
 
 [Site](https://baccariqa.github.io/) · [English version](README.en.md)
 
-Site estático em português e inglês, com projetos públicos de QA, filtros por área, busca e links para código e execuções. HTML, CSS e JavaScript; sem backend, formulário ou analytics. Fontes vêm do Google Fonts e a foto, do perfil público do GitHub.
+Site estático em português e inglês com projetos públicos de QA, filtros por área, busca e links para código e execuções. O retrato do perfil público do GitHub e as fontes são servidos de `public/assets/`.
 
 ## Editar e verificar
 
 - `public/index.html` e `public/en/index.html`: conteúdo e projetos, equivalentes nos dois idiomas.
-- `public/styles.css`: identidade visual e layouts responsivos.
+- `public/styles.css`: tipografia, temas, navegação e apresentação. `public/featured.css` contém os três destaques e `public/catalog.css` organiza o catálogo e a trajetória.
 - `public/site.js`: filtro e busca, sem chamadas de API.
 
 ```bash
@@ -36,8 +36,6 @@ SEO inclui canonical, hreflang, sitemap e ProfilePage/Person, com a mesma identi
 
 Filtros de área e tecnologia combinam com a busca. A URL guarda `area`, `stack` e `q`, inclusive ao trocar de idioma; Limpar filtros restaura o catálogo. Os atalhos por necessidade apontam para essa mesma busca. O contato está na abertura, no cabeçalho fixo e no final. Animações respeitam `prefers-reduced-motion`.
 
-Referências visuais consultadas em 07/10/2026: [David Ho](https://dswho2.github.io/) (identidade e contato) e [Adam Lim](https://jung028.github.io/) (organização por especialidade). Layout e conteúdo próprios, preservando a paleta creme, azul e escuro.
+A abertura traz o retrato de Bruno, um atalho para os três projetos em destaque e o currículo no idioma da página. Nos destaques, as amostras ilustram o que cada teste verifica. A marca horizontal do Pact conserva sua proporção tanto ali quanto no catálogo.
 
 Na entrada `/`, o idioma do navegador escolhe PT-BR para português e inglês para os demais idiomas. A escolha manual fica no localStorage; `/?lang=pt` força a versão portuguesa e `/en/` abre a inglesa diretamente. Query e fragmento são preservados. Sem JavaScript, ambas as páginas continuam disponíveis como HTML. O tema segue o sistema na primeira visita; um único botão alterna entre claro e escuro e guarda a escolha local. O seletor de idioma mostra a versão exibida. A trajetória profissional e a formação refletem os currículos publicados em `public/cv/`.
-
-[Sagar Gupta](https://sagargupta.online/portfolio-react/) também serviu de referência para superfícies escuras em camadas e brilho ambiente.
