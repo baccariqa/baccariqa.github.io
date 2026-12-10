@@ -6,7 +6,7 @@ Portfólio bilíngue de QA com projetos, código e evidências de execução. A 
 
 ## Navegação e aparência
 
-A barra inferior tem cinco destinos e respeita a área segura do iPhone. No celular, cada seção ocupa uma tela com rolagem própria da página. A partir de 768 px, a capa ganha duas colunas e o catálogo usa a largura adicional. Os títulos usam Manrope e os textos, DM Sans. O monograma autoral combina a letra B com um sinal de verificação. A textura de fundo é estática. O retrato tem um controle de reprodução e pausa. Com movimento reduzido, a capa começa com a fotografia.
+A barra inferior tem cinco destinos e respeita a área segura do iPhone. No celular, a navegação mostra uma seção por vez e a rolagem acompanha o documento. A partir de 768 px, a capa ganha duas colunas e o catálogo usa a largura adicional. Os títulos usam Manrope e os textos, DM Sans. O monograma autoral combina a letra B com um sinal de verificação. A textura de fundo é estática. O retrato tem um controle de reprodução e pausa. Com movimento reduzido, a capa começa com a fotografia.
 
 Projetos abre `#needs`. Escolher Web, APIs, mobile, IA ou performance abre `#projects` com a área selecionada. Ver todos abre o catálogo completo e `#featured` abre os destaques. A URL preserva os filtros de área (`area`), tecnologia (`stack`) e busca (`q`) ao compartilhar ou trocar de idioma. Voltar e Avançar restauram a seção e seus filtros.
 

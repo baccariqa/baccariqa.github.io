@@ -6,7 +6,7 @@ A bilingual QA portfolio with public projects, source code and test runs. The ho
 
 ## Navigation and appearance
 
-The bottom navigation has five destinations and leaves room for the iPhone safe area. On mobile, each section uses the full screen and scrolls with the document. At 768 px and above, the introduction has two columns and the catalog uses the extra width. Headings use Manrope and body text uses DM Sans. The original monogram combines a B with a check mark. The background pattern is static. Visitors can play or pause the portrait. With reduced motion enabled, the home page starts with the still photograph.
+The bottom navigation has five destinations and leaves room for the iPhone safe area. On mobile, navigation shows one section at a time and the content scrolls with the document. At 768 px and above, the introduction has two columns and the catalog uses the extra width. Headings use Manrope and body text uses DM Sans. The original monogram combines a B with a check mark. The background pattern is static. Visitors can play or pause the portrait. With reduced motion enabled, the home page starts with the still photograph.
 
 Projects opens `#needs`. Choosing web, API, mobile, AI or performance opens `#projects` with the corresponding filter. View all opens the full catalog and `#featured` opens the highlights. URLs preserve area (`area`), technology (`stack`) and search (`q`) when shared or when switching languages. Browser Back and Forward restore the section and its filters.
 
