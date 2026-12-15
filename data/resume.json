@@ -7,9 +7,9 @@
   },
   "github": "https://github.com/baccariqa",
   "pt": {
-    "headline": "Especialista em QA e Automação de Testes orientada a IA",
+    "headline": "QA Sênior | Especialista em Automação de Testes",
     "location": "Limeira, São Paulo, Brasil",
-    "summary": "Especialista em QA com atuação desde 2021 em aplicações corporativas, fintechs e IA conversacional. Experiência em automação, APIs e regras de negócio, incluindo atuação como Product Owner. Uso de IA no trabalho de qualidade, de GPT-3 a assistentes como ChatGPT, Cursor, Codex e Antigravity, com criação de skills para agentes.",
+    "summary": "Atuo em QA desde 2021 com aplicações corporativas, produtos financeiros e IA conversacional. Automatizo testes web, mobile e de APIs REST. Minha experiência como Product Owner me ajuda a transformar regras de negócio em critérios de aceite e cenários de teste. Uso ChatGPT, Cursor, Codex e Antigravity e crio instruções reutilizáveis para agentes de IA.",
     "skills": [
       {
         "name": "QA para IA",
@@ -27,42 +27,57 @@
     "experience": [
       {
         "company": "Mouts TI",
-        "role": "QA Engineer",
+        "role": "QA Engineer Sênior",
         "description": [
-          "Validação de cálculos de preços, integrações e regras da Reforma Tributária na plataforma Ambev Cora, em sistemas no Microsoft Azure.",
-          "Desenvolvimento e manutenção de testes end-to-end com Cypress e execução de testes funcionais e de integração.",
-          "Uso de Codex e Antigravity na automação de testes e criação de skills de QA para orientar agentes de IA."
+          "Valido como as regras de negócio e a Reforma Tributária afetam o cálculo de preços e as integrações da Ambev Cora no Microsoft Azure.",
+          "Automatizo testes end-to-end com Cypress e executo testes funcionais e de integração.",
+          "Crio instruções de QA para agentes de IA com Codex e Antigravity."
         ],
         "details": "mai/2026 - atual | Remoto | Alocação no time de Preços da Ambev Cora"
       },
       {
         "company": "Blis AI",
-        "role": "AI QA Engineer",
+        "role": "AI QA Engineer Sênior",
         "description": [
-          "Validação de IA conversacional para turismo: fluxos de conversa, manutenção de contexto, comportamento da IA e consistência das respostas por WhatsApp e web.",
-          "Testes de integrações com APIs e sistemas de agências e companhias aéreas para reservas, marcação de assentos e reemissão de passagens.",
-          "Automação de testes, testes de performance e pipelines CI/CD; uso de Codex, Antigravity e skills de qualidade."
+          "Testei agentes de IA para turismo no WhatsApp e na web. Avaliei a manutenção do contexto e a consistência das respostas.",
+          "Validei integrações com APIs de agências e companhias aéreas para reservas, marcação de assentos e reemissão de passagens.",
+          "Trabalhei com automação, testes de performance, CI/CD, Codex e Antigravity."
         ],
         "details": "fev/2026 - mai/2026 | Remoto"
       },
       {
         "company": "MB Labs",
-        "role": "QA Engineer",
+        "role": "Product Owner Pleno e QA Engineer",
         "description": [
-          "Atuação inicial em QA na Syde e depois na Trix Investimentos, com automação, testes de performance e integração contínua.",
-          "No projeto seguinte, Banco BMS, divisão de responsabilidades entre QA (50%) e Product Owner (50%).",
-          "Uso de ChatGPT e início da adoção de Cursor e Antigravity nas atividades com software durante essa experiência."
+          "No Banco BMS, atuei simultaneamente como Product Owner (50%) e QA (50%).",
+          "Defini critérios de aceite com a equipe e traduzi regras de negócio em cenários de teste."
         ],
-        "details": "abr/2023 - mar/2026 | Remoto"
+        "details": "jun/2025 - mar/2026 | Remoto"
+      },
+      {
+        "company": "MB Labs",
+        "role": "QA Engineer Pleno",
+        "description": [
+          "Planejei testes de produtos financeiros com base nos riscos de cada entrega. Combinei testes funcionais, de APIs e de performance com automação em pipelines de CI/CD."
+        ],
+        "details": "fev/2025 - mai/2025 | Remoto"
+      },
+      {
+        "company": "MB Labs",
+        "role": "QA Engineer Júnior",
+        "description": [
+          "Testei aplicações web e mobile da Syde e da Trix Investimentos, automatizei cenários e validei APIs REST com Postman."
+        ],
+        "details": "abr/2023 - jan/2025 | Remoto"
       },
       {
         "company": "Versatile",
-        "role": "Quality Assurance",
+        "role": "Analista de QA Júnior",
         "description": [
-          "Testes funcionais, de regressão e integração; automação com Robot Framework e uso de GPT-3 como apoio à criação de testes.",
-          "Gestão de defeitos, validação de correções e apresentação de resultados em equipes Scrum, com Azure DevOps e Oracle SQL Developer."
+          "Executei testes funcionais, de regressão e de integração. Automatizei cenários com Robot Framework e usei GPT-3 no desenho dos testes.",
+          "Acompanhei falhas no Azure DevOps, validei dados no Oracle SQL Developer e apresentei os resultados ao time Scrum."
         ],
-        "details": "jul/2021 - fev/2023 | Cliente BRK Ambiental | Freelance até set/2021, terceirizado desde out/2021"
+        "details": "jul/2021 - fev/2023 | Cliente BRK Ambiental | Temporário até set/2021, terceirizado desde out/2021"
       },
       {
         "company": "InfoMais Online",
@@ -76,9 +91,9 @@
     "education": "Bacharelado em Ciência da Computação | Universidade Paulista | jan/2020 - jan/2024"
   },
   "en": {
-    "headline": "AI QA Specialist | AI-Assisted Test Automation",
+    "headline": "Senior QA Engineer | Test Automation Specialist",
     "location": "Limeira, São Paulo, Brasil",
-    "summary": "QA specialist working since 2021 across enterprise applications, fintech and conversational AI. Experience in automation, APIs and business rule testing, including Product Owner responsibilities. Uses AI in quality work, from GPT-3 to ChatGPT, Cursor, Codex and Antigravity, and creates reusable skills for AI agents.",
+    "summary": "I’ve worked in QA since 2021, testing enterprise software, financial products and conversational AI. I automate web, mobile and REST API tests. My experience as a Product Owner helps me translate business rules into acceptance criteria and test scenarios. I use ChatGPT, Cursor, Codex and Antigravity and write reusable instructions for AI agents.",
     "skills": [
       {
         "name": "AI quality assurance",
@@ -96,7 +111,7 @@
     "experience": [
       {
         "company": "Mouts TI",
-        "role": "QA Engineer",
+        "role": "Senior QA Engineer",
         "description": [
           "Test pricing calculations, integrations and rules affected by Brazil's tax reform in Ambev Cora systems running on Microsoft Azure.",
           "Build and maintain end-to-end tests with Cypress and run functional and integration tests.",
@@ -106,32 +121,47 @@
       },
       {
         "company": "Blis AI",
-        "role": "AI QA Engineer",
+        "role": "Senior AI QA Engineer",
         "description": [
-          "Validated conversational AI for travel: conversation flows, context retention, AI behavior and response consistency across WhatsApp and web.",
+          "Tested conversational AI for travel bookings, checking context retention and response consistency on WhatsApp and the web.",
           "Tested API integrations with travel agency and airline systems for hotel bookings, seat selection and flight ticket reissuance.",
-          "Worked on test automation, performance testing and CI/CD pipelines; used Codex, Antigravity and quality skills."
+          "Worked on test automation, performance testing and CI/CD pipelines using Codex and Antigravity."
         ],
         "details": "Feb 2026 - May 2026 | Remote"
       },
       {
         "company": "MB Labs",
-        "role": "QA Engineer",
+        "role": "Mid-Level Product Owner & QA Engineer",
         "description": [
-          "Worked in QA first on Syde and then on Trix Investimentos, covering automation, performance testing and continuous integration.",
-          "On the next assignment, Banco BMS, split responsibilities between QA (50%) and Product Owner (50%).",
-          "Used ChatGPT and began adopting Cursor and Antigravity in software work during this role."
+          "Split my time at Banco BMS between Product Owner (50%) and QA (50%) responsibilities.",
+          "Defined requirements and acceptance criteria with the team and turned business rules into test scenarios."
         ],
-        "details": "Apr 2023 - Mar 2026 | Remote"
+        "details": "Jun 2025 - Mar 2026 | Remote"
+      },
+      {
+        "company": "MB Labs",
+        "role": "Mid-Level QA Engineer",
+        "description": [
+          "Planned tests for financial products based on release risks. Combined functional, API and performance testing with automated tests in CI/CD pipelines."
+        ],
+        "details": "Feb 2025 - May 2025 | Remote"
+      },
+      {
+        "company": "MB Labs",
+        "role": "Junior QA Engineer",
+        "description": [
+          "Tested web and mobile applications at Syde and Trix Investimentos, automated test scenarios and validated REST APIs with Postman."
+        ],
+        "details": "Apr 2023 - Jan 2025 | Remote"
       },
       {
         "company": "Versatile",
-        "role": "Quality Assurance",
+        "role": "Junior QA Analyst",
         "description": [
-          "Performed functional, regression and integration testing; automated tests with Robot Framework and used GPT-3 to support test creation.",
-          "Managed defects, validated fixes and presented test results in Scrum teams, using Azure DevOps and Oracle SQL Developer."
+          "Ran functional, regression and integration tests. Automated tests with Robot Framework and used GPT-3 to help design test cases.",
+          "Tracked defects in Azure DevOps, validated data in Oracle SQL Developer and reported results to the Scrum team."
         ],
-        "details": "Jul 2021 - Feb 2023 | Client: BRK Ambiental | Freelance initially, outsourced from Oct 2021"
+        "details": "Jul 2021 - Feb 2023 | BRK Ambiental | Temporary through Sep 2021, contractor from Oct 2021"
       },
       {
         "company": "InfoMais Online",

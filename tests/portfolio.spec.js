@@ -4,6 +4,7 @@ const { PNG } = require('playwright-core/lib/utilsBundle');
 const learning = require('../data/linkedin-learning.json');
 const issuerLogos = require('../data/learning-issuers.json');
 const curriculum = require('../data/degree-curriculum.json');
+const resumeData = require('../data/resume.json');
 const { courseTitle, coursesByYear } = require('../scripts/learning.cjs');
 const { expectSectionAlignment } = require('./alignment.cjs');
 
@@ -394,22 +395,40 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'Versatile', 'InfoMais Online']);
     await expect(page.locator('.career-attachment')).toHaveCount(5);
     const mouts = page.locator('.timeline li').filter({ has: page.getByRole('heading', { name: 'Mouts TI' }) });
-    await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'QA Engineer · IT outsourcing' : 'QA Engineer · Outsourcing de TI');
+    await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'Senior QA Engineer · IT outsourcing' : 'QA Engineer Sênior · Outsourcing de TI');
+    const blis = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'Blis AI' }) });
+    await expect(blis.locator('.career-role')).toHaveText(lang === 'en' ? 'Senior AI QA Engineer' : 'AI QA Engineer Sênior');
     await expect(mouts.locator('.career-body > p')).toContainText(lang === 'en' ? 'Pricing team for Ambev’s Cora' : 'time de Preços da plataforma Cora da Ambev');
     const client = mouts.locator('.ambev-attachment');
     await expect(client).toHaveAttribute('href', 'https://cora-revenda.ambev.com.br/precos/');
     await expect(client).toContainText(lang === 'en' ? 'Ambev Cora · Pricing' : 'Ambev Cora · Preços');
     await expect(client).toContainText('Microsoft Azure');
     const mbLabs = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'MB Labs' }) });
-    await expect(mbLabs.locator('.career-role')).toHaveText('QA Engineer');
-    await expect(mbLabs.locator('.career-body > p').first()).toContainText(/QA.*Syde.*QA.*Trix Investimentos/);
+    const roles = lang === 'en'
+      ? ['Mid-Level Product Owner & QA Engineer', 'Mid-Level QA Engineer', 'Junior QA Engineer']
+      : ['Product Owner Pleno e QA Engineer', 'QA Engineer Pleno', 'QA Engineer Júnior'];
+    const periods = lang === 'en'
+      ? ['Jun 2025 — Mar 2026', 'Feb 2025 — May 2025', 'Apr 2023 — Jan 2025']
+      : ['Jun 2025 — Mar 2026', 'Fev 2025 — Mai 2025', 'Abr 2023 — Jan 2025'];
+    await expect(mbLabs.locator('.career-role')).toHaveText(roles);
+    await expect(mbLabs.locator('.career-body .career-date')).toHaveText(periods);
+    const mbPositions = mbLabs.locator('.career-position');
+    await expect(mbPositions.nth(0)).toContainText(/Banco BMS.*Product Owner \(50%\).*QA \(50%\)/);
+    await expect(mbPositions.nth(1)).toContainText(/API.*performance.*CI\/CD/);
+    await expect(mbPositions.nth(2)).toContainText(/Syde.*Trix Investimentos.*Postman/);
+    const jobs = resumeData[lang === 'en' ? 'en' : 'pt'].experience.filter(job => job.company === 'MB Labs');
+    expect(jobs.map(job => job.role)).toEqual(roles);
+    expect(jobs.map(job => job.details.split(' | ')[0].toLowerCase().replaceAll('/', ' ')))
+      .toEqual(periods.map(period => period.toLowerCase().replace(' — ', ' - ')));
     await expect(mbLabs.locator('.attachment-copy strong')).toHaveText(['Syde', 'Trix Investimentos', 'Banco BMS']);
-    await expect(mbLabs.locator('.career-body > p').nth(1)).toContainText(/Banco BMS.*2025.*2026.*QA \(50%\).*Product Owner \(50%\)/);
+    await expect(mbLabs.locator('.bms-attachment')).toHaveAttribute('href', 'https://bmsscd.com.br/');
     const versatile = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'Versatile' }) });
-    await expect(versatile.locator('.career-role')).toContainText('BRK Ambiental');
+    await expect(versatile.locator('.career-role')).toHaveText(lang === 'en'
+      ? 'Junior QA Analyst · BRK Ambiental client assignment'
+      : 'Analista de QA Júnior · Cliente BRK Ambiental');
     await expect(versatile.locator('.career-body > p').first()).toContainText(lang === 'en'
-      ? /freelance assignment through Versatile for BRK Ambiental.*July to September 2021.*through Versatile from October 2021 to February 2023/
-      : /freela pela Versatile para a BRK Ambiental.*julho a setembro de 2021.*pela Versatile de outubro de 2021 a fevereiro de 2023/);
+      ? /temporary assignment through Versatile for BRK Ambiental.*July to September 2021.*through Versatile from October 2021 to February 2023/
+      : /temporário pela Versatile para a BRK Ambiental.*julho a setembro de 2021.*pela Versatile de outubro de 2021 a fevereiro de 2023/);
     await expect(versatile.locator('.career-heading img')).toHaveAttribute('src', '/assets/companies/versatile.webp');
     await expect(versatile.locator('a[href="http://versatilesolucoes.com.br/"]')).toBeVisible();
     await expect(versatile.locator('.career-attachment')).toHaveAttribute('href', 'https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/');
@@ -566,6 +585,8 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
     expect(profile).toMatchObject({ '@type': 'ProfilePage', url: canonical, inLanguage: lang,
       mainEntity: { '@type': 'Person', '@id': 'https://baccariqa.github.io/#bruno-baccari', name: 'Bruno Baccari',
+        jobTitle: lang === 'en' ? 'Senior QA Engineer' : 'QA Engineer Sênior',
+        worksFor: { '@type': 'Organization', name: 'Mouts TI' },
         sameAs: ['https://github.com/baccariqa', 'https://www.linkedin.com/in/baccari/'] } });
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await visitView(page, 'projects');

@@ -1,8 +1,8 @@
-# Bruno Baccari — QA & Automation
+# Bruno Baccari — Senior QA Engineer and Test Automation Specialist
 
-> Portfólio de Bruno Baccari, especialista em QA e automação orientada a IA, em Limeira, São Paulo, Brasil. Projetos públicos de testes web, API e mobile, contratos, acessibilidade, performance e avaliações de IA. Conteúdo em português brasileiro e inglês.
+> Portfólio de Bruno Baccari, QA sênior e especialista em automação de testes em Limeira, São Paulo, Brasil. Projetos públicos de testes web, API e mobile, contratos, acessibilidade, performance e avaliações de IA. Conteúdo em português brasileiro e inglês.
 
-Bruno Baccari is a QA and test automation specialist based in Limeira, Brazil. He tests web and mobile applications, API contracts and AI responses. The project catalog links source code and public CI runs. Each repository's README describes the scope of the checks. A CI result applies to the listed commit.
+Bruno Baccari is a Senior QA Engineer based in Limeira, Brazil. He specializes in test automation for web, mobile and REST APIs and tests conversational AI. The project catalog links source code and public CI runs. Each repository's README describes the scope of the checks. A CI result applies to the listed commit.
 
 ## Portfolio and profile
 
@@ -15,7 +15,15 @@ Bruno Baccari is a QA and test automation specialist based in Limeira, Brazil. H
 
 ## Professional experience
 
-Bruno started as a C# developer at InfoMais Online in July 2020 and moved into QA during his Computer Science degree at Universidade Paulista (UNIP, 2020–2024). His first testing assignment was a freelance engagement through Versatile for its client BRK Ambiental, where he participated in acceptance testing of a new billing layout. At MB Labs he worked in QA on Syde, then Trix Investimentos. On his next assignment, Banco BMS, he managed a fintech team from January 2025 to March 2026 and split his time equally between QA and Product Owner responsibilities.
+- Mouts TI (May 2026–present) — Senior QA Engineer on the Ambev Cora pricing team. Cypress, Microsoft Azure, end-to-end tests and integration testing.
+- Blis AI (February–May 2026) — Senior AI QA Engineer. Conversational AI for travel bookings, API integrations, performance testing and CI/CD.
+- MB Labs (June 2025–March 2026) — Mid-Level Product Owner & QA Engineer at Banco BMS. He split his time equally between Product Owner (50%) and QA (50%) responsibilities, defining requirements, acceptance criteria and test scenarios.
+- MB Labs (February–May 2025) — Mid-Level QA Engineer. Risk-based test planning, API testing, performance testing and automation in CI/CD pipelines.
+- MB Labs (April 2023–January 2025) — Junior QA Engineer on Syde and Trix Investimentos. Web, mobile and REST API testing with Postman.
+- Versatile (July 2021–February 2023) — Junior QA Analyst for BRK Ambiental, first on a temporary assignment until September 2021 and then as a contractor from October 2021. Robot Framework, Azure DevOps and Oracle SQL Developer.
+- InfoMais Online (July 2020) — Freelance C# Developer working with ASP.NET MVC and Entity Framework.
+
+Bruno also led an API testing workshop with Postman at MB Labs. He earned a Computer Science degree at Universidade Paulista (UNIP, 2020–2024).
 
 - [Career timeline](https://baccariqa.github.io/#experience): Roles, periods and linked product references.
 - [Syde launch — Syngenta](https://www.syngenta.com.br/nova-fintech-do-agro-syngenta-protecao-de-cultivos-lanca-conta-digital-que-oferece-pacote-completo): Product reference attached to his LinkedIn experience.
