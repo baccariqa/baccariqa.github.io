@@ -43,7 +43,7 @@
         "description": [
           "Testei agentes de IA para turismo no WhatsApp e na web. Avaliei a manutenção do contexto e a consistência das respostas.",
           "Validei integrações com APIs de agências e companhias aéreas para reservas, marcação de assentos e reemissão de passagens.",
-          "Trabalhei com automação, testes de performance, CI/CD, Codex e Antigravity."
+          "Trabalhei com automação, testes de performance e CI/CD. Usei Codex e Antigravity para criar instruções de QA reutilizáveis."
         ],
         "details": "fev/2026 - mai/2026 | Remoto"
       },
@@ -68,7 +68,7 @@
         "company": "MB Labs",
         "role": "QA Engineer Júnior",
         "description": [
-          "Testei aplicações web e mobile da Syde e da Trix Investimentos, automatizei cenários e validei APIs REST com Postman."
+          "Testei aplicações web e mobile da Syde e da Trix Investimentos, automatizei cenários e validei APIs REST com Postman. Conduzi um workshop de testes de API com Postman para o time de QA."
         ],
         "details": "abr/2023 - jan/2025 | Remoto"
       },
@@ -77,7 +77,7 @@
         "role": "Analista de QA Júnior",
         "description": [
           "Executei testes funcionais, de regressão e de integração. Automatizei cenários com Robot Framework e usei GPT-3 no desenho dos testes.",
-          "Acompanhei falhas no Azure DevOps, validei dados no Oracle SQL Developer e apresentei os resultados ao time Scrum."
+          "Acompanhei falhas no Azure DevOps, validei dados no Oracle SQL Developer e apresentei os resultados ao time Scrum. Participei da homologação do novo layout de fatura."
         ],
         "details": "out/2021 - fev/2023 | Terceirizado pela Versatile | Remoto"
       },
@@ -137,7 +137,7 @@
         "description": [
           "Tested conversational AI for travel bookings, checking context retention and response consistency on WhatsApp and the web.",
           "Tested API integrations with travel agency and airline systems for hotel bookings, seat selection and flight ticket reissuance.",
-          "Worked on test automation, performance testing and CI/CD pipelines using Codex and Antigravity."
+          "Worked on test automation, performance testing and CI/CD pipelines. Used Codex and Antigravity to create reusable QA instructions."
         ],
         "details": "Feb 2026 - May 2026 | Remote"
       },
@@ -162,7 +162,7 @@
         "company": "MB Labs",
         "role": "Junior QA Engineer",
         "description": [
-          "Tested web and mobile applications at Syde and Trix Investimentos, automated test scenarios and validated REST APIs with Postman."
+          "Tested web and mobile applications at Syde and Trix Investimentos, automated test scenarios and validated REST APIs with Postman. Led an API testing workshop with Postman for the QA team."
         ],
         "details": "Apr 2023 - Jan 2025 | Remote"
       },
@@ -171,7 +171,7 @@
         "role": "Junior QA Analyst",
         "description": [
           "Ran functional, regression and integration tests. Automated tests with Robot Framework and used GPT-3 to help design test cases.",
-          "Tracked defects in Azure DevOps, validated data in Oracle SQL Developer and reported results to the Scrum team."
+          "Tracked defects in Azure DevOps, validated data in Oracle SQL Developer and reported results to the Scrum team. Took part in acceptance testing of the new billing layout."
         ],
         "details": "Oct 2021 - Feb 2023 | Contractor through Versatile | Remote"
       },
