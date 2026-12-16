@@ -9,9 +9,9 @@ const { text, webUrl, courseTitle, learningItems, coursesByYear } = require('./l
 const root = path.resolve(__dirname, '..');
 const labels = {
   pt: { lang: 'pt-BR', file: 'Bruno_Baccari_QA_PTBR.pdf', document: 'Currículo', summary: 'Resumo profissional',
-    skills: 'Competências técnicas', experience: 'Experiência profissional', education: 'Formação acadêmica', learning: 'Cursos e certificações' },
+    skills: 'Competências técnicas', experience: 'Experiência profissional', education: 'Formação acadêmica', languages: 'Idiomas', learning: 'Cursos e formação complementar' },
   en: { lang: 'en', file: 'Bruno_Baccari_QA_EN.pdf', document: 'Résumé', summary: 'Professional Summary',
-    skills: 'Technical Skills', experience: 'Professional Experience', education: 'Education', learning: 'Courses and Certifications' },
+    skills: 'Technical Skills', experience: 'Professional Experience', education: 'Education', languages: 'Languages', learning: 'Courses and Professional Development' },
 };
 
 function escapeHtml(value) {
@@ -26,6 +26,8 @@ function resumeHtml(data, language, learning, font) {
   const linkLabel = link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   const portfolio = escapeHtml(webUrl(data.portfolio[language]));
   const github = escapeHtml(webUrl(data.github));
+  const email = text(data.email, 'email');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('E-mail inválido.');
   const portfolioLabel = language === 'pt' ? 'Portfólio' : 'Portfolio';
   const skills = copy.skills.map(skill => `<p><strong>${escapeHtml(skill.name)}:</strong> ${escapeHtml(skill.description)}</p>`).join('');
   const jobs = copy.experience.map(job => `<article>
@@ -36,7 +38,10 @@ function resumeHtml(data, language, learning, font) {
   const courses = [...coursesByYear(learning, language).values()].flat().map(item => {
     const name = escapeHtml(courseTitle(item, language));
     const linkedName = item.url ? `<a href="${escapeHtml(item.url)}">${name}</a>` : name;
-    return `<li>${linkedName}</li>`;
+    const year = item.issued?.match(/\b\d{4}\b/)?.[0];
+    const attribution = [item.issuer, year].filter(Boolean).map(escapeHtml).join(' | ');
+    const description = item.description?.[language];
+    return `<li>${linkedName}${attribution ? ' | ' + attribution : ''}${description ? '<br>' + escapeHtml(description) : ''}</li>`;
   }).join('');
   const section = (heading, content) => `<section><h2>${heading}</h2>${content}</section>`;
   return `<!doctype html><html lang="${sections.lang}"><head><meta charset="utf-8">
@@ -58,16 +63,16 @@ function resumeHtml(data, language, learning, font) {
       ul { padding-left: 13pt; }
       li, p { orphans: 2; widows: 2; }
       li { break-inside: avoid; }
-      .learning { break-inside: avoid; }
       .learning li + li { margin-top: 4pt; }
       a { color: inherit; text-underline-offset: 1pt; }
     </style></head><body><main><header><h1>${escapeHtml(data.name)}</h1>
     <p class="headline">${escapeHtml(copy.headline)}</p>
-    <p class="contact">${escapeHtml(copy.location)} | <a href="${escapeHtml(link)}">${escapeHtml(linkLabel)}</a></p>
+    <p class="contact">${escapeHtml(copy.location)} | <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a> | <a href="${escapeHtml(link)}">${escapeHtml(linkLabel)}</a></p>
     <p class="contact">${portfolioLabel} <a href="${portfolio}">${portfolio}</a> | GitHub <a href="${github}">${github}</a></p></header>
     ${section(sections.summary, `<p>${escapeHtml(copy.summary)}</p>`)}
     ${section(sections.skills, skills)}${section(sections.experience, jobs)}
     ${section(sections.education, `<p>${escapeHtml(copy.education)}</p>`)}
+    ${section(sections.languages, `<p>${escapeHtml(copy.languages)}</p>`)}
     <section class="learning"><h2>${sections.learning}</h2><ul>${courses}</ul></section>
     </main></body></html>`;
 }
@@ -108,4 +113,4 @@ async function main() {
 if (require.main === module) {
   main().catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { buildResumes, learningItems };
+module.exports = { buildResumes, learningItems, resumeHtml };

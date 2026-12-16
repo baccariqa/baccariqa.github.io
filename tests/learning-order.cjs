@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { courseTitle, coursesByYear, learningItems } = require('../scripts/learning.cjs');
 const { render, languages, curriculum } = require('../scripts/build-learning.cjs');
+const { resumeHtml } = require('../scripts/build-resumes.cjs');
+const resumeData = require('../data/resume.json');
 
 const course = (issued, pt, en) => ({ issued, title: { pt, en } });
 
@@ -64,4 +66,22 @@ test('summaries use the requested language, escape text and preserve the languag
   assert.throws(() => learningItems([{ ...item, syllabus: 'javascript:42' }]));
   assert.throws(() => learningItems([{ ...item, syllabus: 'http://example.org/course' }]));
   assert.throws(() => learningItems([{ ...item, description: {} }]));
+});
+
+test('résumé renders course issuer, issue year, original title and description in each language', () => {
+  const items = learningItems([{
+    kind: 'course', title: { pt: 'Teste & API', en: 'Teste & API' }, issuer: 'A & B',
+    issued: '2024-10', url: 'https://example.org/cert',
+    description: { pt: 'Automação <web>', en: 'Web <automation>' },
+  }]);
+  for (const [language, description] of [['pt', 'Automação &lt;web&gt;'], ['en', 'Web &lt;automation&gt;']]) {
+    const html = resumeHtml({ ...resumeData, email: 'person@example.org' }, language, items, '');
+    assert.match(html, /href="mailto:person@example.org">person@example.org/);
+    assert.ok(html.includes('Teste &amp; API</a> | A &amp; B | 2024<br>' + description));
+    assert.ok(html.includes(language === 'pt' ? 'Português | Inglês fluente' : 'Portuguese | Fluent English'));
+    assert.doesNotMatch(html, /\.learning \{ break-inside: avoid/);
+  }
+  const minimal = learningItems([{ kind: 'course', title: { pt: 'Curso sem data' } }]);
+  assert.ok(resumeHtml({ ...resumeData, email: 'person@example.org' }, 'pt', minimal, '').includes('<li>Curso sem data</li>'));
+  assert.throws(() => resumeHtml({ ...resumeData, email: 'not-an-email' }, 'pt', items, ''), /E-mail inválido/);
 });

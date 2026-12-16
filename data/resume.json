@@ -1,5 +1,6 @@
 {
   "name": "Bruno Baccari",
+  "email": "brunobaccari44@gmail.com",
   "linkedin": "https://www.linkedin.com/in/baccari/",
   "portfolio": {
     "pt": "https://baccariqa.github.io/",
@@ -9,7 +10,8 @@
   "pt": {
     "headline": "QA Sênior | Especialista em Automação de Testes",
     "location": "Limeira, São Paulo, Brasil",
-    "summary": "Atuo em QA desde 2021 com aplicações corporativas, produtos financeiros e IA conversacional. Automatizo testes web, mobile e de APIs REST. Minha experiência como Product Owner me ajuda a transformar regras de negócio em critérios de aceite e cenários de teste. Uso ChatGPT, Cursor, Codex e Antigravity e crio instruções reutilizáveis para agentes de IA.",
+    "summary": "Atuo em qualidade de software (QA) desde 2021 com aplicações corporativas, produtos financeiros e IA conversacional. Trabalho com automação de testes web, mobile e de APIs REST. Minha experiência como Product Owner me ajuda a transformar regras de negócio em critérios de aceite e cenários de teste. Uso ChatGPT, Cursor, Codex e Antigravity e crio instruções reutilizáveis para agentes de IA.",
+    "languages": "Português | Inglês fluente",
     "skills": [
       {
         "name": "QA para IA",
@@ -101,8 +103,9 @@
   },
   "en": {
     "headline": "Senior QA Engineer | Test Automation Specialist",
-    "location": "Limeira, São Paulo, Brasil",
-    "summary": "I’ve worked in QA since 2021, testing enterprise software, financial products and conversational AI. I automate web, mobile and REST API tests. My experience as a Product Owner helps me translate business rules into acceptance criteria and test scenarios. I use ChatGPT, Cursor, Codex and Antigravity and write reusable instructions for AI agents.",
+    "location": "Limeira, São Paulo, Brazil",
+    "summary": "I’ve worked in Quality Assurance (QA) and software testing since 2021, testing enterprise software, financial products and conversational AI. I automate web, mobile and REST API tests. My experience as a Product Owner helps me translate business rules into acceptance criteria and test scenarios. I use ChatGPT, Cursor, Codex and Antigravity and write reusable instructions for AI agents.",
+    "languages": "Portuguese | Fluent English",
     "skills": [
       {
         "name": "AI quality assurance",
