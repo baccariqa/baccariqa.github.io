@@ -71,13 +71,22 @@
         "details": "abr/2023 - jan/2025 | Remoto"
       },
       {
-        "company": "Versatile",
+        "company": "BRK Ambiental",
         "role": "Analista de QA Júnior",
         "description": [
           "Executei testes funcionais, de regressão e de integração. Automatizei cenários com Robot Framework e usei GPT-3 no desenho dos testes.",
           "Acompanhei falhas no Azure DevOps, validei dados no Oracle SQL Developer e apresentei os resultados ao time Scrum."
         ],
-        "details": "jul/2021 - fev/2023 | Cliente BRK Ambiental | Temporário até set/2021, terceirizado desde out/2021"
+        "details": "out/2021 - fev/2023 | Terceirizado pela Versatile | Remoto"
+      },
+      {
+        "company": "BRK Ambiental",
+        "role": "Analista de QA Júnior",
+        "description": [
+          "Testei funcionalidades e integrações de sistemas corporativos e automatizei cenários com Robot Framework.",
+          "Acompanhei correções com a equipe Scrum e registrei resultados no Azure DevOps."
+        ],
+        "details": "jul/2021 - set/2021 | Temporário pela Versatile"
       },
       {
         "company": "InfoMais Online",
@@ -155,13 +164,22 @@
         "details": "Apr 2023 - Jan 2025 | Remote"
       },
       {
-        "company": "Versatile",
+        "company": "BRK Ambiental",
         "role": "Junior QA Analyst",
         "description": [
           "Ran functional, regression and integration tests. Automated tests with Robot Framework and used GPT-3 to help design test cases.",
           "Tracked defects in Azure DevOps, validated data in Oracle SQL Developer and reported results to the Scrum team."
         ],
-        "details": "Jul 2021 - Feb 2023 | BRK Ambiental | Temporary through Sep 2021, contractor from Oct 2021"
+        "details": "Oct 2021 - Feb 2023 | Contractor through Versatile | Remote"
+      },
+      {
+        "company": "BRK Ambiental",
+        "role": "Junior QA Analyst",
+        "description": [
+          "Tested business software features and integrations and automated scenarios with Robot Framework.",
+          "Tracked fixes with the Scrum team and recorded results in Azure DevOps."
+        ],
+        "details": "Jul 2021 - Sep 2021 | Temporary assignment through Versatile"
       },
       {
         "company": "InfoMais Online",

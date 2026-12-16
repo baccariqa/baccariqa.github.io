@@ -392,7 +392,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
     await page.locator('.nav nav a[href="#experience"]').click();
     await expectView(page, 'experience');
     await expect(page.locator('.timeline > li')).toHaveCount(5);
-    await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'Versatile', 'InfoMais Online']);
+    await expect(page.locator('.timeline h3')).toHaveText(['Mouts TI', 'Blis AI', 'MB Labs', 'BRK Ambiental', 'InfoMais Online']);
     await expect(page.locator('.career-attachment')).toHaveCount(5);
     const mouts = page.locator('.timeline li').filter({ has: page.getByRole('heading', { name: 'Mouts TI' }) });
     await expect(mouts.locator('.career-role')).toHaveText(lang === 'en' ? 'Senior QA Engineer · IT outsourcing' : 'QA Engineer Sênior · Outsourcing de TI');
@@ -422,14 +422,18 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
       .toEqual(periods.map(period => period.toLowerCase().replace(' — ', ' - ')));
     await expect(mbLabs.locator('.attachment-copy strong')).toHaveText(['Syde', 'Trix Investimentos', 'Banco BMS']);
     await expect(mbLabs.locator('.bms-attachment')).toHaveAttribute('href', 'https://bmsscd.com.br/');
-    const versatile = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'Versatile' }) });
+    const versatile = page.locator('.timeline > li').filter({ has: page.getByRole('heading', { name: 'BRK Ambiental' }) });
     await expect(versatile.locator('.career-role')).toHaveText(lang === 'en'
-      ? 'Junior QA Analyst · BRK Ambiental client assignment'
-      : 'Analista de QA Júnior · Cliente BRK Ambiental');
+      ? 'Junior QA Analyst · through Versatile'
+      : 'Analista de QA Júnior · pela Versatile');
     await expect(versatile.locator('.career-body > p').first()).toContainText(lang === 'en'
       ? /temporary assignment through Versatile for BRK Ambiental.*July to September 2021.*through Versatile from October 2021 to February 2023/
       : /temporário pela Versatile para a BRK Ambiental.*julho a setembro de 2021.*pela Versatile de outubro de 2021 a fevereiro de 2023/);
-    await expect(versatile.locator('.career-heading img')).toHaveAttribute('src', '/assets/companies/versatile.webp');
+    const brkJobs = resumeData[lang === 'en' ? 'en' : 'pt'].experience.filter(job => job.company === 'BRK Ambiental');
+    expect(brkJobs.map(job => job.details)).toEqual(lang === 'en'
+      ? ['Oct 2021 - Feb 2023 | Contractor through Versatile | Remote', 'Jul 2021 - Sep 2021 | Temporary assignment through Versatile']
+      : ['out/2021 - fev/2023 | Terceirizado pela Versatile | Remoto', 'jul/2021 - set/2021 | Temporário pela Versatile']);
+    await expect(versatile.locator('.career-heading img')).toHaveAttribute('src', '/assets/companies/brk-profile.jpg');
     await expect(versatile.locator('a[href="http://versatilesolucoes.com.br/"]')).toBeVisible();
     await expect(versatile.locator('.career-attachment')).toHaveAttribute('href', 'https://diariodejustica.com.br/entenda-mudancas-no-layout-da-conta-de-agua-e-esgoto-em-limeira/');
     await expect(versatile.locator('.career-attachment img')).toHaveAttribute('src', '/assets/career/brk-fatura.jpg');
@@ -656,7 +660,7 @@ for (const [path, lang, ai, all] of [['/', 'pt-BR', 'IA', 'Todos'], ['/en/', 'en
           const [side] = marks[0];
           expect(side).toBeGreaterThan(0);
           for (const mark of marks) expect(mark).toEqual([side, side]);
-          for (const brand of ['infomais', 'versatile']) {
+          for (const brand of ['infomais']) {
             const logo = page.locator('.' + brand + '-logo img');
             await expect(logo).toHaveCSS('object-fit', 'contain');
             const variant = theme === 'dark' ? brand + '-dark.webp' : brand + '.webp';
