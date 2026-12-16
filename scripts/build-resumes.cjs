@@ -73,7 +73,7 @@ function resumeHtml(data, language, learning, font) {
     ${section(sections.skills, skills)}${section(sections.experience, jobs)}
     ${section(sections.education, `<p>${escapeHtml(copy.education)}</p>`)}
     ${section(sections.languages, `<p>${escapeHtml(copy.languages)}</p>`)}
-    <section class="learning"><h2>${sections.learning}</h2><ul>${courses}</ul></section>
+    <section class="learning"><h2>${sections.learning}</h2>${language === 'en' ? '<p>Course titles are translated; certificates may show the original Portuguese titles.</p>' : ''}<ul>${courses}</ul></section>
     </main></body></html>`;
 }
 

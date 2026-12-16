@@ -85,3 +85,15 @@ test('résumé renders course issuer, issue year, original title and description
   assert.ok(resumeHtml({ ...resumeData, email: 'person@example.org' }, 'pt', minimal, '').includes('<li>Curso sem data</li>'));
   assert.throws(() => resumeHtml({ ...resumeData, email: 'not-an-email' }, 'pt', items, ''), /E-mail inválido/);
 });
+
+test('English résumé translates course titles while retaining links to the original credentials', () => {
+  const all = learningItems(require('../data/linkedin-learning.json').items);
+  const course = all.find(item => item.title.pt === 'Testando API REST com MongoDB e RabbitMQ em Cypress');
+  assert.ok(course);
+  assert.equal(course.title.en, 'Testing REST APIs with Cypress, MongoDB and RabbitMQ');
+  const html = resumeHtml(resumeData, 'en', [course], '');
+  assert.ok(html.includes('>Testing REST APIs with Cypress, MongoDB and RabbitMQ</a>'));
+  assert.ok(html.includes('href="' + course.url + '"'));
+  assert.ok(html.includes('Course titles are translated; certificates may show the original Portuguese titles.'));
+  assert.doesNotMatch(html, /Testando API REST com MongoDB/);
+});

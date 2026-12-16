@@ -20,7 +20,7 @@
       "kind": "certification",
       "title": {
         "pt": "Ninja do Cypress",
-        "en": "Ninja do Cypress"
+        "en": "Cypress Ninja"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -52,7 +52,7 @@
       "kind": "certification",
       "title": {
         "pt": "Comunicação não violenta - Aprenda a se comunicar melhor!",
-        "en": "Comunicação não violenta - Aprenda a se comunicar melhor!"
+        "en": "Nonviolent Communication - Learn to Communicate Better!"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
@@ -68,7 +68,7 @@
       "kind": "certification",
       "title": {
         "pt": "Trilha TESTES e QUALITY MANAGEMENT",
-        "en": "Trilha TESTES e QUALITY MANAGEMENT"
+        "en": "Testing and Quality Management Conference Track"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "The Developer's Conference",
@@ -100,7 +100,7 @@
       "kind": "certification",
       "title": {
         "pt": "Testes contínuos em Cypress no Github Actions",
-        "en": "Testes contínuos em Cypress no Github Actions"
+        "en": "Continuous Testing with Cypress and GitHub Actions"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -117,7 +117,7 @@
       "kind": "certification",
       "title": {
         "pt": "Testando API REST com MongoDB e RabbitMQ em Cypress",
-        "en": "Testando API REST com MongoDB e RabbitMQ em Cypress"
+        "en": "Testing REST APIs with Cypress, MongoDB and RabbitMQ"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -134,7 +134,7 @@
       "kind": "certification",
       "title": {
         "pt": "Testes de Mapas, Geolocalização e Componentes com Cypress",
-        "en": "Testes de Mapas, Geolocalização e Componentes com Cypress"
+        "en": "Maps, Geolocation and Component Testing with Cypress"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -151,7 +151,7 @@
       "kind": "certification",
       "title": {
         "pt": "Testes contínuos em Robot Framework no Github Actions",
-        "en": "Testes contínuos em Robot Framework no Github Actions"
+        "en": "Continuous Testing with Robot Framework and GitHub Actions"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -183,7 +183,7 @@
       "kind": "certification",
       "title": {
         "pt": "Linux para iniciantes - Ubuntu",
-        "en": "Linux para iniciantes - Ubuntu"
+        "en": "Linux for Beginners - Ubuntu"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
@@ -199,7 +199,7 @@
       "kind": "certification",
       "title": {
         "pt": "Robot Framework e Appium para Android e iOS",
-        "en": "Robot Framework e Appium para Android e iOS"
+        "en": "Robot Framework and Appium for Android and iOS"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Roverstack",
@@ -263,7 +263,7 @@
       "kind": "certification",
       "title": {
         "pt": "React-Native - Aprendendo rápido",
-        "en": "React-Native - Aprendendo rápido"
+        "en": "React Native - Learn Quickly"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
@@ -278,7 +278,7 @@
       "kind": "certification",
       "title": {
         "pt": "Automação de Testes com Robot Framework - Avançado",
-        "en": "Automação de Testes com Robot Framework - Avançado"
+        "en": "Test Automation with Robot Framework - Advanced"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
@@ -294,7 +294,7 @@
       "kind": "certification",
       "title": {
         "pt": "Automação de Testes com Robot Framework - Básico",
-        "en": "Automação de Testes com Robot Framework - Básico"
+        "en": "Test Automation with Robot Framework - Basic"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Udemy",
@@ -310,7 +310,7 @@
       "kind": "certification",
       "title": {
         "pt": "Scrum parte 4: planejando projetos com Agile",
-        "en": "Scrum parte 4: planejando projetos com Agile"
+        "en": "Scrum Part 4: Planning Projects with Agile"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
@@ -326,7 +326,7 @@
       "kind": "certification",
       "title": {
         "pt": "Scrum parte 3: projetos com Agile",
-        "en": "Scrum parte 3: projetos com Agile"
+        "en": "Scrum Part 3: Agile Projects"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
@@ -342,7 +342,7 @@
       "kind": "certification",
       "title": {
         "pt": "Scrum parte 1: gerencie o seu projeto de forma ágil",
-        "en": "Scrum parte 1: gerencie o seu projeto de forma ágil"
+        "en": "Scrum Part 1: Manage Your Project with Agile"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
@@ -358,7 +358,7 @@
       "kind": "certification",
       "title": {
         "pt": "Scrum parte 2: o Manifesto Ágil, liderança e organização em Scrum",
-        "en": "Scrum parte 2: o Manifesto Ágil, liderança e organização em Scrum"
+        "en": "Scrum Part 2: The Agile Manifesto, Leadership and Organization in Scrum"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
@@ -374,7 +374,7 @@
       "kind": "certification",
       "title": {
         "pt": "Quality Assurance: plano de testes e gestão de bugs",
-        "en": "Quality Assurance: plano de testes e gestão de bugs"
+        "en": "Quality Assurance: Test Planning and Bug Management"
       },
       "source": "https://www.linkedin.com/in/baccari/details/certifications/",
       "issuer": "Alura",
